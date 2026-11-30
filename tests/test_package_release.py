@@ -327,7 +327,7 @@ class PackageReleaseTests(unittest.TestCase):
             smoke.linux_process_architecture()
         uname = mock.Mock(machine="x86_64")
         with mock.patch.object(smoke.platform, "system", return_value="Linux"), \
-             mock.patch.object(smoke.os, "uname", return_value=uname), \
+             mock.patch.object(smoke.os, "uname", return_value=uname, create=True), \
              mock.patch.object(smoke, "linux_process_architecture", return_value="aarch64"), \
              self.assertRaises(package.PackageError):
             smoke.host_observation(row)
