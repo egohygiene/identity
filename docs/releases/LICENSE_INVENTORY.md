@@ -15,3 +15,52 @@ They are evidence for the dependency policy; they do not substitute for a
 maintainer's license-compatibility decision when adding or upgrading a
 dependency. See [the dependency policy](../DEPENDENCY_POLICY.md) for admission,
 review, and replacement requirements.
+
+## Explicit target inventory preparation
+
+The existing invocation and `identity.license-inventory/v1` output retain their
+historical meaning: all packages returned by locked Cargo metadata. The separate
+target mode emits `identity.target-license-inventory/v1`:
+
+```bash
+python scripts/release_inventory.py \
+  --repository-root . \
+  --target x86_64-unknown-linux-gnu \
+  --source-commit FULL_REVIEWED_COMMIT \
+  --output NEW_OUTPUT.json
+```
+
+Replace the example commit and output placeholders with the selected full Git
+commit and a new destination. Target selection must occur in the repository's
+release target data. Version authority remains the paired Cargo and renderer
+versions; this command does not select or admit a tag.
+
+Target metadata is acquired with `cargo metadata --locked --offline` and an
+explicit `--filter-platform` argument. Dependencies must already be cached from
+the controlled build. The `packages` array is not itself target-filtered:
+the helper walks the selected resolved root's normal/build dependency closure,
+including procedural macros and build dependencies, and excludes dev-only edges.
+
+The report binds `releaseVersion`, `sourceCommit`, `rustTarget` and
+`scope: cargo-metadata-normal-build-closure`. It includes normalized package
+declarations and an empty `missingLicenseDeclarations` list only after missing
+or unresolved license declarations are rejected. Cargo path IDs, manifest paths
+and host directories are not emitted. Local-file and credential-bearing source
+URLs are refused in target records. Consumers must compare the complete
+source/version/target tuple rather than infer identity from a filename.
+
+This is Cargo's filtered metadata view, not an inventory of linked binary
+contents or an exact enumeration of host compilation units. License expressions
+remain declarations, not an independent legal compatibility decision or a
+complete SPDX-registry validation. The full locked inventory and separately
+generated Syft SPDX SBOM retain their own scope.
+
+Before and after metadata collection, the expected commit must equal Git HEAD
+and tracked source files must be clean. This does not attest untracked Cargo
+configuration, environment settings or hostile concurrent changes. Target output
+must be new; file clobber and link/reparse-point traversal are refused.
+
+These are preparation records under the existing immutable release boundary
+(ADR-0019) and the proposed multi-target contract. They do not establish a
+published artifact, platform qualification, new version, licensing approval or
+publication authority.
