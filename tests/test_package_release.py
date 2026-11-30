@@ -333,7 +333,7 @@ class PackageReleaseTests(unittest.TestCase):
             smoke.host_observation(row)
         with mock.patch.object(smoke.platform, "system", return_value="Linux"), \
              mock.patch.object(smoke.platform, "machine", return_value="aarch64"), \
-             mock.patch.object(smoke.os, "uname", return_value=uname), \
+             mock.patch.object(smoke.os, "uname", return_value=uname, create=True), \
              mock.patch.object(smoke, "linux_process_architecture", return_value="x86_64"):
             observed = smoke.host_observation(row)
             self.assertEqual(observed["processArchitecture"], "x86_64")
