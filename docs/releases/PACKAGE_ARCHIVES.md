@@ -38,7 +38,8 @@ scan; packaging does not relabel it as exact target linked-runtime content.
 Tar metadata uses numeric owner/group zero, empty owner names and mtime zero;
 gzip has no filename and timestamp zero. ZIP uses fixed 1980 metadata and Unix
 regular-file modes. The binary has mode 0755 and other members 0644 in both
-formats. Member order is fixed. Repeatability is for identical provided bytes
+formats. Member order is fixed. Verification checks the fixed outer gzip
+header without recompressing the deflate stream. Repeatability is for identical provided bytes
 and packaging/compression implementation; no reproducible compiled-binary or
 universal cross-compressor claim follows.
 

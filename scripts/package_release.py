@@ -39,6 +39,7 @@ MAX_EXPANDED = MAX_BINARY + MAX_METADATA * 2 + 1024 * 1024
 MAX_ARCHIVE = MAX_EXPANDED + 1024 * 1024
 RECEIPT_NAME = "target-receipt.json"
 SMOKE_NAME = "local-archive-smoke.json"
+GZIP_HEADER = bytes.fromhex("1f8b08000000000002ff")  # no flags/name, mtime0, level9 XFL2, OS255
 SELECTION_KEYS = ("tag", "tag_object_sha", "commit_sha", "version")
 CLAIMS = {
     "formatAndArchitecture": "passed",
@@ -303,6 +304,8 @@ def verified_members(data: bytes, target: dict, expected_members: dict) -> dict[
     modes = {}
     try:
         if target["archiveFormat"] == "tar.gz":
+            if not data.startswith(GZIP_HEADER):
+                raise PackageError("gzip outer metadata differs from the fixed package profile")
             with gzip.GzipFile(fileobj=io.BytesIO(data)) as compressed:
                 expanded = compressed.read(MAX_EXPANDED + 1)
             if len(expanded) > MAX_EXPANDED:

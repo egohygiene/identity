@@ -83,7 +83,10 @@ def tar_with(entries):
     with tarfile.open(fileobj=output, mode="w", format=tarfile.USTAR_FORMAT) as archive:
         for info, data in entries:
             archive.addfile(info, io.BytesIO(data) if data is not None else None)
-    return gzip.compress(output.getvalue(), mtime=0)
+    compressed = io.BytesIO()
+    with gzip.GzipFile(fileobj=compressed, mode="wb", filename="", mtime=0, compresslevel=9) as stream:
+        stream.write(output.getvalue())
+    return compressed.getvalue()
 
 
 class PackageReleaseTests(unittest.TestCase):
@@ -216,15 +219,22 @@ class PackageReleaseTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(package.PackageError):
                 package.verify_archive(data, row, changed)
 
-    def test_malformed_compression_and_total_expanded_bound_fail(self):
+    def test_malformed_compression_outer_header_and_expanded_bound_fail(self):
         row = target()
         files = members(row)
         expected = package.member_inventory(files, row)
         good = package.archive_bytes(files, row)
-        corrupt = b"\x1f\x8b\x08\x00" + b"\x00" * 6 + b"\xff\xff\xff" + b"\x00" * 8
+        corrupt = package.GZIP_HEADER + b"\xff\xff\xff" + b"\x00" * 8
         for data in (good[:-7], corrupt):
             with self.subTest(data=len(data)), self.assertRaises(package.PackageError):
                 package.verify_archive(data, row, expected)
+        for offset, value in ((4, 1), (3, 8)):
+            changed = bytearray(good)
+            changed[offset] = value  # Coherent outer mtime/filename-flag drift.
+            with self.subTest(offset=offset), mock.patch.object(package.gzip, "GzipFile") as decoder:
+                with self.assertRaises(package.PackageError):
+                    package.verify_archive(bytes(changed), row, expected)
+                decoder.assert_not_called()
         with mock.patch.object(package, "MAX_EXPANDED", 8), self.assertRaises(package.PackageError):
             package.verify_archive(good, row, expected)
 
