@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:egohygiene:identity:release-artifacts:v1",
+  "title": "Identity prepared release artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "selection",
+    "targetConfigSha256",
+    "expectedTargets",
+    "files",
+    "targets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "identity.release-artifacts/v1"
+    },
+    "mode": {
+      "enum": [
+        "candidate",
+        "release"
+      ]
+    },
+    "selection": {
+      "$ref": "#/$defs/selection"
+    },
+    "targetConfigSha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "expectedTargets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 3,
+      "propertyNames": {
+        "$ref": "#/$defs/filename"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/target"
+      }
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "git": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "tag_object_sha",
+        "commit_sha",
+        "version"
+      ],
+      "properties": {
+        "tag": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^v(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
+        },
+        "tag_object_sha": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/git"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commit_sha": {
+          "$ref": "#/$defs/git"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pythonMinimum",
+        "pythonBundled",
+        "pythonRequiredFor",
+        "minimumOS",
+        "minimumLibc"
+      ],
+      "properties": {
+        "pythonMinimum": {
+          "const": "3.11"
+        },
+        "pythonBundled": {
+          "const": false
+        },
+        "pythonRequiredFor": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "v1-init",
+              "v1-source-preflight"
+            ]
+          }
+        },
+        "minimumOS": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimumLibc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "format",
+        "architecture",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "filename": {
+          "enum": [
+            "identity",
+            "identity.exe"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "aarch64"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archivePrepared",
+        "formatAndArchitecture",
+        "localArchiveExecution",
+        "nativePlatformQualification",
+        "downloadedInstall",
+        "upgradeRollback",
+        "publication"
+      ],
+      "properties": {
+        "archivePrepared": {
+          "enum": [
+            "planned",
+            "passed"
+          ]
+        },
+        "formatAndArchitecture": {
+          "enum": [
+            "passed",
+            "not-run"
+          ]
+        },
+        "localArchiveExecution": {
+          "enum": [
+            "passed",
+            "not-run"
+          ]
+        },
+        "nativePlatformQualification": {
+          "const": "not-run"
+        },
+        "downloadedInstall": {
+          "const": "not-run"
+        },
+        "upgradeRollback": {
+          "const": "not-run"
+        },
+        "publication": {
+          "const": "not-run"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetId",
+        "rustTarget",
+        "os",
+        "architecture",
+        "abi",
+        "cohort",
+        "runtime",
+        "archiveFile",
+        "receiptFile",
+        "localArchiveSmokeFile",
+        "binary",
+        "evidence",
+        "availability",
+        "supported"
+      ],
+      "properties": {
+        "targetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rustTarget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "enum": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "aarch64"
+          ]
+        },
+        "abi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cohort": {
+          "enum": [
+            "primary",
+            "expansion"
+          ]
+        },
+        "runtime": {
+          "$ref": "#/$defs/runtime"
+        },
+        "archiveFile": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receiptFile": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "localArchiveSmokeFile": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "binary": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/binary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "availability": {
+          "const": "not-published"
+        },
+        "supported": {
+          "const": false
+        }
+      }
+    },
+    "filename": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]*(?![\\s\\S])"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selection": {
+            "properties": {
+              "tag": {
+                "type": "null"
+              },
+              "tag_object_sha": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "release"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selection": {
+            "properties": {
+              "tag": {
+                "type": "string",
+                "pattern": "^v"
+              },
+              "tag_object_sha": {
+                "$ref": "#/$defs/git"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
