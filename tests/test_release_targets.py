@@ -9,6 +9,7 @@ import errno
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -139,6 +140,65 @@ class ReleaseTargetTests(unittest.TestCase):
             self.path.write_bytes(data)
             with self.subTest(size=len(data)), self.assertRaises(release_targets.ReleaseTargetError):
                 release_targets.load_targets(self.root)
+
+    def test_schema_minimum_patterns_match_reader_including_strict_end_and_unicode_trim(self):
+        # Exercise the schema's actual search-pattern semantics without claiming
+        # a complete JSON Schema implementation or adding a runtime dependency.
+        schema = json.loads((ROOT / "release/targets.schema.json").read_text(encoding="utf-8"))
+        cases = [
+            (None, True), ("15", True), ("15 alpha 2", True), ("å", True),
+            ("", False), (" ", False), ("\t", False), ("\u3000", False),
+            (" 15", False), ("15 ", False), ("15\n", False),
+            ("15\nsecret", False), ("15\0", False), ("\u008515", False),
+            ("15\u0085", False), ("\u00a015", False), ("15\u3000", False),
+            ("\u200b15", True), ("15\u0085inside", True),
+            ("a" * 128, True), ("a" * 129, False),
+        ]
+        linux_index = next(index for index, row in enumerate(self.plan["targets"])
+                           if row["rustTarget"] == "x86_64-unknown-linux-gnu")
+        for field in ("minimumOS", "minimumLibc"):
+            rule = schema["$defs"]["runtime"]["properties"][field]
+            for value, expected in cases:
+                with self.subTest(field=field, value=repr(value)):
+                    schema_field_allows = value is None or (
+                        isinstance(value, str)
+                        and rule["minLength"] <= len(value) <= rule["maxLength"]
+                        and re.search(rule["pattern"], value) is not None
+                    )
+                    plan = copy.deepcopy(self.plan)
+                    plan["targets"][linux_index]["runtime"][field] = value
+                    self.write(plan)
+                    try:
+                        release_targets.load_targets(self.root)
+                        reader_allows = True
+                    except release_targets.ReleaseTargetError:
+                        reader_allows = False
+                    self.assertEqual(schema_field_allows, expected)
+                    self.assertEqual(reader_allows, expected)
+
+    def test_schema_nonlinux_libc_constraint_matches_reader_without_restricting_linux(self):
+        schema = json.loads((ROOT / "release/targets.schema.json").read_text(encoding="utf-8"))
+        branches = {
+            branch["properties"]["rustTarget"]["const"]: branch["properties"]
+            for branch in schema["$defs"]["target"]["oneOf"]
+        }
+        for index, row in enumerate(self.plan["targets"]):
+            constraint = branches[row["rustTarget"]].get("runtime", {}).get(
+                "properties", {}).get("minimumLibc")
+            self.assertEqual(constraint, None if row["os"] == "linux" else {"const": None})
+            for value in (None, "glibc 2.39", "musl 1.2"):
+                with self.subTest(target=row["rustTarget"], value=value):
+                    schema_branch_allows = constraint is None or value == constraint["const"]
+                    plan = copy.deepcopy(self.plan)
+                    plan["targets"][index]["runtime"]["minimumLibc"] = value
+                    self.write(plan)
+                    try:
+                        release_targets.load_targets(self.root)
+                        reader_allows = True
+                    except release_targets.ReleaseTargetError:
+                        reader_allows = False
+                    self.assertEqual(schema_branch_allows, reader_allows)
+                    self.assertEqual(reader_allows, row["os"] == "linux" or value is None)
 
     def test_lookup_is_exact_and_returns_independent_data(self):
         row = release_targets.get_target(self.root, "x86_64-unknown-linux-gnu")

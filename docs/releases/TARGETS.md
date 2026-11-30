@@ -64,3 +64,7 @@ The supplied target-plan tests are intended to exercise input and scheduling rul
 ## Validation status — 2026-11-30
 
 **Not run:** Python parsing, the test module, actual CLI commands, repository checks, Cargo builds and hosted workflows. The selected execution environment failed startup before filesystem access. This checkpoint was authored through Git data on an isolated branch. JSON parsing and finite configuration checks performed in the orchestration runtime are structural inspection only; they do not establish Python execution, JSON Schema conformance, platform qualification or release readiness.
+
+### Schema and reader parity followup
+
+The schema matches the reader's existing minimum-string rules, including trim whitespace, ASCII controls and an actual end-of-input assertion. Non-Linux rows require minimumLibc:null. Two supplied standard-library parity tests use the actual schema search patterns and per-target constraints, with terminal-newline, whitespace-only, Unicode-whitespace and positive Linux cases. They remain **not run** after the startup failure and do not implement or claim a complete JSON Schema engine.
