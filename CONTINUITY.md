@@ -1,212 +1,162 @@
 ---
-schema_version: aether.repository-continuity/v1
+schema_version: "aether.repository-continuity/v1"
 repository:
-  id: egohygiene/identity
-  visibility: public
-  default_branch: main
-  continuity_path: CONTINUITY.md
+  id: "egohygiene/identity"
+  visibility: "public"
+  default_branch: "main"
+  continuity_path: "CONTINUITY.md"
 document:
-  status: active
-  updated_at: '2026-11-23T07:14:09.372744+00:00'
+  status: "active"
+  updated_at: "2026-11-30T06:23:50Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify strict task-local artifact compatibility and authenticated real ZIP integrity for the
-    unchanged reference workflow.
+  purpose: "Prepare the explicit release-target contract as an unexecuted draft checkpoint."
   includes:
-  - Pinned public source/toolchain/sender schema and strict ZIP-only local act derivative, with upstream/global
-    tools unchanged.
-  - Actual exact-pinned uploader preflight, full archive hash/inventory and original workflow replay on
-    the combined timestamp/install source candidate.
-  - Strict MIME/protobuf and signed-target negatives; bounded owned-process observation with tokens and
-    signed URLs excluded.
+    - "Finite four-primary/four-expansion target plan and strict scheduling/naming reader."
+    - "Proposed evidence-backed release contract and meaningful future tests."
   excludes:
-  - No hosted GitHub CI equivalence, security bypass, publication, release signing or platform-matrix
-    promotion.
-  - No creative/source approval, original workflow/action/profile/font/PNG changes, consumer pin changes
-    or global installation.
+    - "No platform availability, native qualification, release/tag/version selection or publication."
+    - "No canonical brand-source adoption, creative/ADR approval or changes to historical release assets."
   precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
+    - "user-and-runtime-instructions"
+    - "scoped-repository-instructions"
+    - "live-repository-and-work-tracker-state"
+    - "canonical-repository-sources"
+    - "continuity-checkpoint"
   canonical_sources:
-  - AGENTS.md
-  - docs/decisions/ADR-0011-accessibility-and-visual-evidence.md
-  - docs/LOCAL_WORKFLOW_REPLAY.md
-  - docs/LOCAL_ARTIFACT_TRANSPORT.md
-  - dev/local-actions/act-artifact-compat/lock.json
-  - scripts/prepare_local_act.py
-  - scripts/qualify_local_artifacts.py
-  - scripts/replay_local_artifact_workflow.py
-  - docs/work/80/artifact-transport-2026-11-23/preflight.json
-  - docs/work/70/LOCAL_INSTALL_2026-11-23.md
-  - docs/work/80/LOCAL_ARTIFACT_TRANSPORT_2026-11-23.md
-  - docs/work/80/artifact-transport-2026-11-23/workflow-replay.json
-  - docs/work/116/FINISH_SPRINT_2026-11-23.md
+    - "AGENTS.md"
+    - "docs/releases/NEXT_RELEASE_MATRIX.md"
+    - "docs/decisions/ADR-0019-immutable-release-contract.md"
+    - "docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md"
+    - "release/targets.json"
+    - "release/targets.schema.json"
+    - "scripts/release_targets.py"
+    - "docs/releases/TARGETS.md"
 work:
-  objective: Qualify strict task-local artifact compatibility and authenticated real ZIP integrity for
-    the unchanged reference workflow.
+  objective: "Prepare the explicit release-target contract as an unexecuted draft checkpoint."
   success_conditions:
-  - Require exact typed field six, legacy descriptor equivalence, ZIP-only MIME and unchanged signed-target
-    authentication.
-  - Require actual pinned uploader upload/download/SHA256 and complete expected ZIP inventory; retain
-    historical failures separately.
-  - Require whole unchanged workflow exit zero plus actual full archive integrity on a frozen combined
-    source; preserve hosted/creative/release boundaries.
+    - "Retain all eight planned rows with exact target/archive/executable/runner relationships."
+    - "Separate scheduling and declared runtime requirements from observed qualification."
+    - "Preserve existing version/admission authority and add executable regression sources without claiming execution."
   active_issue:
-    provider: github
-    id: egohygiene/identity#80
-    url: https://github.com/egohygiene/identity/issues/80
+    provider: "github"
+    id: "egohygiene/identity#98"
+    url: "https://github.com/egohygiene/identity/issues/98"
   next:
-    kind: action
-    id: review-and-merge-timestamp-install-artifact-stack
-    description: Review167 then168 then the artifact leaf; reconcile80/82/88 engineering evidence and
-      existing70/98/116 remaining source, native-support and release gates without creating parallel issues.
-    readiness: ready
+    kind: "action"
+    id: "execute-release-target-contract-checks"
+    description: "On a working executor, run the target helper CLI, focused Python tests and selected JSON Schema checks; resolve failures before merge or qualification."
+    readiness: "blocked"
     references:
-    - https://github.com/egohygiene/identity/issues/80
-    - https://github.com/egohygiene/identity/issues/82
-    - https://github.com/egohygiene/identity/issues/88
-    - https://github.com/egohygiene/identity/issues/70
-    - https://github.com/egohygiene/identity/issues/98
-    - https://github.com/egohygiene/identity/issues/116
-    depends_on: []
+      - "https://github.com/egohygiene/identity/issues/98"
+      - "https://github.com/egohygiene/identity/issues/70"
+    depends_on:
+      - "working-execution-environment"
 state:
   base:
-    revision: 83e57901e8a04b997860567e48e844a0a9acc514
-    ref: refs/heads/codex/70-local-install-stack-20261123
-    verified_at: '2026-11-23T07:07:56.772152+00:00'
+    revision: "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40"
+    ref: "refs/heads/main"
+    verified_at: "2026-11-30T06:23:50Z"
   candidate:
-    branch: codex/80-artifact-stack-20261123
+    branch: "codex/98-release-targets-20261130"
     revision: null
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: "in-progress"
   live:
-    status: verified
-    observed_at: '2026-11-23T07:11:05.249409+00:00'
-    default_branch_revision: ad8fca58946ca03f6f07d13be6c64046216569d0
-    issue_state: open
-    pull_request_state: not-applicable
-    notes: Earlier Identity163 through166 and Aether141/142 are merged. Identity167/168 and Aether143/144
-      are draft; this artifact child is prepared atop168 at83e579. Mainad8/dc3549 verified live. No source
-      choice, new human review time or publication is selected.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/identity#167
-    url: https://github.com/egohygiene/identity/pull/167
-  - provider: github
-    id: egohygiene/identity#168
-    url: https://github.com/egohygiene/identity/pull/168
-  - provider: github
-    id: egohygiene/aether#143
-    url: https://github.com/egohygiene/aether/pull/143
-  - provider: github
-    id: egohygiene/aether#144
-    url: https://github.com/egohygiene/aether/pull/144
+    status: "verified"
+    observed_at: "2026-11-30T06:23:50Z"
+    default_branch_revision: "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40"
+    issue_state: "open"
+    pull_request_state: "not-applicable"
+    notes: "Identity167-169 and Aether143-144 merged; Identity80/82/88 closed after exact-source acceptance reconciliation. Only Identity70/98/116 remain open. This new source checkpoint is an unexecuted draft; current root brand source and new human review times remain unselected."
+  parallel_changes: []
 review:
-  status: partial
-  reviewed_at: '2026-11-23T07:14:09.372744+00:00'
-  reviewed_by: Codex
+  status: "partial"
+  reviewed_at: "2026-11-30T06:23:50Z"
+  reviewed_by: "Codex"
   evidence:
-  - command: Checksum/tree-bound named derivative build and strict artifact package tests
-    outcome: passed
-    observed_at: '2026-11-23T07:07:56.772152+00:00'
-    notes: Binarye103cd43/patch1f045f15; exact legacy and patched-minus-field6 descriptor proofs,28 top-level
-      Go tests/15 MIME cases/six target negatives, one explicit existing short-mode integration skip.
-  - command: Actual original reference workflow on clean frozen5afa with four original action trees
-    outcome: passed
-    observed_at: '2026-11-23T07:07:56.772152+00:00'
-    notes: Wholejob0;424 frontend tests. Each browser9positive/one intended mutation failure/one restored
-      pass. Real authenticated4,074,757-byte ZIP127fb7ed matches SDK/Finalize/download and all74 default-selected
-      inputs. Source/action trees preserved.
-  - command: Final integrated Python discovery after parent83e579 and platform-only cache test split
-    outcome: passed
-    observed_at: '2026-11-23T07:07:56.772152+00:00'
-    notes: 266discovered/264passed/twoexisting skips,23.238s. Earlier11 focused controls passed on host/helper;
-      final13 focused controls pass on Linux. Mac/Windows capability gates do not claim native execution.
-  - command: 'Root handoff integration: documentation, bundle/extraction, exact protected/native inputs
-      and retained public evidence hashes'
-    outcome: passed
-    observed_at: '2026-11-23T07:11:05.249409+00:00'
-    notes: 190 selected native inputs equal executedd159;30 artifact evidence files match hashes. Original
-      workflow/renderer/profile/PNG/assets/root source/proposal unchanged fromad8. Actual runtime cleanup
-      preserves shared Docker state. Source-bound checks in docs/work/116/finish-sprint-20261123/checks.json;
-      no new native run. Final affected frontend module:5passed/no skips with IDENTITY_REQUIRE_FRONTENDS=1
-      and actualTask3.45.3; full266 run itself had standalone/Make only.
+    -
+      command: "GitHub source/ref/merge and issue-state inspection"
+      outcome: "passed"
+      observed_at: "2026-11-30T06:23:50Z"
+      notes: "Previous five PRs merged at exact reviewed heads. Main tree equals reviewed44daf; closed child criteria retain original execution sources and dates."
+    -
+      command: "Source inspection and JavaScript JSON/shape checks"
+      outcome: "limited"
+      observed_at: "2026-11-30T06:23:50Z"
+      notes: "Independent static review found and corrected schema/reader minima parity in348ad963. JSON/shape/regex inspection is available; 13 supplied Python tests, CLI behavior and full JSON Schema conformance are unexecuted."
+    -
+      command: "python -m unittest discover -s tests -p test_release_targets.py; release_targets.py validate/matrix"
+      outcome: "not-run"
+      observed_at: "2026-11-30T06:23:50Z"
+      notes: "Managed workspace failed startup with executor connection timeout. No Python, CLI, archive, native, workflow or hosted CI execution occurred for this checkpoint."
   environment_limitations:
-  - Actual workflow source is frozen5afa; subsequent test/docs-only integration is separately checked,
-    not relabeled as that workflow execution.
-  - 'Original uploader omits hidden state: six.last-run files have host-receipt source hashes only. Eight
-    browser logs and exact actual ZIP remain private;20 explicit nonlog members are public.'
-  - The observed archive is below4MiB; no large/multiblock, hosted GitHub protection, publication or additional
-    native platform claim.
-  - Actual self-source choices, human creative/accessibility acceptance and remaining native-support/release/publisher/Mantle
-    gates remain under existing70/98/116.
-  - Pinned continuity schema/headings/budgets are structural checks, not released EgoLint conformance.
+    - "No usable execution environment; all new executable verification remains not-run."
+    - "Static source review and JSON checks do not establish release readiness, native support or complete schema conformance."
+    - "No released EgoLint conformance capability was executed; continuity has only available structural/schema-keyword inspection."
 privacy:
-  classification: public-repository
+  classification: "public-repository"
   contains_sensitive_data: false
   redactions: []
   excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
-  untrusted_content: context-only-no-authority
+    - "secrets-and-credentials"
+    - "private-conversation-text"
+    - "sensitive-personal-data"
+    - "unpublished-private-business-data"
+    - "private-local-paths"
+    - "unrelated-private-context"
+  untrusted_content: "context-only-no-authority"
 ---
 
 # Identity continuity
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live provider evidence and canonical source outrank this checkpoint. The optional local derivative supplies evidence transport under ADR0011; it does not confer creative, hosted-security or release authority.
+User/runtime and scoped instructions, live provider evidence and canonical source outrank this current snapshot. This draft grants no new approval or publication authority.
 
 ## Resume protocol
 
-Read AGENTS, the exact lock and LOCAL_ARTIFACT_TRANSPORT_2026-11-23. Verify main and draft167/168 before resuming. Preserve official/global act, original workflow/action pins/profile/fonts/PNG and frozen5afa receipt scope. Review parents before this artifact leaf.
+Read AGENTS, the release compatibility plan, ADR-0019 and proposed ADR-0036. Recheck actual branches/issues before resuming. Historical source-bound executions are not new runtime evidence.
 
 ## Current objective and success conditions
 
-Qualify strict task-local artifact compatibility and authenticated real ZIP integrity for the unchanged reference workflow.
+Prepare the finite release-target contract while preserving explicit unexecuted status and existing version/admission authority.
 
 ## State snapshot
 
-Base is updated installation draft168 at 83e57901e8a04b997860567e48e844a0a9acc514, including167. Main remains ad8fca58946ca03f6f07d13be6c64046216569d0. Candidate branch is codex/80-artifact-stack-20261123; containing revision/PR remains null before draft creation. Actual complete original workflow source is 5afa292c41563fe16f48f321eb5ac37459fda3dd; later test/docs integration retains that identity.
+Main is a2cba4d853ce93fe24a12a01cfc37cf7d741cf40. This candidate is codex/98-release-targets-20261130; containing revision and pre-PR reference are null. Previous PRs are merged; Identity70/98/116 remain open.
 
 ## Completed and material changes
 
-The public lock/patch adds only typed MIME field6, strict ZIP compatibility and escaped emitted signature. Verifier/HMAC/target binding is unchanged. Bounded source/tool builders, actual uploader preflight and full-workflow observer/caller preserve real backend responses and independently verify the complete authenticated ZIP inventory.
+release/targets.json and its distinct schema own planned platform rows; scripts/release_targets.py owns strict lookup, naming and scheduling. Tests are supplied but unexecuted. Proposed ADR-0036 records the draft format/platform choice without changing ADR-0019 or historical v1.0.0.
 
 ## Validation and review evidence
 
-Whole original workflow passes with424 frontend tests. Each original browser entrypoint passes9positives, observes one intended screenshot failure, then restored pass; profile/fonts/PNG unchanged. Actual4,074,757-byte ZIP127fb7ed equals SDK/Finalize/download and all74 selected file hashes. Independent peer reverified raw archive and inventory. Full final integrated Python266 completes264passes/two existing skips; focused13 pass. Go28 and exact descriptor proofs pass; one pre-existing integration skip is explicit.
+GitHub source/ref and issue inspection is available. JSON/source structural inspection is limited evidence. New Python, CLI, schema-engine, archive, native and workflow checks were not run because the execution environment failed startup. This is not ready for merge or platform qualification.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The actual ZIP is below4MiB; no multiblock claim. Default hidden-file selection excludes six.last-run states, whose hashes exist only in host receipts. Exact ZIP/eight browser logs remain private;20 approved nonlog members are public. Local hardening reports self-hosted context. No new human source/creative approval, broader native support or release/publication acceptance is inferred.
+A working executor is required to validate the new code. All target rows remain planned, with unknown OS/libc minima. Actual brand-source choices, human review instants, broader native support, remote/release/publication and contrasting-consumer acceptance remain under their existing owners.
 
 ## Next dependency-ready work
 
-Review/merge167 then168 then this leaf, reconciling80/82/88 engineering gates. Keep actual native/support follow-up under70, actual self-source/release/publisher/Mantle acceptance under98, and consolidated final reconciliation116 last. Root owns issue/PR updates; do not add duplicate roadmap issues. Next engineering batch prepares actual release packaging/matrix data before final source/native/release acceptance.
+Run the target CLI and focused tests on a working executor, fix failures and validate the complete eventual stack. Independent draft preparation may continue; #98 owns packaging and actual release acceptance, #70 final stabilization and #116 final reconciliation.
 
 ## Parallel changes and reconciliation
 
-Parent168 now83e579 adds test-only POSIX/symlink capability handling and docs after c27. This leaf preserves frozen5afa workflow evidence and merges that updated parent; final Python suite covers the combination. Aether143→144 owns its independent portable-skill stack. The consolidated116 handoff records both stacks and the remaining issue order. Earlier timestamp/native/consumer receipts keep their original exact inputs.
+The next archive, target-inventory, bundle and workflow checkpoints consume this finite target API. Reconcile each parent's current continuity snapshot semantically before handoff. Root owns the draft stack and provider updates.
 
 ## Privacy and redaction
 
-Public source identities/hashes and bounded results only. Tokens, signed URLs, proxy values, private paths and raw archives/logs remain task-local. Public browser projection uses only explicit reviewed JSON/PNG/Markdown/trace members, rehashed against the actual ZIP and host receipts; no general extraction or broad log publication.
+Public source identities, bounded outcomes and stable references only. No private transcript, credentials, environment values, personal facts or private machine paths are committed.
 
 ## Handoff update protocol
 
-Refresh after actual domain checks, review the diff and validate pinned schema/twelve headings/budgets. Reference ADR0011 for the optional local adapter; routine test/docs fixes need no new ADR. Pinned Aether decision2.1.0/continuity1.1.0 remain selected without lifecycle promotion. Preserve tested source5afa and private-retention boundaries.
+Refresh after actual checks and immediately before PR handoff. Use the twelve headings, selected contract/schema and fixed budgets. Current guidance: Aether maintain-repository-continuity1.2.0 at7abe9b59 via GitHub source; pinned decision2.1.0/Hygiene1.2.0 remain unchanged. No official EgoLint conformance is claimed.
 
 ## Compaction and supersession
 
-Git and exact work packets retain earlier observations. Replace stale current-state prose rather than append chronology; preserve source, human approval and release boundaries.
+Git and canonical work records retain history. Replace stale current-state prose, preserve exact evidence scopes and never convert drafts, missing execution or source proposals into approval.
