@@ -1,0 +1,127 @@
+{
+  "recordKind": "unexecuted release-preparation draft; available static/provider checks only",
+  "observedAt": "2026-11-30T07:06:56Z",
+  "representedCodeRevision": "bd46fc90c25cb70e171ba6f14a04e319190d4755",
+  "environment": {
+    "state": "failed-startup",
+    "reason": "Executor connection recovery timed out; no usable execution workspace."
+  },
+  "merged": {
+    "identity": [
+      167,
+      168,
+      169
+    ],
+    "aether": [
+      143,
+      144
+    ]
+  },
+  "mains": {
+    "identity": "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40",
+    "aether": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139"
+  },
+  "issues": {
+    "closed": [
+      80,
+      82,
+      88
+    ],
+    "remainingOpen": [
+      70,
+      98,
+      116
+    ],
+    "scope": "Child closeout retained original November22-23 execution identities; no new runtime inferred."
+  },
+  "draftStack": [
+    {
+      "checkpoint": "targets",
+      "pr": 170,
+      "branch": "codex/98-release-targets-20261130",
+      "head": "c971542e66b07f2325f3d3efbccdaaf50b454516",
+      "tree": "6d99a175139c9f354b1360ac11e9c2a99f86992b"
+    },
+    {
+      "checkpoint": "archives",
+      "pr": 171,
+      "branch": "codex/98-release-archives-20261130",
+      "head": "2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c",
+      "tree": "a4caa6eb647d17cc21d1c1f136e982e536676cfb"
+    },
+    {
+      "checkpoint": "inventory",
+      "pr": 172,
+      "branch": "codex/98-target-license-inventory-20261130",
+      "head": "eb2263ef523fa38129e5f9e691440c88f5e49585",
+      "tree": "d638c0dc27a7683ed7b93f7511f7d6eb77bbf8af"
+    },
+    {
+      "checkpoint": "bundle",
+      "pr": 173,
+      "branch": "codex/98-release-bundle-20261130",
+      "head": "288d46233e801e67aac7b5a1cd74ded6493045ba",
+      "tree": "22fa463e437e0f75b952987e1e1d44a71c1f1acc"
+    },
+    {
+      "checkpoint": "workflow",
+      "pr": null,
+      "branch": "codex/98-release-workflow-20261130",
+      "sourceHead": "bd46fc90c25cb70e171ba6f14a04e319190d4755",
+      "containingHead": null
+    }
+  ],
+  "availableChecks": [
+    {
+      "name": "GitHub scoped parent/tree/blob/ref verification",
+      "outcome": "passed",
+      "scope": "Code leaf has26 changed paths over main; Rust/product/brand/contracts/renderer paths unchanged. Root final documentation adds only continuity and work-record files."
+    },
+    {
+      "name": "Independent source review",
+      "outcome": "limited",
+      "scope": "Each checkpoint reviewed as source; findings repaired. This is not Python parse/import/runtime or platform proof."
+    },
+    {
+      "name": "Repository relative Markdown link-path inspection",
+      "outcome": "passed",
+      "documents": 10,
+      "relativeLinks": 69,
+      "missing": 0,
+      "scope": "Code leafbd46 tree paths only; external URLs/anchors and executable verify_docs not checked."
+    },
+    {
+      "name": "Orchestration JavaScript JSON/regex/reference/lexical inspections",
+      "outcome": "limited",
+      "scope": "Structured data and selected schema/profile cases inspected; not full JSON Schema conformance, Python/YAML/Bash parse or official EgoLint."
+    },
+    {
+      "name": "Workflow helper-interface token inspection",
+      "outcome": "limited",
+      "tagGates": 4,
+      "publisherWildcard": false,
+      "scope": "Expected flags/paths and frozen-selection graph inspected with authored command-double tests; no commands executed."
+    }
+  ],
+  "notRun": [
+    "Python parsing/imports and all supplied unittest modules",
+    "Full JSON Schema engine validation",
+    "Cargo target metadata execution",
+    "Deterministic real archive roundtrips",
+    "Actual extracted-binary smoke",
+    "Bash/YAML/actionlint and actual workflow command doubles",
+    "Native platform/ABI/minimum-OS/runtime/support qualification",
+    "Hosted CI, release publication and actual downloaded install/upgrade/rollback"
+  ],
+  "sourceClaims": {
+    "allTargetRows": "planned",
+    "minimumOS": "unknown",
+    "minimumLibc": "unknown",
+    "selfBrandSource": "unselected; root canonical .identity remains absent",
+    "humanReviewInstants": "not invented",
+    "historicalVersion": "v1.0.0 unchanged",
+    "newVersionTag": "not selected"
+  },
+  "nextAction": "Use a working executor and final draft leaf; run focused release helpers/tests/schema and actual Linux candidate qualification, fix failures, then complete existing70/98/116 acceptance.",
+  "publication": "No tag, release, deployment or hosted workflow dispatch performed."
+}
