@@ -7,16 +7,16 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-11-30T06:56:57Z"
+  updated_at: "2026-11-30T07:06:56Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Prepare a closed artifact manifest, checksums and conservative compatibility output for the selected target bundle."
+  purpose: "Integrate the frozen-selection multi-target workflow as an unexecuted release-preparation draft."
   includes:
-    - "Exact primary target/file/source/version/selection binding and generated manifest, matrix and checksum inventory."
-    - "Preparation versus publication export separation, including four matching passed local-archive smoke records before publisher argv."
+    - "One admitted release identity, explicit primary target builds, target inventories, extracted-binary smoke and exact bundle delivery."
+    - "Selection-bound attestation/publication guards, supplied command-double tests and a durable combined handoff."
   excludes:
     - "No platform availability, native qualification, release/tag/version selection or publication."
     - "No canonical brand-source adoption, creative/ADR approval or changes to historical release assets."
@@ -28,51 +28,51 @@ scope:
     - "continuity-checkpoint"
   canonical_sources:
     - "AGENTS.md"
-    - "docs/releases/NEXT_RELEASE_MATRIX.md"
     - "docs/decisions/ADR-0019-immutable-release-contract.md"
     - "docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md"
-    - "scripts/package_release.py"
-    - "scripts/release_inventory.py"
+    - ".github/workflows/release.yml"
+    - "scripts/verify_release_admission.py"
     - "scripts/release_bundle.py"
-    - "release/artifact-manifest.schema.json"
-    - "docs/releases/BUNDLES.md"
+    - "docs/releases/RELEASE_WORKFLOW_MATRIX.md"
+    - "docs/work/116/RELEASE_PREPARATION_2026-11-30.md"
 work:
-  objective: "Prepare a closed artifact manifest, checksums and conservative compatibility output for the selected target bundle."
+  objective: "Integrate the frozen-selection multi-target workflow as an unexecuted release-preparation draft."
   success_conditions:
-    - "Reject missing, extra, duplicate, mixed or altered target/source/selection/payload inputs."
-    - "Preserve original compressed archives while verifying members and source-owned license/runtime guidance."
-    - "Generate exact manifest/matrix/checksums without self-hash cycles; candidates and incomplete smoke evidence cannot export publication argv."
+    - "Freeze one actual admitted source/tag/version identity before the matrix; preserve advancing-main ancestry semantics."
+    - "Bind every row, complete bundle and exact publication argv to that identity and passed local-archive receipts."
+    - "Preserve action pins/token/prerelease/source gates; record all new executable checks as not-run until a working executor validates them."
   active_issue:
     provider: "github"
     id: "egohygiene/identity#98"
     url: "https://github.com/egohygiene/identity/issues/98"
   next:
     kind: "action"
-    id: "execute-closed-bundle-checks"
-    description: "On a working executor run supplied bundle/schema/CLI controls, actual archive integration and publication-blocking negatives before merge or release qualification."
+    id: "execute-complete-release-preparation-stack"
+    description: "Use a working executor and the final draft leaf to run focused Python/schema/archive/workflow checks, actual Linux candidate smoke and required documentation/frontends; correct failures before merge or release qualification."
     readiness: "blocked"
     references:
       - "https://github.com/egohygiene/identity/issues/98"
-      - "https://github.com/egohygiene/identity/pull/172"
+      - "https://github.com/egohygiene/identity/issues/70"
+      - "https://github.com/egohygiene/identity/pull/173"
     depends_on:
       - "working-execution-environment"
 state:
   base:
-    revision: "eb2263ef523fa38129e5f9e691440c88f5e49585"
-    ref: "refs/heads/codex/98-target-license-inventory-20261130"
-    verified_at: "2026-11-30T06:56:57Z"
+    revision: "288d46233e801e67aac7b5a1cd74ded6493045ba"
+    ref: "refs/heads/codex/98-release-bundle-20261130"
+    verified_at: "2026-11-30T07:06:56Z"
   candidate:
-    branch: "codex/98-release-bundle-20261130"
+    branch: "codex/98-release-workflow-20261130"
     revision: null
     pull_request: null
     handoff_state: "in-progress"
   live:
     status: "verified"
-    observed_at: "2026-11-30T06:56:57Z"
+    observed_at: "2026-11-30T07:06:56Z"
     default_branch_revision: "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40"
     issue_state: "open"
     pull_request_state: "not-applicable"
-    notes: "Prior five merges and three child issue closures are complete; Identity70/98/116 remain open. Target170, archive171 and inventory172 are draft. This bundle child follows exacteb2263; new executable checks remain blocked after workspace startup failure."
+    notes: "Prior five PRs are merged; Identity80/82/88 closed after exact-source acceptance. Only Identity70/98/116 remain open. Draft stack170-173 is open; this workflow child follows exact288d. All new runtime validation is blocked by failed workspace startup; no new release/source/human approval is selected."
   parallel_changes:
     -
       provider: "github"
@@ -86,26 +86,30 @@ state:
       provider: "github"
       id: "egohygiene/identity#172"
       url: "https://github.com/egohygiene/identity/pull/172"
+    -
+      provider: "github"
+      id: "egohygiene/identity#173"
+      url: "https://github.com/egohygiene/identity/pull/173"
 review:
   status: "partial"
-  reviewed_at: "2026-11-30T06:56:57Z"
+  reviewed_at: "2026-11-30T07:06:56Z"
   reviewed_by: "Codex"
   evidence:
     -
-      command: "GitHub exact scoped tree/blob/parent inspection"
+      command: "GitHub exact source/parent/tree/ref and relative-link inspection"
       outcome: "passed"
-      observed_at: "2026-11-30T06:56:57Z"
-      notes: "Four bundle helper/schema/test/document files over inventoryeb2263; other parent paths and modes retained."
+      observed_at: "2026-11-30T07:06:56Z"
+      notes: "Full code leafbd46 changes26 scoped paths; Rust/product/brand/contracts/renderer source is unchanged. Ten changed Markdown files have69 resolvable relative path links; this is tree inspection, not verify_docs execution."
     -
-      command: "Independent static bundle/schema/consumer review and JavaScript scalar/reference inspection"
+      command: "Independent static workflow/admission and cross-checkpoint review"
       outcome: "limited"
-      observed_at: "2026-11-30T06:56:57Z"
-      notes: "Empty-present smoke, embedded inventory policy, junction and schema-shape gaps were corrected. Nineteen supplied controls, 16 local schema references and scoped field checks do not establish Python or schema-engine behavior."
+      observed_at: "2026-11-30T07:06:56Z"
+      notes: "Seven workflow/admission/test/document files match reviewed blobs. Actual helper flags/paths, four tag gates, frozen four-field selection, complete target set, all-four smoke exporter and explicit publication argv inspected. No Python, Bash/YAML parsing or workflow execution."
     -
-      command: "python -m unittest discover -s tests -p test_release_bundle.py; actual bundle/schema/CLI integration"
+      command: "Focused release test modules, schema engine, actual helper/archive/Cargo/native/workflow and required source checks"
       outcome: "not-run"
-      observed_at: "2026-11-30T06:56:57Z"
-      notes: "No Python, candidate/release bundle execution, schema engine, archive integration, native or publication checks ran; managed execution failed startup."
+      observed_at: "2026-11-30T07:06:56Z"
+      notes: "The managed environment failed startup. All new executable checks remain unrun; test source/JSON/regex/lexical inspection does not establish merge, platform, release or publication readiness."
   environment_limitations:
     - "No usable execution environment; all new executable verification remains not-run."
     - "Static source review and JSON checks do not establish release readiness, native support or complete schema conformance."
@@ -128,48 +132,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live evidence and canonical source outrank this snapshot. Bundle metadata grants no publication or support approval.
+User/runtime and scoped instructions, live provider evidence and canonical contracts outrank this snapshot. This draft grants no release, platform or human approval.
 
 ## Resume protocol
 
-Read AGENTS, BUNDLES.md, the archive/inventory APIs and ADR-0019/proposed ADR-0036. Verify actual parent/branch/issue state and honor all unexecuted checks.
+Read AGENTS, RELEASE_PREPARATION_2026-11-30, the actual helper contracts, ADR-0019 and proposed ADR-0036. Recheck current main, draft parents and the remaining issues before selecting work.
 
 ## Current objective and success conditions
 
-Prepare a closed artifact manifest, checksums and conservative compatibility output for the selected target bundle.
+Integrate the frozen-selection multi-target workflow as an unexecuted release-preparation draft.
 
 ## State snapshot
 
-Base is inventory draft172 at eb2263ef523fa38129e5f9e691440c88f5e49585. Candidate branch is codex/98-release-bundle-20261130, with null containing revision/pre-PR reference. Main remains a2cba4d; #70/#98/#116 stay open.
+Base is bundle draft173 at 288d46233e801e67aac7b5a1cd74ded6493045ba. Candidate branch is codex/98-release-workflow-20261130; containing revision/pre-PR reference are null. Identity main remains a2cba4d; only #70/#98/#116 remain open.
 
 ## Completed and material changes
 
-scripts/release_bundle.py owns the exact target payload, manifest, compatibility table, SHA256SUMS and verified NUL asset list. It preserves original compressed bytes, consumes archive/inventory contracts, and separates optional preparation smoke from mandatory passing four-target smoke before publication argv. The distinct schema and test source accompany it.
+release.yml now defines selection, explicit native target packaging, complete aggregation and publication jobs. verify_release_admission.py adds optional frozen-selection comparison before outputs while preserving defaults. Target/archive/inventory/bundle helpers own their existing contracts. Guidance and the combined handoff preserve planned support and immutable historical v1.0.0.
 
 ## Validation and review evidence
 
-Available checks are GitHub scope/blob inspection, independent source review and JavaScript JSON/reference/scalar checks. Nineteen authored tests, Python imports/CLI, full schema conformance and archive/bundle integration remain not-run. No actual availability or support is inferred.
+Available evidence is exact GitHub object/ref/source inspection, independent static reviews and limited JavaScript JSON/regex/reference/lexical/path checks. New Python, schema-engine, archive roundtrip, extracted-binary, Cargo, Bash/YAML, native and hosted workflow checks have not run. No runtime proof is inferred from source preparation.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The execution environment failed startup. This is not ready for merge. Matching host/local-archive smoke does not itself qualify broad native support, minimum OS/libc, actual published downloads or upgrade/rollback. Physical-hardware attestation is not a newly invented support gate. Actual source/release/consumer acceptance remains under existing owners.
+Execution failed startup, so this entire new stack is not ready for merge or platform qualification. All cohorts remain planned with unknown OS/libc minima. Actual brand-source selection, full native/runtime/install, release-backed download/site/Mantle acceptance and Aether remote qualification remain open; #116 reconciles last.
 
 ## Next dependency-ready work
 
-Execute bundle tests and real source-candidate archive integration on a working executor; fix demonstrated failures and check complete workflow boundaries. Then reconcile the final source/native/release acceptance under #70/#98 and #116 last.
+On a working executor validate the final leaf with the exact planned commands and limits in the combined handoff, fix demonstrated failures, then complete actual candidate/source/native/release acceptance under #70/#98. No hosted dispatch or source approval is inferred.
 
 ## Parallel changes and reconciliation
 
-This follows drafts170/171/172. The workflow checkpoint consumes frozen selection and exact publisher argv; root owns the stack and continuity reconciliation. Unknown platform/publication evidence stays explicit.
+Review parent drafts170 through173 before this leaf. All checkpoint continuity updates are semantically reconciled, not concatenated. Existing program/policy/fleet owners retain their boundaries; no duplicate roadmap issue was created.
 
 ## Privacy and redaction
 
-Public source bindings, hashes and normalized metadata only. No credentials, private Cargo IDs/paths, environment values, personal context or private transcripts are retained.
+Public source IDs, normalized metadata and bounded outcomes only. Private paths, credentials, environment values, personal context and transcripts are excluded. Publisher NUL lists stay job-local outside the public bundle.
 
 ## Handoff update protocol
 
-Refresh after actual checks and immediately before PR handoff; keep exact parent, twelve headings and budgets. Reference ADR-0019/proposed ADR-0036 without lifecycle promotion. Available structural inspection is not official EgoLint or full executable conformance.
+Refresh after actual validation and immediately before PR handoff. Retain exact base/candidate/live separation, twelve headings and fixed budgets. Aether continuity1.2.0 was read at7abe9b59 through GitHub; pinned decision2.1.0/Hygiene1.2.0 remain unchanged. Structural checks are not official EgoLint conformance.
 
 ## Compaction and supersession
 
-Git and canonical records retain history. Replace stale current state and preserve the distinction between source preparation, static review and execution.
+Git and canonical records retain history. Replace stale state, preserve exact execution-source dates and never convert authored code or static review into qualification or human approval.
