@@ -7,16 +7,16 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-11-30T06:40:11Z"
+  updated_at: "2026-11-30T06:42:38Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Prepare deterministic target archives and exact extracted-binary smoke as an unexecuted draft."
+  purpose: "Prepare target-aware resolved build-graph license inventory without changing the legacy default contract."
   includes:
-    - "Fixed five-member platform archives, bounded format/CPU inspection and typed source/version/target/selection binding."
-    - "Exact extracted-binary local smoke with separate observed host/process architecture and unchanged source inputs."
+    - "Explicit Rust-target/source-bound metadata mode, with normal/build dependency closure and dev-only exclusion."
+    - "Legacy default report preservation, no private Cargo path IDs, and meaningful future target/source/license regressions."
   excludes:
     - "No platform availability, native qualification, release/tag/version selection or publication."
     - "No canonical brand-source adoption, creative/ADR approval or changes to historical release assets."
@@ -32,71 +32,74 @@ scope:
     - "docs/decisions/ADR-0019-immutable-release-contract.md"
     - "docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md"
     - "scripts/release_targets.py"
-    - "scripts/package_release.py"
-    - "scripts/qualify_release_archive.py"
-    - "docs/releases/PACKAGE_ARCHIVES.md"
+    - "scripts/release_inventory.py"
+    - "docs/releases/LICENSE_INVENTORY.md"
 work:
-  objective: "Prepare deterministic target archives and exact extracted-binary smoke as an unexecuted draft."
+  objective: "Prepare target-aware resolved build-graph license inventory without changing the legacy default contract."
   success_conditions:
-    - "Package exactly the selected binary, source LICENSE, target license inventory, provided SPDX and runtime guidance with normalized archive metadata."
-    - "Bind tuple, byte inventories and source preservation; refuse altered/link/clobber/nonfinite metadata cases."
-    - "Smoke the verified extracted binary without rebuilding, while keeping local execution separate from release/download/support qualification."
+    - "Preserve the original inventory/version routines and default Cargo command."
+    - "Bind explicit target metadata to paired versions and clean tracked HEAD before and after the read."
+    - "Project only the classified normal/build graph, reject unresolved licenses and malformed original sources, and emit no private Cargo IDs."
   active_issue:
     provider: "github"
     id: "egohygiene/identity#98"
     url: "https://github.com/egohygiene/identity/issues/98"
   next:
     kind: "action"
-    id: "execute-platform-archive-checks"
-    description: "On a working executor run supplied archive tests, real Linux deterministic roundtrip and extracted-binary smoke; fix failures and validate the eventual complete stack before merge."
+    id: "execute-target-inventory-checks"
+    description: "Run the supplied inventory tests, package/direct imports and actual locked/offline target metadata on a working executor; validate the eventual complete stack before merge."
     readiness: "blocked"
     references:
       - "https://github.com/egohygiene/identity/issues/98"
-      - "https://github.com/egohygiene/identity/pull/170"
+      - "https://github.com/egohygiene/identity/pull/171"
     depends_on:
       - "working-execution-environment"
 state:
   base:
-    revision: "c971542e66b07f2325f3d3efbccdaaf50b454516"
-    ref: "refs/heads/codex/98-release-targets-20261130"
-    verified_at: "2026-11-30T06:40:11Z"
+    revision: "2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c"
+    ref: "refs/heads/codex/98-release-archives-20261130"
+    verified_at: "2026-11-30T06:42:38Z"
   candidate:
-    branch: "codex/98-release-archives-20261130"
+    branch: "codex/98-target-license-inventory-20261130"
     revision: null
     pull_request: null
     handoff_state: "in-progress"
   live:
     status: "verified"
-    observed_at: "2026-11-30T06:40:11Z"
+    observed_at: "2026-11-30T06:42:38Z"
     default_branch_revision: "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40"
     issue_state: "open"
     pull_request_state: "not-applicable"
-    notes: "Prior merges and three child issue closures are complete. Target draft170 is open; this archive child follows exactc971. New source remains unexecuted after workspace startup failure. Actual canonical brand source and new human review instants remain pending."
+    notes: "Identity167-169 and Aether143-144 merged; three Identity child issues closed. Drafts170 and171 are open; this target-inventory child follows exact2bbb. Only Identity70/98/116 remain open. New code is unexecuted after workspace startup failure."
   parallel_changes:
     -
       provider: "github"
       id: "egohygiene/identity#170"
       url: "https://github.com/egohygiene/identity/pull/170"
+    -
+      provider: "github"
+      id: "egohygiene/identity#171"
+      url: "https://github.com/egohygiene/identity/pull/171"
 review:
   status: "partial"
-  reviewed_at: "2026-11-30T06:40:11Z"
+  reviewed_at: "2026-11-30T06:42:38Z"
   reviewed_by: "Codex"
   evidence:
     -
-      command: "GitHub scoped commit/tree and parent inspection"
+      command: "GitHub source/tree and exact legacy-routine comparison"
       outcome: "passed"
-      observed_at: "2026-11-30T06:40:11Z"
-      notes: "Archive source changes four owned files over target draft170; root continuity is reconciled separately. No main, version, tag, release or original source/visual acceptance is changed."
+      observed_at: "2026-11-30T06:42:38Z"
+      notes: "Three owned script/test/document blobs over archive parent2bbb. Original inventory()/cargo_version() and default metadata argv are unchanged."
     -
-      command: "Independent static archive/qualifier/test review"
+      command: "Independent static target-inventory review"
       outcome: "limited"
-      observed_at: "2026-11-30T06:40:11Z"
-      notes: "Independent static review cleared exact archive57be5740 after import, metadata, finite JSON, truthful ISA observations, Windows test-mock and fixed GZIP-header corrections. Fifteen authored controls remain unexecuted; this is not runtime qualification."
+      observed_at: "2026-11-30T06:42:38Z"
+      notes: "Graph, import, source/version and licensing scope inspected. Falsey/malformed original-source normalization guard corrected before legacy conversion. Twenty supplied test methods are coherent by inspection only."
     -
-      command: "python -m unittest discover -s tests -p test_package_release.py; package_release.py; qualify_release_archive.py"
+      command: "python -m unittest discover -s tests -p test_release_inventory.py; actual target metadata/CLI"
       outcome: "not-run"
-      observed_at: "2026-11-30T06:40:11Z"
-      notes: "All supplied controls, archive roundtrips, actual selected-binary execution and broader platform checks are unexecuted because the managed workspace failed startup."
+      observed_at: "2026-11-30T06:42:38Z"
+      notes: "Python imports/tests, Cargo graph reads, target inventory output and native integration were not executed because the managed workspace failed startup."
   environment_limitations:
     - "No usable execution environment; all new executable verification remains not-run."
     - "Static source review and JSON checks do not establish release readiness, native support or complete schema conformance."
@@ -119,48 +122,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live evidence and canonical release contracts outrank this snapshot. This draft grants no publication, support or human approval.
+User/runtime and scoped instructions, live provider evidence and canonical sources outrank this snapshot. This draft grants no publication, licensing or support approval.
 
 ## Resume protocol
 
-Read AGENTS, the target contract, package guidance, ADR-0019 and proposed ADR-0036. Verify parent and live issue/PR state before resuming.
+Read AGENTS, target/inventory guidance, ADR-0019 and proposed ADR-0036; verify parents and live tracker state. Preserve exact legacy behavior and separate SPDX ownership.
 
 ## Current objective and success conditions
 
-Prepare deterministic target archives and exact extracted-binary smoke as an unexecuted draft.
+Prepare target-aware resolved build-graph license inventory without changing the legacy default contract.
 
 ## State snapshot
 
-Base is target draft170 at c971542e66b07f2325f3d3efbccdaaf50b454516. Candidate branch is codex/98-release-archives-20261130 with null containing revision/pre-PR reference. Main remains a2cba4d; Identity70/98/116 stay open.
+Base is archive draft171 at 2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c. Candidate branch is codex/98-target-license-inventory-20261130; containing revision/pre-PR reference are null. Main is a2cba4d; #70/#98/#116 remain open.
 
 ## Completed and material changes
 
-scripts/package_release.py owns exact archive members, typed metadata binding and format/CPU inspection. scripts/qualify_release_archive.py owns bounded execution of the exact extracted binary and explicit architecture observations. Source/tests/docs are present; original release_smoke.py is unchanged.
+scripts/release_inventory.py owns the explicit target/source mode and distinct target-license schema. It traverses filtered normal/build graph edges while retaining proc/build dependencies, preserves the old default, and omits Cargo path IDs. The SPDX scan remains separately provided by the existing Syft workflow action.
 
 ## Validation and review evidence
 
-Available evidence is GitHub source/tree inspection and independent static review. Fifteen authored test methods, Python imports/CLI, real archive roundtrip, selected-binary smoke and platform/runtime behavior have not run. No prior proof is relabeled as this new execution.
+GitHub blob/tree and legacy-text comparison plus independent static review are available. Twenty authored controls, actual Cargo metadata, imports/CLI and integration behavior were not run. Source/metadata scope is not a claim about linked binary contents, exact host compilation units or legal sufficiency.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The execution environment failed startup. Fixes remain unexecuted and this is not ready for merge. Header/CPU checks do not establish ABI/minimum-OS support; local archive execution does not establish published download/install/upgrade or physical-hardware attestation. Actual source/creative and release gates remain with #98/#70.
+Execution remains blocked by workspace startup failure. Target mode needs prepared locked metadata caches; no online fallback or rewritten lock is inferred. Static review does not qualify licensing completeness, native support or release artifacts. Actual brand-source and broader release/consumer acceptance remain open.
 
 ## Next dependency-ready work
 
-Run archive controls and an actual Linux source-candidate roundtrip on a working executor, then validate the combined stack. Independent draft inventory/bundle/workflow preparation can continue with explicit not-run status.
+Run inventory tests and actual locked/offline metadata on an available executor, correct failures, then verify the full archive/bundle/workflow combination. Independent remaining draft preparation may continue with not-run status.
 
 ## Parallel changes and reconciliation
 
-This follows target draft170. Target-aware inventory, closed bundle metadata and workflow checkpoints follow separately; preserve their ownership and semantically reconcile root continuity at every handoff.
+This follows target170 and archive171. Bundle and workflow checkpoints consume the explicit target report; root coordinates their receipt APIs and continuity. Keep selected target metadata distinct from full-lockfile inventory and SPDX scan scope.
 
 ## Privacy and redaction
 
-Public code identities and bounded outcomes only. Private paths, transcripts, credentials, environment values and unrelated personal facts are excluded. Runtime receipt designs omit private path/credential values.
+Public source IDs and normalized package declarations only. Private paths, Cargo path IDs, credentials, environment values, private transcripts and unrelated personal context are excluded.
 
 ## Handoff update protocol
 
-Refresh after actual checks and before PR handoff; keep twelve headings and fixed budgets. Current Aether continuity1.2.0 at7abe9b59 was read through GitHub; decision2.1.0/Hygiene1.2.0 remain pinned. Only available structural/schema-keyword inspection is recorded, not official EgoLint conformance.
+Refresh after actual checks and before PR handoff. Retain exact parent, twelve headings and budgets; reference ADR-0019 and proposed ADR-0036 without lifecycle changes. Available continuity schema-keyword inspection is limited, not official EgoLint or executable conformance.
 
 ## Compaction and supersession
 
-Git and canonical work records retain history. Replace stale current prose; preserve exact tested-source identities and distinguish authored code, static review and unexecuted qualification.
+Git and canonical records retain history. Replace stale current state; preserve the distinction between prepared source, static review and actual execution.
