@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:egohygiene:identity:release-targets:v1",
+  "title": "Identity repository release target plan",
+  "description": "Draft packaging plan; planned rows are not qualified artifacts, minimum-platform evidence or published availability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "targets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "identity.release-targets/v1"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/target"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "aarch64-apple-darwin"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "x86_64-apple-darwin"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "x86_64-unknown-linux-gnu"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "x86_64-pc-windows-msvc"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "aarch64-unknown-linux-gnu"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "x86_64-unknown-linux-musl"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "aarch64-unknown-linux-musl"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "rustTarget"
+            ],
+            "properties": {
+              "rustTarget": {
+                "const": "aarch64-pc-windows-msvc"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pythonMinimum",
+        "pythonBundled",
+        "pythonRequiredFor",
+        "minimumOS",
+        "minimumLibc"
+      ],
+      "properties": {
+        "pythonMinimum": {
+          "const": "3.11"
+        },
+        "pythonBundled": {
+          "const": false
+        },
+        "pythonRequiredFor": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "v1-init",
+              "v1-source-preflight"
+            ]
+          }
+        },
+        "minimumOS": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "minimumLibc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rustTarget",
+        "os",
+        "architecture",
+        "abi",
+        "cohort",
+        "archiveFormat",
+        "binaryName",
+        "runnerLabel",
+        "runtime",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "rustTarget": {
+          "enum": [
+            "aarch64-apple-darwin",
+            "x86_64-apple-darwin",
+            "x86_64-unknown-linux-gnu",
+            "x86_64-pc-windows-msvc",
+            "aarch64-unknown-linux-gnu",
+            "x86_64-unknown-linux-musl",
+            "aarch64-unknown-linux-musl",
+            "aarch64-pc-windows-msvc"
+          ]
+        },
+        "os": {
+          "enum": [
+            "macos",
+            "linux",
+            "windows"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "aarch64",
+            "x86_64"
+          ]
+        },
+        "abi": {
+          "enum": [
+            "darwin",
+            "gnu",
+            "musl",
+            "msvc"
+          ]
+        },
+        "cohort": {
+          "enum": [
+            "primary",
+            "expansion"
+          ]
+        },
+        "archiveFormat": {
+          "enum": [
+            "tar.gz",
+            "zip"
+          ]
+        },
+        "binaryName": {
+          "enum": [
+            "identity",
+            "identity.exe"
+          ]
+        },
+        "runnerLabel": {
+          "enum": [
+            "macos-15",
+            "macos-15-intel",
+            "ubuntu-24.04",
+            "windows-2025",
+            null
+          ]
+        },
+        "runtime": {
+          "$ref": "#/$defs/runtime"
+        },
+        "status": {
+          "const": "planned"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "const": "macos-aarch64"
+            },
+            "rustTarget": {
+              "const": "aarch64-apple-darwin"
+            },
+            "os": {
+              "const": "macos"
+            },
+            "architecture": {
+              "const": "aarch64"
+            },
+            "abi": {
+              "const": "darwin"
+            },
+            "cohort": {
+              "const": "primary"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": "macos-15"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "macos-x86_64"
+            },
+            "rustTarget": {
+              "const": "x86_64-apple-darwin"
+            },
+            "os": {
+              "const": "macos"
+            },
+            "architecture": {
+              "const": "x86_64"
+            },
+            "abi": {
+              "const": "darwin"
+            },
+            "cohort": {
+              "const": "primary"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": "macos-15-intel"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "linux-x86_64-gnu"
+            },
+            "rustTarget": {
+              "const": "x86_64-unknown-linux-gnu"
+            },
+            "os": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "x86_64"
+            },
+            "abi": {
+              "const": "gnu"
+            },
+            "cohort": {
+              "const": "primary"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": "ubuntu-24.04"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "windows-x86_64-msvc"
+            },
+            "rustTarget": {
+              "const": "x86_64-pc-windows-msvc"
+            },
+            "os": {
+              "const": "windows"
+            },
+            "architecture": {
+              "const": "x86_64"
+            },
+            "abi": {
+              "const": "msvc"
+            },
+            "cohort": {
+              "const": "primary"
+            },
+            "archiveFormat": {
+              "const": "zip"
+            },
+            "binaryName": {
+              "const": "identity.exe"
+            },
+            "runnerLabel": {
+              "const": "windows-2025"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "linux-aarch64-gnu"
+            },
+            "rustTarget": {
+              "const": "aarch64-unknown-linux-gnu"
+            },
+            "os": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "aarch64"
+            },
+            "abi": {
+              "const": "gnu"
+            },
+            "cohort": {
+              "const": "expansion"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "linux-x86_64-musl"
+            },
+            "rustTarget": {
+              "const": "x86_64-unknown-linux-musl"
+            },
+            "os": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "x86_64"
+            },
+            "abi": {
+              "const": "musl"
+            },
+            "cohort": {
+              "const": "expansion"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "linux-aarch64-musl"
+            },
+            "rustTarget": {
+              "const": "aarch64-unknown-linux-musl"
+            },
+            "os": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "aarch64"
+            },
+            "abi": {
+              "const": "musl"
+            },
+            "cohort": {
+              "const": "expansion"
+            },
+            "archiveFormat": {
+              "const": "tar.gz"
+            },
+            "binaryName": {
+              "const": "identity"
+            },
+            "runnerLabel": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "windows-aarch64-msvc"
+            },
+            "rustTarget": {
+              "const": "aarch64-pc-windows-msvc"
+            },
+            "os": {
+              "const": "windows"
+            },
+            "architecture": {
+              "const": "aarch64"
+            },
+            "abi": {
+              "const": "msvc"
+            },
+            "cohort": {
+              "const": "expansion"
+            },
+            "archiveFormat": {
+              "const": "zip"
+            },
+            "binaryName": {
+              "const": "identity.exe"
+            },
+            "runnerLabel": {
+              "const": null
+            }
+          }
+        }
+      ]
+    }
+  }
+}

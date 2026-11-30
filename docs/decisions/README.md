@@ -23,8 +23,10 @@ ADRs 0031–0034 separately propose product-component ownership, announcement
 drafts, explicit v1 initialization candidates and native release publication.
 ADR-0035 proposes scoped Identity logo reuse, identification and distinct
 derivatives, separately from software and Kern licensing.
-These fourteen proposals have no lifecycle approval; the corpus contains 21
-accepted records and fourteen proposed records.
+ADR-0036 proposes finite multi-target release artifacts with evidence-backed
+compatibility, separately from historical release guarantees.
+These fifteen proposals have no lifecycle approval; the corpus contains 21
+accepted records and fifteen proposed records.
 
 | ID | Title | Decision status | Date | Canonical record |
 | --- | --- | --- | --- | --- |
@@ -63,6 +65,7 @@ accepted records and fourteen proposed records.
 | ADR-0033 | Prepare explicit v1 initialization candidates from local requests | proposed | 2026-11-05 | [ADR-0033](ADR-0033-explicit-v1-initialization-candidates.md) |
 | ADR-0034 | Publish verified native v1 artifacts through the existing release publisher | proposed | 2026-11-05 | [ADR-0034](ADR-0034-native-release-publication-input.md) |
 | ADR-0035 | Scope Identity logo reuse to truthful identification and distinct derivatives | proposed | 2026-11-22 | [ADR-0035](ADR-0035-scoped-logo-use-policy.md) |
+| ADR-0036 | Prepare finite multi-target release artifacts with evidence-backed compatibility | proposed | 2026-11-30 | [ADR-0036](ADR-0036-evidence-backed-multi-target-releases.md) |
 
 ## Ongoing capture
 
