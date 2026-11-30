@@ -1,6 +1,7 @@
 # Next Identity release: distribution and compatibility plan
 
-Status: **proposed release preparation, 2026-11-22**. This records the requested
+Status: **proposed release preparation, 2026-11-22; source update 2026-11-30**.
+This records the requested
 broad installability goal under [#98](https://github.com/egohygiene/identity/issues/98)
 and [#116](https://github.com/egohygiene/identity/issues/116). It does not build,
 qualify, publish or activate any new target or package channel.
@@ -21,10 +22,15 @@ change requires the appropriate higher major instead. Before release, select
 the version, reconcile all version surfaces and changelog, and name one exact
 reviewed commit. Neither the new version nor an immutable tag is selected here.
 
-The current [release workflow](../../.github/workflows/release.yml) names Linux,
-macOS and Windows source-check jobs, but packages only Linux x86-64 GNU.
-Workflow source and historical release presence do not qualify the current
-candidate or establish other prebuilt binaries.
+At merged baseline `a2cba4d853ce93fe24a12a01cfc37cf7d741cf40`, the release
+workflow named Linux, macOS and Windows source-check jobs but packaged only
+Linux x86-64 GNU. The prepared
+[four-target workflow](RELEASE_WORKFLOW_MATRIX.md) now consumes the primary
+[target rows](../../release/targets.json), with exact selection, archive,
+inventory, smoke and aggregate helpers. This is source preparation, not executed
+packaging or qualification: the November 30 executor failed to start. Every
+cohort remains planned until its own actual evidence passes; historical
+v1.0.0 support and assets remain unchanged.
 
 ## Completion order
 
@@ -173,9 +179,16 @@ never hand-color the matrix to satisfy the availability goal.
 The companion agent workflow belongs to Aether; Identity remains authoritative
 for fields, schemas, validation and CLI behavior. Record the separately released
 Aether skill version/repository pin and the compatible Identity implementation.
-The draft companion spec and skill are prepared in
-[Aether PR #139](https://github.com/egohygiene/aether/pull/139); actual compatible
-host installation, observed authoring and stable publication remain unqualified.
+The original November 22 plan recorded
+[Aether PR #139](https://github.com/egohygiene/aether/pull/139) preparation, which
+alone did not qualify a host. Separate source-bound
+[local gh 2.96 companion evidence](https://github.com/egohygiene/aether/blob/b7077965f14d230ec406a4d0f437e389f1d44b0d/docs/work/38/host-materialization-20261122/VALIDATION.md)
+and the [default three-pilot local proof](https://github.com/egohygiene/aether/blob/9266b6cb83bc93a97d60fbafca0bff679e0fa279/docs/work/38/pilot-integration-20261123/VALIDATION.md)
+are now retained under [Aether #38](https://github.com/egohygiene/aether/issues/38).
+The latter passes all five local scenarios at code `9fd9f438d08fd88a9ba2102d1205191c91afce77`;
+the companion receipt keeps its earlier represented source. Neither is new
+execution of later source. Overall remote readiness, observed agent-use
+acceptance, stable promotion and release publication remain unqualified.
 Installing agent instructions with `gh skill` does not install the Rust binary
 or Python runtime. Neither skill availability nor source merge qualifies a
 binary cohort or public release.
@@ -183,5 +196,7 @@ binary cohort or public release.
 The existing [release process](RELEASE_PROCESS.md),
 [accepted immutable-release decision](../decisions/ADR-0019-immutable-release-contract.md)
 and [owner packet](../work/98/OWNER_PACKET.md) retain tag, review, publication,
-site and rollback boundaries. This plan prepares the requested broader scope
-without modifying workflows, package versions, release tags or release assets.
+site and rollback boundaries. The original November 22 plan made no workflow,
+version, tag or asset change. The November 30 draft prepares workflow/helper
+source for that broader scope, with runtime qualification still not run;
+package versions, historical release tags and released assets are unchanged.
