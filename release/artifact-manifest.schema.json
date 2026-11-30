@@ -42,8 +42,7 @@
       "type": "object",
       "minProperties": 3,
       "propertyNames": {
-        "type": "string",
-        "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]*$"
+        "$ref": "#/$defs/filename"
       },
       "additionalProperties": {
         "$ref": "#/$defs/file"
@@ -60,11 +59,11 @@
   "$defs": {
     "sha": {
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "git": {
       "type": "string",
-      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
     },
     "selection": {
       "type": "object",
@@ -80,7 +79,8 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "pattern": "^v(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
         },
         "tag_object_sha": {
           "oneOf": [
@@ -97,7 +97,7 @@
         },
         "version": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
         }
       }
     },
@@ -299,21 +299,33 @@
           "$ref": "#/$defs/runtime"
         },
         "archiveFile": {
-          "type": [
-            "string",
-            "null"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "receiptFile": {
-          "type": [
-            "string",
-            "null"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "localArchiveSmokeFile": {
-          "type": [
-            "string",
-            "null"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/filename"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "binary": {
@@ -336,6 +348,11 @@
           "const": false
         }
       }
+    },
+    "filename": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]*(?![\\s\\S])"
     }
   },
   "allOf": [

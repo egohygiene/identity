@@ -9,12 +9,16 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import stat
+from types import SimpleNamespace
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -78,6 +82,31 @@ class SelectionTests(unittest.TestCase):
         )
         self.assertEqual(help_result.returncode, 0, help_result.stderr)
         self.assertIn("assemble", help_result.stdout)
+
+    def test_schema_scalar_patterns_reject_final_newlines_and_non_versions(self):
+        schema = json.loads((ROOT / "release/artifact-manifest.schema.json").read_text(encoding="utf-8"))
+        cases = (
+            (schema["$defs"]["sha"]["pattern"], ("a" * 64,), ("a" * 64 + "\n", "short")),
+            (schema["$defs"]["git"]["pattern"], ("b" * 40, "c" * 64), ("b" * 40 + "\n", "short")),
+            (schema["$defs"]["selection"]["properties"]["version"]["pattern"],
+             ("1.0.0", "1.0.0-rc.1+build.2"), ("not-semver", "1.0.0\n", "v1.0.0")),
+            (schema["$defs"]["filename"]["pattern"],
+             ("identity-1.0.0-linux-x86_64-gnu.tar.gz",), ("payload\n", "a/../b", "file:stream")),
+        )
+        for pattern, accepted, rejected in cases:
+            for value in accepted:
+                with self.subTest(value=value):
+                    self.assertIsNotNone(re.search(pattern, value))
+            for value in rejected:
+                with self.subTest(value=value):
+                    self.assertIsNone(re.search(pattern, value))
+
+    def test_junction_directory_is_refused_before_inventory_read(self):
+        observed = SimpleNamespace(st_mode=stat.S_IFDIR | 0o755, st_reparse_tag=0xA0000003)
+        with mock.patch.object(Path, "lstat", return_value=observed), mock.patch.object(Path, "iterdir") as inventory:
+            with self.assertRaisesRegex(bundle.BundleError, "junction"):
+                bundle.directory_entries(Path("junction-fixture"))
+            inventory.assert_not_called()
 
     def test_json_duplicate_keys_and_nonfinite_values_are_rejected(self):
         for data in (b'{"a":1,"a":2}', b'{"a":NaN}', b'[]', '{"a":1}'.encode("utf-16")):
@@ -297,6 +326,50 @@ class BundleIntegrationTests(unittest.TestCase):
             receipt_path.write_bytes(bundle.json_bytes(altered))
             with self.subTest(member=member), self.assertRaisesRegex(bundle.BundleError, message):
                 self.assemble("rewritten-" + member.replace(".", "-"))
+        archive_path.write_bytes(original_archive)
+        receipt_path.write_bytes(original_receipt)
+
+    def test_present_empty_smoke_sidecar_is_invalid_and_not_silently_omitted(self):
+        target = self.targets[0]
+        (self.inputs / target["id"] / "local-archive-smoke.json").write_bytes(b"")
+        with self.assertRaises(bundle.BundleError):
+            self.assemble("empty-provided-smoke")
+        self.assertFalse((self.work / "empty-provided-smoke").exists())
+
+    def test_coherent_embedded_inventory_rewrite_cannot_publish_private_or_unresolved_data(self):
+        target = self.targets[0]
+        receipt_path = self.inputs / target["id"] / "target-receipt.json"
+        original_receipt = receipt_path.read_bytes()
+        receipt = json.loads(original_receipt)
+        archive_path = self.inputs / target["id"] / receipt["archive"]["filename"]
+        original_archive = archive_path.read_bytes()
+        members = {
+            name: bundle._member_bytes(original_archive, target, name)
+            for name in receipt["members"]
+        }
+        cases = (
+            {"source": "/Users/private"},
+            {"source": "registry+https://fixture-token@example.invalid/index"},
+            {"source": "git+https://example.invalid/repo?token=fixture"},
+            {"license": " NONE "},
+            {"license": "MIT OR NOASSERTION"},
+            {"license": "MIT OR UNKNOWN"},
+            {"license": "MIT OR LicenseRef-Custom"},
+            {"license": "MIT OR DocumentRef-Custom:LicenseRef-Example"},
+        )
+        for index, fields in enumerate(cases):
+            inventory = json.loads(members["LICENSE_INVENTORY.json"])
+            inventory["packages"][0].update(fields)
+            changed = {**members, "LICENSE_INVENTORY.json": bundle.json_bytes(inventory)}
+            rewritten = package_release.archive_bytes(changed, target)
+            altered = json.loads(original_receipt)
+            altered["archive"].update(bundle.fingerprint(rewritten))
+            altered["members"] = package_release.member_inventory(changed, target)
+            archive_path.write_bytes(rewritten)
+            receipt_path.write_bytes(bundle.json_bytes(altered))
+            with self.subTest(fields=fields), self.assertRaisesRegex(bundle.BundleError, "target inventory"):
+                self.assemble(f"unresolved-inventory-{index}")
+            self.assertFalse((self.work / f"unresolved-inventory-{index}").exists())
         archive_path.write_bytes(original_archive)
         receipt_path.write_bytes(original_receipt)
 

@@ -28,10 +28,12 @@ if __package__:
     from . import package_release as archive_lib
     from .release_targets import artifact_filename, get_target, load_targets
     from .verify_release import SEMVER
+    from .release_inventory import validate_target_package_source
 else:
     import package_release as archive_lib
     from release_targets import artifact_filename, get_target, load_targets
     from verify_release import SEMVER
+    from release_inventory import validate_target_package_source
 
 
 OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")  # Basic shape only; no remote admission.
@@ -127,14 +129,23 @@ def regular_bytes(path: Path, *, limit: int = MAX_FILE_BYTES) -> bytes:
         raise BundleError("payload input is missing, unreadable or linked") from error
 
 
-def directory_entries(path: Path) -> set[str]:
+def require_directory(path: Path) -> None:
     try:
-        mode = path.lstat().st_mode
-        if not stat.S_ISDIR(mode):
-            raise BundleError("payload directory must be an actual directory, not a link")
-        return {child.name for child in path.iterdir()}
+        observed = path.lstat()
+        junction_tag = getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003)
+        if (not stat.S_ISDIR(observed.st_mode)
+                or getattr(observed, "st_reparse_tag", 0) == junction_tag):
+            raise BundleError("payload directory must be an actual directory, not a link or junction")
     except OSError as error:
         raise BundleError("payload directory is missing or unreadable") from error
+
+
+def directory_entries(path: Path) -> set[str]:
+    require_directory(path)
+    try:
+        return {child.name for child in path.iterdir()}
+    except OSError as error:
+        raise BundleError("payload directory is unreadable") from error
 
 
 def normalize_selection(value: Any, *, candidate: bool = False) -> dict[str, Any]:
@@ -248,8 +259,14 @@ def _validate_inventory(data: bytes, target: dict[str, Any], selection: dict[str
         require_keys(package, {"name", "version", "source", "license"}, "license package")
         if any(not isinstance(package[key], str) or not package[key].strip() for key in package):
             raise BundleError("license package fields must be nonempty strings")
-        if package["license"].strip() in {"NOASSERTION", "NONE"}:
-            raise BundleError("target inventory cannot hide a missing license declaration")
+        try:
+            validate_target_package_source(package["source"])
+        except RuntimeError as error:
+            raise BundleError("target inventory has an unsupported or private package source") from error
+        tokens = re.findall(r"[A-Za-z0-9.+:-]+", package["license"])
+        if any(token.upper() in {"NONE", "NOASSERTION", "UNKNOWN"}
+               or token.startswith(("LicenseRef-", "DocumentRef-")) for token in tokens):
+            raise BundleError("target inventory cannot hide a missing or unresolved license declaration")
         identity = (package["name"], package["version"], package["source"])
         if identity in identities:
             raise BundleError("target inventory contains duplicate package identities")
@@ -457,11 +474,11 @@ def _build_outputs(
             continue
         archive, raw_receipt, raw_smoke = payloads[target["rustTarget"]]
         receipt = validate_package(root, raw_receipt, archive, target, selection, candidate=candidate)
-        smoke = validate_smoke(raw_smoke, receipt, target, selection, candidate=candidate) if raw_smoke else None
+        smoke = validate_smoke(raw_smoke, receipt, target, selection, candidate=candidate) if raw_smoke is not None else None
         archive_name = artifact_filename(target, selection["version"])
         stem = f"identity-{selection['version']}-{target['id']}"
         receipt_name = stem + ".receipt.json"
-        smoke_name = stem + ".local-archive-smoke.json" if raw_smoke else None
+        smoke_name = stem + ".local-archive-smoke.json" if raw_smoke is not None else None
         for name, data in ((archive_name, archive), (receipt_name, raw_receipt)):
             _filename(name)
             if name in outputs:
@@ -518,8 +535,7 @@ def assemble_bundle(
     validate_context(root, selection)
     if os.path.lexists(output):
         raise BundleError("bundle output must be new")
-    if not stat.S_ISDIR(output.parent.lstat().st_mode):
-        raise BundleError("bundle output parent must be an actual directory")
+    require_directory(output.parent)
     output.mkdir(mode=0o700)
     try:
         for name, data in outputs.items():

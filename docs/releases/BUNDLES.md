@@ -17,9 +17,12 @@ The input parent contains one actual directory per targetId. Each contains only
 the target archive and target-receipt.json, with an optional separately produced
 local-archive-smoke.json. File and directory links, extra/missing targets or files,
 duplicates, unsafe names, mixed source/version/tag identities and changed hashes
-fail. Per-target archives are rechecked against their exact five-member
+fail. Known NTFS junction directories are refused before their inventory is read.
+Per-target archives are rechecked against their exact five-member
 inventory, executable format/CPU, source-owned license/runtime guidance and
-embedded target-license/SPDX metadata.
+embedded target-license/SPDX metadata. Embedded inventory sources and unresolved
+license tokens follow the same pure target-inventory policy; bytes are preserved,
+not silently rewritten. A present empty smoke sidecar is invalid.
 
 The builder consumes a supplied admission selection; its integrity and source
 checks do not authenticate a remote tag, compilation or a host command record. The workflow must
@@ -66,7 +69,9 @@ per-target receipt/smoke sidecars, COMPATIBILITY.md, release-manifest.json and
 SHA256SUMS. The manifest files map covers ordinary payload and the generated
 matrix, excluding itself and SHA256SUMS. SHA256SUMS covers every selected output,
 including the manifest and matrix, excluding only itself. There is no recursive
-self-hash. Exact canonical regeneration rejects missing, extra or changed files,
+self-hash. JSON Schema describes strict scalar/structural boundaries. Dynamic
+source/tag equality and cross-file relationships remain authoritative helper
+checks; the schema alone does not establish those facts. Exact canonical regeneration rejects missing, extra or changed files,
 manifest/claim tampering and rewritten checksum attempts.
 
 Individual archive and JSON limits follow the shared package verifier (currently
