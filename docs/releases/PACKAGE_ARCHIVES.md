@@ -97,12 +97,15 @@ generate-two, verify-two. Only zero exits, matching digests and preserved
 inputs produce a passed receipt. Logs are represented by output hashes;
 private temporary paths are not serialized.
 
-Observed OS, process and native architecture must agree with the target.
-macOS probes native architecture and Rosetta state; Windows uses
-IsWow64Process2; Linux records matching kernel/process architecture.
-Unknown or observed translated contexts fail rather than supply native evidence.
-These observations are bounded host-matching execution evidence, not physical
-hardware attestation or detection of every possible hypervisor/emulator.
+Observed OS, process and host architecture must agree with the target. The
+receipt records hostArchitecture and explicit architectureSources. Linux reads
+a bounded ELF header from the current process's kernel-owned /proc/self/exe
+view, separately from uname's host-reported architecture. macOS labels its
+platform.machine value as process-reported and cross-checks hardware architecture
+and Rosetta sysctls. Windows uses the process/native values of IsWow64Process2.
+Unknown or observed translated contexts fail. These are bounded host-matching
+observations, not independent physical hardware attestation or detection of
+every possible hypervisor/emulator.
 
 The smoke establishes local archive execution only. Published download,
 clean installation, offline availability, upgrade/uninstall/rollback,

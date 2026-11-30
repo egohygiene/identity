@@ -48,34 +48,60 @@ def _probe(arguments: list[str]) -> subprocess.CompletedProcess:
         raise package.PackageError("host translation probe was unavailable") from error
 
 
+def linux_process_architecture() -> str:
+    """Inspect the current executable's ISA, not a second uname-derived value.
+
+    /proc/self/exe is a fixed kernel-owned process view, intentionally followed;
+    no caller-selected path is substituted. Only its first 64 bytes are read.
+    This observation is not proof of physical hardware or absence of emulation.
+    """
+    try:
+        with open("/proc/self/exe", "rb") as executable:
+            header = executable.read(64)
+    except OSError as error:
+        raise package.PackageError("Linux process executable ISA is unavailable") from error
+    if len(header) != 64 or header[:7] != b"\x7fELF\x02\x01\x01":
+        raise package.PackageError("Linux process executable is not known ELF64")
+    result = {62: "x86_64", 183: "aarch64"}.get(int.from_bytes(header[18:20], "little"))
+    if result is None:
+        raise package.PackageError("Linux process executable ISA is unknown")
+    return result
+
+
 def host_observation(target: dict) -> dict:
     system = {"Linux": "linux", "Darwin": "macos", "Windows": "windows"}.get(platform.system())
     if system != target["os"]:
         raise package.PackageError("archive target operating system does not match this host")
-    process_arch = architecture(platform.machine())
     if system == "linux":
-        native_arch = architecture(os.uname().machine)
+        process_arch = linux_process_architecture()
+        host_arch = architecture(os.uname().machine)
+        sources = {"process": "linux-proc-self-exe-elf64", "host": "linux-uname"}
         mechanism = "linux-kernel-process"
     elif system == "macos":
+        # This is explicitly process-reported architecture, cross-checked with
+        # the native-architecture and translation sysctl observations below.
+        process_arch = architecture(platform.machine())
         hardware = _probe(["sysctl", "-n", "hw.optional.arm64"])
         if hardware.returncode or hardware.stdout.strip() not in {b"0", b"1"}:
-            raise package.PackageError("macOS native architecture could not be observed")
-        native_arch = "aarch64" if hardware.stdout.strip() == b"1" else "x86_64"
+            raise package.PackageError("macOS host architecture could not be observed")
+        host_arch = "aarch64" if hardware.stdout.strip() == b"1" else "x86_64"
         translated = _probe(["sysctl", "-n", "sysctl.proc_translated"])
         if translated.returncode == 0:
             if translated.stdout.strip() not in {b"0", b"1"}:
                 raise package.PackageError("macOS translation observation is unknown")
             if translated.stdout.strip() == b"1":
-                raise package.PackageError("translated Rosetta execution is not native-target evidence")
+                raise package.PackageError("translated Rosetta execution is not host-matching evidence")
         elif b"unknown oid" not in translated.stderr.lower():
             raise package.PackageError("macOS translation probe failed")
-        # An absent proc_translated key is accepted only with matching independent
-        # native hardware-architecture and process observations below.
+        # An absent proc_translated key is accepted only when the independent
+        # host architecture and process-reported architecture also match.
+        sources = {"process": "macos-platform-machine", "host": "macos-sysctl-hw-optional-arm64"}
         mechanism = "macos-sysctl"
     else:
         try:
             from ctypes import wintypes
             kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel.GetCurrentProcess.argtypes = []
             kernel.GetCurrentProcess.restype = wintypes.HANDLE
             kernel.IsWow64Process2.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.USHORT),
                                              ctypes.POINTER(wintypes.USHORT)]
@@ -84,16 +110,20 @@ def host_observation(target: dict) -> dict:
             native_machine = wintypes.USHORT()
             if not kernel.IsWow64Process2(kernel.GetCurrentProcess(), ctypes.byref(process_machine),
                                          ctypes.byref(native_machine)):
-                raise package.PackageError("Windows native architecture probe failed")
-            native_arch = {0x8664: "x86_64", 0xAA64: "aarch64"}.get(native_machine.value)
-            if native_arch is None or process_machine.value != 0:
+                raise package.PackageError("Windows host/process architecture probe failed")
+            machine_names = {0x8664: "x86_64", 0xAA64: "aarch64"}
+            host_arch = machine_names.get(native_machine.value)
+            process_arch = host_arch if process_machine.value == 0 else machine_names.get(process_machine.value)
+            if host_arch is None or process_arch is None or process_machine.value != 0:
                 raise package.PackageError("Windows translated or unknown process architecture")
         except (AttributeError, OSError) as error:
-            raise package.PackageError("Windows native architecture probe was unavailable") from error
+            raise package.PackageError("Windows architecture probe was unavailable") from error
+        sources = {"process": "windows-iswow64process2-process", "host": "windows-iswow64process2-native"}
         mechanism = "windows-iswow64process2"
-    if process_arch != native_arch or native_arch != target["architecture"]:
+    if process_arch != host_arch or host_arch != target["architecture"]:
         raise package.PackageError("host/process/declared architectures do not all match")
-    return {"system": system, "processArchitecture": process_arch, "nativeArchitecture": native_arch,
+    return {"system": system, "processArchitecture": process_arch, "hostArchitecture": host_arch,
+            "architectureSources": sources,
             "translation": {"status": "not-detected", "mechanism": mechanism},
             "physicalHardwareAttested": False}
 

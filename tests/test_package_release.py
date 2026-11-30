@@ -196,6 +196,12 @@ class PackageReleaseTests(unittest.TestCase):
         with self.assertRaises(package.PackageError):
             package._metadata_members(row, VERSION, SOURCE, executable(row), b"MIT\n",
                                       inventory(row), b'{"spdxVersion":"SPDX-2.3"}')
+        for placeholder in ("NOASSERTION", " NONE ", " NOASSERTION "):
+            changed = copy.deepcopy(original)
+            changed["packages"][0]["license"] = placeholder
+            with self.subTest(placeholder=placeholder), self.assertRaises(package.PackageError):
+                package._metadata_members(row, VERSION, SOURCE, executable(row), b"MIT\n",
+                                          package.json_bytes(changed), sbom())
         with self.assertRaises(package.PackageError):
             package.parse_json(b'{"schema":"first","schema":"second"}')
 
@@ -277,6 +283,16 @@ class PackageReleaseTests(unittest.TestCase):
                                               license_file, sbom_file, first)
             _, loaded, _, _ = package.load_package(root, first)
             self.assertEqual(loaded, receipt)
+            for field in ("runtime-bool", "binary-size"):
+                altered = copy.deepcopy(receipt)
+                if field == "runtime-bool":
+                    altered["runtime"]["pythonBundled"] = 0
+                else:
+                    altered["binary"]["bytes"] = float(altered["binary"]["bytes"])
+                (first / package.RECEIPT_NAME).write_bytes(package.json_bytes(altered))
+                with self.subTest(field=field), self.assertRaises(package.PackageError):
+                    package.load_package(root, first)
+            (first / package.RECEIPT_NAME).write_bytes(package.json_bytes(receipt))
             self.assertEqual(receipt["claims"]["nativeExecution"], "not-run")
             with self.assertRaises(package.PackageError):
                 package.package_release(root, binary, row["rustTarget"], VERSION, commit,
@@ -300,6 +316,39 @@ class PackageReleaseTests(unittest.TestCase):
         with mock.patch.object(smoke.platform, "system", return_value="Linux"):
             with self.assertRaises(package.PackageError):
                 smoke.host_observation(target("x86_64-pc-windows-msvc"))
+
+    def test_linux_process_isa_is_read_independently_of_reported_kernel_arch(self):
+        row = target()
+        header = executable(row)
+        with mock.patch("builtins.open", return_value=io.BytesIO(header)) as opened:
+            self.assertEqual(smoke.linux_process_architecture(), "x86_64")
+            opened.assert_called_once_with("/proc/self/exe", "rb")
+        with mock.patch("builtins.open", return_value=io.BytesIO(b"unknown")), self.assertRaises(package.PackageError):
+            smoke.linux_process_architecture()
+        uname = mock.Mock(machine="x86_64")
+        with mock.patch.object(smoke.platform, "system", return_value="Linux"), \
+             mock.patch.object(smoke.os, "uname", return_value=uname), \
+             mock.patch.object(smoke, "linux_process_architecture", return_value="aarch64"), \
+             self.assertRaises(package.PackageError):
+            smoke.host_observation(row)
+        with mock.patch.object(smoke.platform, "system", return_value="Linux"), \
+             mock.patch.object(smoke.platform, "machine", return_value="aarch64"), \
+             mock.patch.object(smoke.os, "uname", return_value=uname), \
+             mock.patch.object(smoke, "linux_process_architecture", return_value="x86_64"):
+            observed = smoke.host_observation(row)
+            self.assertEqual(observed["processArchitecture"], "x86_64")
+            self.assertEqual(observed["hostArchitecture"], "x86_64")
+            self.assertEqual(observed["architectureSources"]["process"], "linux-proc-self-exe-elf64")
+            self.assertIs(observed["physicalHardwareAttested"], False)
+
+    def test_nonfinite_json_metadata_is_not_admitted(self):
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            for document in ('{"value":' + constant + '}', '{"outer":[{"value":' + constant + '}]}'):
+                with self.subTest(document=document), self.assertRaises(package.PackageError):
+                    package.parse_json(document.encode())
+        depth = sys.getrecursionlimit() + 20
+        with self.assertRaises(package.PackageError):
+            package.parse_json(b'{"outer":' * depth + b"0" + b"}" * depth)
 
     def test_smoke_bounds_and_hash_binds_selected_binary(self):
         row = target()

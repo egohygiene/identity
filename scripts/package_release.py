@@ -57,7 +57,7 @@ def sha256(data: bytes) -> str:
 
 
 def json_bytes(value: object) -> bytes:
-    return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
 
 
 def _pairs(pairs):
@@ -69,10 +69,14 @@ def _pairs(pairs):
     return result
 
 
+def _invalid_constant(value):
+    raise PackageError("JSON numbers must be finite")
+
+
 def parse_json(data: bytes) -> dict:
     try:
-        result = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs)
-    except (UnicodeError, json.JSONDecodeError) as error:
+        result = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_invalid_constant)
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
         raise PackageError("metadata must be UTF-8 JSON") from error
     if not isinstance(result, dict):
         raise PackageError("metadata must be a JSON object")
@@ -227,7 +231,7 @@ def _metadata_members(target: dict, version: str, source_commit: str, binary: by
     if document.get("missingLicenseDeclarations") != [] or not isinstance(document.get("packages"), list) or not document["packages"]:
         raise PackageError("target license inventory is empty or has missing licenses")
     for package in document["packages"]:
-        if not isinstance(package, dict) or not isinstance(package.get("license"), str) or not package["license"].strip() or package["license"] in {"NOASSERTION", "NONE"}:
+        if not isinstance(package, dict) or not isinstance(package.get("license"), str) or not package["license"].strip() or package["license"].strip() in {"NOASSERTION", "NONE"}:
             raise PackageError("target package has an undeclared license")
     spdx = parse_json(sbom)
     if spdx.get("spdxVersion") not in {"SPDX-2.2", "SPDX-2.3"} or spdx.get("SPDXID") != "SPDXRef-DOCUMENT":
@@ -414,7 +418,7 @@ def load_package(repository_root: Path, package_directory: Path, selection: dict
         raise PackageError("package selection must contain only the fixed release identity")
     if selection is not None and selection_identity(selection, source_commit, version) != frozen:
         raise PackageError("selected release identity differs from package receipt")
-    if receipt["targetId"] != target["id"] or receipt["runtime"] != target["runtime"] or receipt["claims"] != CLAIMS or receipt["sbomScope"] != "provided-source-build-scan":
+    if receipt["targetId"] != target["id"] or json_bytes(receipt["runtime"]) != json_bytes(target["runtime"]) or receipt["claims"] != CLAIMS or receipt["sbomScope"] != "provided-source-build-scan":
         raise PackageError("package receipt target/runtime/claim differs from declared package profile")
     metadata = receipt["archive"]
     filename = artifact_filename(target, version)
@@ -432,7 +436,7 @@ def load_package(repository_root: Path, package_directory: Path, selection: dict
     binary = members[target["binaryName"]]
     expected_binary = {"filename": target["binaryName"], **inspect_executable(binary, target),
                        "bytes": len(binary), "sha256": sha256(binary)}
-    if receipt["binary"] != expected_binary:
+    if json_bytes(receipt["binary"]) != json_bytes(expected_binary):
         raise PackageError("binary identity differs from package receipt")
     canonical = _metadata_members(target, version, source_commit, binary, regular_bytes(root / "LICENSE"),
                                   members["LICENSE_INVENTORY.json"], members["SBOM.spdx.json"])
