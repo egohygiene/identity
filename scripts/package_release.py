@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import subprocess
@@ -25,13 +26,13 @@ import zlib
 try:
     from scripts.release_targets import artifact_filename, get_target
     from scripts.verify_release import SEMVER, package_version, renderer_version
-    from scripts.verify_release_admission import OBJECT_ID
 except ModuleNotFoundError:
     from release_targets import artifact_filename, get_target
     from verify_release import SEMVER, package_version, renderer_version
-    from verify_release_admission import OBJECT_ID
 
 SCHEMA = "identity.target-package/v1"
+# Receipt field shape only; actual remote tag admission stays in verify_release_admission.
+OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 MAX_BINARY = 256 * 1024 * 1024
 MAX_METADATA = 16 * 1024 * 1024
 MAX_EXPANDED = MAX_BINARY + MAX_METADATA * 2 + 1024 * 1024

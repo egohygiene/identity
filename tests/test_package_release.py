@@ -107,6 +107,23 @@ class PackageReleaseTests(unittest.TestCase):
         with self.assertRaises(package.PackageError):
             package.inspect_executable(executable(target()), target("x86_64-pc-windows-msvc"))
 
+    def test_scripts_support_namespace_and_direct_cli_imports(self):
+        environment = {key: value for key, value in os.environ.items()
+                       if key not in {"PYTHONPATH", "PYTHONHOME"}}
+        with tempfile.TemporaryDirectory() as temporary:
+            code = (
+                "import sys;sys.path.insert(0,sys.argv[1]);"
+                "from scripts import package_release,qualify_release_archive;"
+                "assert package_release.SCHEMA=='identity.target-package/v1'"
+            )
+            imported = subprocess.run([sys.executable, "-I", "-c", code, str(ROOT)],
+                                      cwd=temporary, env=environment, capture_output=True, timeout=30)
+            self.assertEqual(imported.returncode, 0, imported.stderr)
+            for filename in ("package_release.py", "qualify_release_archive.py"):
+                completed = subprocess.run([sys.executable, str(ROOT / "scripts" / filename), "--help"],
+                                           cwd=temporary, env=environment, capture_output=True, timeout=30)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+
     def test_tar_and_zip_repeat_bytes_and_roundtrip_exact_inventory(self):
         for triple in ("x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"):
             row = target(triple)
