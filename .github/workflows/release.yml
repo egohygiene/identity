@@ -9,6 +9,11 @@ on:
   pull_request:
     paths:
       - ".github/workflows/release.yml"
+      - "release/**"
+      - "scripts/release_targets.py"
+      - "scripts/package_release.py"
+      - "scripts/qualify_release_archive.py"
+      - "scripts/release_bundle.py"
       - "dev/browser/**"
       - "scripts/qualify_browser.py"
       - "tests/test_qualify_browser.py"
@@ -96,20 +101,19 @@ jobs:
       - name: Prove clean-room generation is reproducible
         run: python scripts/release_smoke.py --repository-root "."
 
-  package-linux:
-    name: Package Linux release artifact
+  select-release:
+    name: Freeze admitted release selection and target matrix
     needs:
       - release-gate
       - validate-renderer
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     outputs:
-      release_tag_object: ${{ steps.release-admission.outputs.tag_object_sha }}
-    permissions:
-      contents: read
-      attestations: write
-      id-token: write
+      release_tag_object: ${{ steps.release-selection.outputs.tag_object_sha }}
+      release_version: ${{ steps.release-selection.outputs.version }}
+      release_commit: ${{ steps.release-selection.outputs.commit }}
+      matrix: ${{ steps.release-selection.outputs.matrix }}
 
     steps:
       - name: Checkout Identity
@@ -118,147 +122,325 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Admit the remote annotated release selection
-        id: release-admission
+      - name: Install pinned Python runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Freeze release selection and target matrix
+        id: release-selection
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/verify_release_admission.py \
+          python scripts/verify_release_admission.py \
             --repository-root "." \
             --tag "${GITHUB_REF_NAME}" \
             --expected-commit "${GITHUB_SHA}" \
-            --github-output "${GITHUB_OUTPUT}"
+            --github-output "${GITHUB_OUTPUT}" > "${RUNNER_TEMP}/identity-release-selection.json"
+          matrix="$(python scripts/release_targets.py matrix --repository-root "." --cohort primary)"
+          printf 'version=%s\ncommit=%s\nmatrix=%s\n' \
+            "${GITHUB_REF_NAME#v}" "${GITHUB_SHA}" "${matrix}" >> "${GITHUB_OUTPUT}"
+
+      - name: Retain the frozen release selection
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: identity-release-selection
+          path: "${{ runner.temp }}/identity-release-selection.json"
+          if-no-files-found: error
+          retention-days: 14
+
+  package-targets:
+    name: Package ${{ matrix.target_id }}
+    needs: select-release
+    if: github.ref_type == 'tag'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select-release.outputs.matrix) }}
+    env:
+      RELEASE_TARGET: ${{ matrix.target }}
+      BINARY_NAME: ${{ matrix.binary_name }}
+      RELEASE_VERSION: ${{ needs.select-release.outputs.release_version }}
+      RELEASE_COMMIT: ${{ needs.select-release.outputs.release_commit }}
+      EXPECTED_TAG_OBJECT: ${{ needs.select-release.outputs.release_tag_object }}
+
+    steps:
+      - name: Checkout admitted Identity source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.select-release.outputs.release_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pinned Python runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Download the frozen release selection
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: identity-release-selection
+          path: "${{ runner.temp }}/identity-release-selection"
+
+      - name: Admit the frozen selection before target build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/verify_release_admission.py \
+            --repository-root "." \
+            --tag "${GITHUB_REF_NAME}" \
+            --expected-commit "${GITHUB_SHA}" \
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
 
       - name: Install pinned Rust toolchain
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "1.97.1" --profile "minimal"
+          rustup toolchain install "1.97.1" --profile "minimal" --target "${RELEASE_TARGET}"
 
-      - name: Verify exact release tag and build the CLI
+      - name: Verify exact release metadata and build the selected target
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/verify_release.py \
+          python scripts/verify_release.py --repository-root "." --tag "${GITHUB_REF_NAME}"
+          cargo fetch --locked
+          cargo build --locked --release --target "${RELEASE_TARGET}"
+
+      - name: Generate target-resolved dependency license inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/release_inventory.py \
             --repository-root "." \
-            --tag "${GITHUB_REF_NAME}"
-          cargo build --locked --release
+            --target "${RELEASE_TARGET}" \
+            --source-commit "${RELEASE_COMMIT}" \
+            --output "${RUNNER_TEMP}/identity-release-inputs/license-inventory.json"
 
-      - name: Generate locked dependency license inventory
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/release_inventory.py \
-            --repository-root "." \
-            --output "dist/identity-${GITHUB_REF_NAME#v}-license-inventory.json"
-
-      - name: Create deterministic Linux archive
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          mkdir --parents "dist"
-          install --mode "0755" "target/release/identity" "dist/identity"
-          tar \
-            --create \
-            --gzip \
-            --file "dist/identity-${version}-linux-x86_64-gnu.tar.gz" \
-            --directory "dist" \
-            --sort "name" \
-            --mtime "@0" \
-            --owner "0" \
-            --group "0" \
-            --numeric-owner \
-            "identity"
-
-      - name: Generate SPDX software bill of materials
+      - name: Generate source and build workspace SPDX inventory
         uses: anchore/sbom-action@65f438523a6c695224053b36fa18a54cb7026ea3
         with:
           path: "."
-          artifact-name: "identity-${{ github.ref_name }}-sbom"
-          output-file: "dist/identity-${{ github.ref_name }}.spdx.json"
+          artifact-name: "identity-${{ matrix.target_id }}-source-sbom"
+          output-file: "${{ runner.temp }}/identity-release-inputs/source.spdx.json"
           format: "spdx-json"
           upload-artifact: false
           upload-release-assets: false
 
-      - name: Record release checksums
+      - name: Package the verified selected-target inputs
         shell: bash
         run: |
           set -euo pipefail
-          cd "dist"
-          sha256sum --binary -- * > "SHA256SUMS"
+          python scripts/package_release.py \
+            --repository-root "." \
+            --target "${RELEASE_TARGET}" \
+            --version "${RELEASE_VERSION}" \
+            --source-commit "${RELEASE_COMMIT}" \
+            --binary "target/${RELEASE_TARGET}/release/${BINARY_NAME}" \
+            --license-inventory "${RUNNER_TEMP}/identity-release-inputs/license-inventory.json" \
+            --sbom "${RUNNER_TEMP}/identity-release-inputs/source.spdx.json" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --output-directory "${RUNNER_TEMP}/identity-target-package"
 
-      - name: Recheck the remote release selection before attesting provenance
+      - name: Exercise the actual extracted archive binary
         shell: bash
-        env:
-          EXPECTED_TAG_OBJECT: ${{ steps.release-admission.outputs.tag_object_sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_release_admission.py \
+          python scripts/qualify_release_archive.py \
+            --repository-root "." \
+            --package-directory "${RUNNER_TEMP}/identity-target-package" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --output "${RUNNER_TEMP}/identity-target-package/local-archive-smoke.json"
+
+      - name: Recheck the frozen selection before target upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/verify_release_admission.py \
             --repository-root "." \
             --tag "${GITHUB_REF_NAME}" \
             --expected-commit "${GITHUB_SHA}" \
-            --expected-tag-object "${EXPECTED_TAG_OBJECT}"
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
 
-      - name: Attest Linux archive provenance
+      - name: Upload the closed target package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.target_id }}
+          path: "${{ runner.temp }}/identity-target-package/"
+          if-no-files-found: error
+          retention-days: 14
+
+  aggregate-release-assets:
+    name: Verify the complete selected release bundle
+    needs:
+      - select-release
+      - package-targets
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    env:
+      EXPECTED_TAG_OBJECT: ${{ needs.select-release.outputs.release_tag_object }}
+
+    steps:
+      - name: Checkout admitted Identity source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.select-release.outputs.release_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pinned Python runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Download the frozen release selection
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: identity-release-selection
+          path: "${{ runner.temp }}/identity-release-selection"
+
+      - name: Download the candidate target directories
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: "{linux,macos,windows}-*"
+          path: "${{ runner.temp }}/identity-target-artifacts"
+          merge-multiple: false
+
+      - name: Admit the frozen selection before aggregation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/verify_release_admission.py \
+            --repository-root "." \
+            --tag "${GITHUB_REF_NAME}" \
+            --expected-commit "${GITHUB_SHA}" \
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
+
+      - name: Assemble the exact complete target bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/release_bundle.py assemble \
+            --repository-root "." \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --inputs "${RUNNER_TEMP}/identity-target-artifacts" \
+            --output "${RUNNER_TEMP}/identity-release-assets"
+
+      - name: Verify payload and frozen identity before attestation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/release_bundle.py verify \
+            --repository-root "." \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --bundle "${RUNNER_TEMP}/identity-release-assets" \
+            --asset-list "${RUNNER_TEMP}/attestation-assets.nul"
+          python scripts/verify_release_admission.py \
+            --repository-root "." \
+            --tag "${GITHUB_REF_NAME}" \
+            --expected-commit "${GITHUB_SHA}" \
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
+
+      - name: Attest the exact verified release payload
         uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
         with:
-          subject-path: "dist/*.tar.gz"
+          subject-checksums: "${{ runner.temp }}/identity-release-assets/SHA256SUMS"
 
-      - name: Recheck the remote release selection before uploading assets
+      - name: Verify payload and frozen identity before bundle upload
         shell: bash
-        env:
-          EXPECTED_TAG_OBJECT: ${{ steps.release-admission.outputs.tag_object_sha }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_release_admission.py \
+          python scripts/release_bundle.py verify \
+            --repository-root "." \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --bundle "${RUNNER_TEMP}/identity-release-assets" \
+            --asset-list "${RUNNER_TEMP}/upload-assets.nul"
+          python scripts/verify_release_admission.py \
             --repository-root "." \
             --tag "${GITHUB_REF_NAME}" \
             --expected-commit "${GITHUB_SHA}" \
-            --expected-tag-object "${EXPECTED_TAG_OBJECT}"
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
 
-      - name: Upload release assets
+      - name: Upload the verified release bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: "identity-${{ github.ref_name }}-release-assets"
-          path: "dist/"
+          path: "${{ runner.temp }}/identity-release-assets/"
           if-no-files-found: error
           retention-days: 14
 
   publish-release:
     name: Publish GitHub release
-    needs: package-linux
+    needs:
+      - select-release
+      - aggregate-release-assets
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
+    env:
+      EXPECTED_TAG_OBJECT: ${{ needs.select-release.outputs.release_tag_object }}
 
     steps:
-      - name: Checkout release tag metadata
+      - name: Checkout admitted Identity source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: ${{ needs.select-release.outputs.release_commit }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Install pinned Python runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Download the frozen release selection
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: identity-release-selection
+          path: "${{ runner.temp }}/identity-release-selection"
 
       - name: Download verified release assets
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: "identity-${{ github.ref_name }}-release-assets"
-          path: "release-assets"
+          path: "${{ runner.temp }}/identity-release-assets"
 
       - name: Create GitHub release from the annotated tag
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_TAG_OBJECT: ${{ needs.package-linux.outputs.release_tag_object }}
         run: |
           set -euo pipefail
+          asset_list="${RUNNER_TEMP}/publication-assets.nul"
+          python3 scripts/release_bundle.py verify \
+            --repository-root "." \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
+            --bundle "${RUNNER_TEMP}/identity-release-assets" \
+            --asset-list "${asset_list}"
+          mapfile -d '' assets < "${asset_list}"
+          if (( ${#assets[@]} == 0 )); then
+            printf '%s\n' 'verified publication asset list is empty' >&2
+            exit 1
+          fi
           python3 scripts/verify_release_admission.py \
             --repository-root "." \
             --tag "${GITHUB_REF_NAME}" \
             --expected-commit "${GITHUB_SHA}" \
-            --expected-tag-object "${EXPECTED_TAG_OBJECT}"
+            --expected-tag-object "${EXPECTED_TAG_OBJECT}" \
+            --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json"
           arguments=(
             "${GITHUB_REF_NAME}"
             --verify-tag
@@ -268,7 +450,7 @@ jobs:
           if [[ "${GITHUB_REF_NAME%%+*}" == *-* ]]; then
             arguments+=(--prerelease)
           fi
-          gh release create "${arguments[@]}" release-assets/*
+          gh release create "${arguments[@]}" "${assets[@]}"
 
   validate-renderer:
     name: Validate public Brand Kit smoke surface

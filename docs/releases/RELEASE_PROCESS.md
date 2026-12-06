@@ -35,11 +35,15 @@ planned until their own artifact and native-install evidence passes.
    validation suite before tagging.
 3. Create an annotated, immutable tag named exactly `v<package-version>`.
    The tag must match the selected package version; preserve every prior tag.
-4. Push the tag. The release workflow validates the exact tag/version pairing,
-   currently builds the Linux archive, creates an SPDX SBOM, a locked-dependency
-   license inventory and checksums, attests the archive, and creates the GitHub
-   release. Broader packaging needs the separately implemented and qualified
-   target/channel path in the next-release plan; this guide does not add it.
+4. Push the selected annotated tag only after the preceding gates pass. The
+   prepared [multi-target workflow](RELEASE_WORKFLOW_MATRIX.md) freezes one
+   admitted identity and selects the four primary rows from
+   [release target data](../../release/targets.json). Native jobs build explicit
+   Rust targets, create target-resolved license and source/build SPDX inventories,
+   package deterministic archives and exercise the extracted binaries.
+   Aggregation verifies the complete closed payload, checksums and compatibility
+   data before attestation and publication. Workflow source alone does not prove
+   any target has executed or is supported; all current rows remain planned.
 5. Verify the GitHub release has every selected qualified artifact,
    `SHA256SUMS`, SPDX SBOM, license inventory and available build-provenance
    attestation. Independently verify downloaded integrity/authenticity and

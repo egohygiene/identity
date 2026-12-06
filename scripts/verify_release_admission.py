@@ -13,11 +13,15 @@ import argparse
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
 
-from verify_release import package_version, renderer_version
+if __package__:
+    from .verify_release import package_version, renderer_version
+else:
+    from verify_release import package_version, renderer_version
 
 
 OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
@@ -101,6 +105,50 @@ def admit_release(
             "main_sha": main_commit, "version": version}
 
 
+
+MAX_SELECTION_BYTES = 65536
+SELECTION_FIELDS = {"tag", "tag_object_sha", "commit_sha", "version"}
+
+
+def verify_frozen_selection(path: Path, admitted: dict[str, str]) -> None:
+    """Bind a downloaded selection to actual admission, not merely its own bundle."""
+    metadata = path.lstat()
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > MAX_SELECTION_BYTES:
+        raise RuntimeError("frozen selection must be a bounded regular file")
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+    flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    descriptor = os.open(path, flags)
+    with os.fdopen(descriptor, "rb") as stream:
+        current = os.fstat(stream.fileno())
+        if not stat.S_ISREG(current.st_mode) or current.st_size > MAX_SELECTION_BYTES:
+            raise RuntimeError("frozen selection must be a bounded regular file")
+        raw = stream.read(MAX_SELECTION_BYTES + 1)
+    if len(raw) > MAX_SELECTION_BYTES:
+        raise RuntimeError("frozen selection exceeds its size limit")
+
+    def unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result: dict[str, object] = {}
+        for key, value in pairs:
+            if key in result:
+                raise RuntimeError("frozen selection contains a duplicate field")
+            result[key] = value
+        return result
+
+    selected = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(selected, dict) or set(selected) not in (
+        SELECTION_FIELDS, SELECTION_FIELDS | {"main_sha"},
+    ):
+        raise RuntimeError("frozen selection must contain exactly the release identity fields")
+    if "main_sha" in selected and (
+        not isinstance(selected["main_sha"], str)
+        or OBJECT_ID.fullmatch(selected["main_sha"]) is None
+    ):
+        raise RuntimeError("frozen selection main observation must be a full Git object ID")
+    for field in sorted(SELECTION_FIELDS):
+        if not isinstance(selected[field], str) or selected[field] != admitted[field]:
+            raise RuntimeError(f"frozen selection {field} does not match actual admission")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository-root", type=Path, default=Path("."))
@@ -109,12 +157,16 @@ def main() -> int:
     parser.add_argument("--remote", default="origin")
     parser.add_argument("--expected-tag-object")
     parser.add_argument("--github-output", type=Path)
+    parser.add_argument("--selection", type=Path,
+                        help="Require actual admission to match this previously frozen selection.")
     arguments = parser.parse_args()
     admitted = admit_release(
         arguments.repository_root.resolve(), tag=arguments.tag,
         expected_commit=arguments.expected_commit, remote=arguments.remote,
         expected_tag_object=arguments.expected_tag_object,
     )
+    if arguments.selection is not None:
+        verify_frozen_selection(arguments.selection, admitted)
     if arguments.github_output is not None:
         with arguments.github_output.open("a", encoding="utf-8") as output:
             output.write(f"tag_object_sha={admitted['tag_object_sha']}\n")
