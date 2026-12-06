@@ -7,21 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-06T08:56:46Z'
+  updated_at: '2026-12-06T16:36:56+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Validate the existing release-preparation checkpoint and preserve independent qualification/publication
-    boundaries.
+  purpose: Qualify archive packaging and preserve the ordered release-stack handoff.
   includes:
-  - Fixed five-member platform archives, bounded format/CPU inspection and typed source/version/target/selection
-    binding.
-  - Exact extracted-binary local smoke with separate observed host/process architecture and unchanged source inputs.
+  - Current bounded release tooling and local regression/qualification evidence.
+  - Ordered PR integration and explicit remaining acceptance.
   excludes:
-  - No platform availability, native qualification, release/tag/version selection or publication.
-  - No canonical brand-source adoption, creative/ADR approval or changes to historical release assets.
+  - No new release/tag/deployment, native support promotion or human brand/ADR approval.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -30,42 +27,38 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - docs/releases/NEXT_RELEASE_MATRIX.md
+  - ROADMAP.md
   - docs/decisions/ADR-0019-immutable-release-contract.md
   - docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md
-  - scripts/release_targets.py
-  - scripts/package_release.py
-  - scripts/qualify_release_archive.py
-  - docs/releases/PACKAGE_ARCHIVES.md
+  - docs/work/116/RELEASE_PREPARATION_2026-11-30.md
+  - https://github.com/egohygiene/identity/issues/70
+  - https://github.com/egohygiene/identity/issues/98
+  - https://github.com/egohygiene/identity/issues/116
 work:
-  objective: Validate the existing release-preparation checkpoint and preserve independent qualification/publication
-    boundaries.
+  objective: Qualify and integrate archive packaging in dependency order.
   success_conditions:
-  - Package exactly the selected binary, source LICENSE, target license inventory, provided SPDX and runtime guidance
-    with normalized archive metadata.
-  - Bind tuple, byte inventories and source preservation; refuse altered/link/clobber/nonfinite metadata cases.
-  - Smoke the verified extracted binary without rebuilding, while keeping local execution separate from release/download/support
-    qualification.
+  - Required local regression and exact helper interfaces pass.
+  - Preserve source/artifact binding and planned platform states.
+  - Retain independent source-approval, release and consumer gates.
   active_issue:
     provider: github
     id: egohygiene/identity#98
     url: https://github.com/egohygiene/identity/issues/98
   next:
     kind: action
-    id: complete-finite-release-qualification
-    description: Integrate the reviewed preparation stack in parent order; qualify selected native archives and
-      the actual release/self-source gates under existing98/70/116 before publication.
+    id: identity-release-171-integration
+    description: Integrate qualified PR 171; then reconcile and qualify PR 172 against main.
     readiness: ready
     references:
-    - https://github.com/egohygiene/identity/pull/174
+    - https://github.com/egohygiene/identity/pull/171
+    - https://github.com/egohygiene/identity/pull/172
     - https://github.com/egohygiene/identity/issues/98
-    - https://github.com/egohygiene/identity/issues/116
     depends_on: []
 state:
   base:
-    revision: c971542e66b07f2325f3d3efbccdaaf50b454516
-    ref: refs/heads/codex/98-release-targets-20261130
-    verified_at: '2026-12-06T08:56:46Z'
+    revision: ca80d2a9c4a9fe244c2a06131e03affd673376f7
+    ref: refs/heads/main
+    verified_at: '2026-12-06T16:36:56+00:00'
   candidate:
     branch: codex/98-release-archives-20261130
     revision: null
@@ -73,20 +66,16 @@ state:
       provider: github
       id: egohygiene/identity#171
       url: https://github.com/egohygiene/identity/pull/171
-    handoff_state: review-reference-recorded
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-06T08:56:46Z'
-    default_branch_revision: a2cba4d853ce93fe24a12a01cfc37cf7d741cf40
+    observed_at: '2026-12-06T16:36:56+00:00'
+    default_branch_revision: ca80d2a9c4a9fe244c2a06131e03affd673376f7
     issue_state: open
     pull_request_state: open
-    notes: PR171 was open and draft at 2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c. This normal followup records current
-      local validation; its containing revision is not self-pinned. Source integration supplies no release, platform
-      support, brand/rights or ADR approval.
+    notes: Current main and ordered draft stack verified live. This candidate is unmerged when authored.
+      Previously merged checkpoints retain their dated scope.
   parallel_changes:
-  - provider: github
-    id: egohygiene/identity#170
-    url: https://github.com/egohygiene/identity/pull/170
   - provider: github
     id: egohygiene/identity#172
     url: https://github.com/egohygiene/identity/pull/172
@@ -98,38 +87,43 @@ state:
     url: https://github.com/egohygiene/identity/pull/174
 review:
   status: partial
-  reviewed_at: '2026-12-06T08:56:46Z'
+  reviewed_at: '2026-12-06T16:36:56+00:00'
   reviewed_by: Codex
   evidence:
-  - command: GitHub scoped commit/tree and parent inspection
+  - command: Focused archive packaging Python and CLI controls
     outcome: passed
-    observed_at: '2026-11-30T06:40:11Z'
-    notes: Archive source changes four owned files over target draft170; root continuity is reconciled separately.
-      No main, version, tag, release or original source/visual acceptance is changed.
-  - command: Independent static archive/qualifier/test review
-    outcome: limited
-    observed_at: '2026-11-30T06:40:11Z'
-    notes: Independent static review cleared exact archive57be5740 after import, metadata, finite JSON, truthful
-      ISA observations, Windows test-mock and fixed GZIP-header corrections. Fifteen authored controls remain unexecuted;
-      this is not runtime qualification.
-  - command: python -m unittest discover -s tests -p test_package_release.py; package_release.py; qualify_release_archive.py
-    outcome: not-run
-    observed_at: '2026-11-30T06:40:11Z'
-    notes: All supplied controls, archive roundtrips, actual selected-binary execution and broader platform checks
-      are unexecuted because the managed workspace failed startup.
-  - command: python -m unittest discover -s tests -p test_package_release.py -v:16 passed; supplied deep JSON control
-      red before fix and green after
+    observed_at: '2026-12-06T16:36:56+00:00'
+    notes: Relevant helper/test bytes match the locally tested combined leaf except this reconciled handoff.
+      Archive source drift and nonfinite-number regressions are repaired in their owning checkpoints.
+  - command: 'Combined leaf d0c2805: cargo fmt/clippy/test and full Python discovery with required frontends'
     outcome: passed
-    observed_at: '2026-12-06T08:56:46Z'
-    notes: Current Linux/Python3.12 source validation is distinct from the retained November30 unexecuted snapshots.
-      Explicit JSON nesting/byte bounds and finite exponent parsing fix the reproduced archive parser gap; native/support/publication
-      and creative facts remain separately qualified.
+    observed_at: '2026-12-06T16:36:56+00:00'
+    notes: 119 Rust passes/4 explicit ignored; Python 350 discovered, 348 passed/2 existing skips. Native
+      checksum-pinned Task 3.45.3 avoids test-fixture interception of the npm launcher.
+  - command: Combined leaf d0c2805 renderer and pinned Docker browser qualification
+    outcome: passed
+    observed_at: '2026-12-06T16:36:56+00:00'
+    notes: '424 renderer tests/19 files, build/public verify; original pinned image/fonts/PNG: nine positive
+      cases, intended visual rejection and restored pass, no skips/retries. Kern actual consumer/download/AX
+      checks pass.'
+  - command: Actual Linux source-candidate archive and extracted-binary qualification at d0c2805
+    outcome: passed
+    observed_at: '2026-12-06T16:36:56+00:00'
+    notes: Two identical archives; six exact extracted-binary commands and repeated 14-file outputs pass.
+      Real Syft source SPDX and conservative 77-package target metadata inventory remain distinct from
+      linked-binary completeness.
+  - command: Documentation, standalone validator, provenance/extraction and pinned continuity schema
+    outcome: passed
+    observed_at: '2026-12-06T16:36:56+00:00'
+    notes: Existing docs, generated-validator and extraction checks pass on combined source. Continuity
+      structural validation follows exact pinned draft schema; this is not released EgoLint conformance.
   environment_limitations:
-  - The November30 environment-startup failure is historical; the current working executor ran only the explicitly
-    recorded local checks.
-  - No new physical-platform support, downloaded-install/upgrade/rollback, hosted release-matrix, release or public
-    distribution proof is inferred.
-  - Existing source/rights and human/ADR approval remain outside technical preparation; no lifecycle state was promoted.
+  - Hosted Actions are skipped; no provider security/publication equivalence or other native platform
+    proof.
+  - All target support rows remain planned. Local Linux debug/archive evidence does not establish release
+    download/install, signing or supported minima.
+  - Canonical Identity self-source packet selection and actual human review remain pending; no existing
+    approval or historical release is rewritten.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -148,48 +142,51 @@ privacy:
 
 ## Purpose and precedence
 
-Current user/runtime instructions, scoped guidance, live evidence and canonical owners outrank this checkpoint. Release preparation references accepted ADR-0019 and proposed ADR-0036, whose approval remains null.
+User/runtime instructions, scoped instructions, verified live state and canonical owners outrank this handoff.
 
 ## Resume protocol
 
-Read AGENTS, the release-preparation handoff, canonical target/package/bundle contracts and the live170–174 stack. Verify branch/head and remaining issue acceptance before execution.
+Read AGENTS.md, roadmap/trackers and release source. Recheck main and the remaining PR heads before acting.
 
 ## Current objective and success conditions
 
-Validate and integrate the finite existing source-preparation stack in parent order while preserving release identity, artifact selection, local qualification and publication as distinct stages.
+Qualify and integrate archive packaging, preserving exact-source packaging and independent acceptance gates.
 
 ## State snapshot
 
-The metadata records the current observed parent/head/default branch. The containing candidate revision remains null. A working executor now exists; earlier blocked/unexecuted receipts retain their original clocks and are not rewritten as passing results.
+The metadata separates the actual base, unmerged candidate and time-qualified live state; containing revision is null.
 
 ## Completed and material changes
 
-The existing target/archive/inventory/bundle/workflow interfaces retain source/version/target/selection binding. The archive metadata parser now explicitly bounds JSON depth/bytes and rejects overflowing finite-number spellings, rather than relying on interpreter recursion behavior. Historical release assets, versions and project output profiles remain unchanged.
+Finite target contracts, deterministic archives, target metadata inventories, exact bundles and guarded workflow
+retain their owners. Concrete archive source-drift and nonfinite bundle parser defects have regression controls.
 
 ## Validation and review evidence
 
-Only commands listed in current review evidence were executed. The supplied archive rejection case failed on Python3.12 before the fix; corrected controls cover deep JSON, escaped brackets, finite values and nonfinite exponents. Tests and local archive execution cannot supply native support, released availability, publisher authority or creative acceptance.
+The local combined source passes Rust/Python/renderer checks and the unchanged qualified browser profile.
+Actual Linux archive/extracted-binary proof retains its precise d0c2805 source and debug-candidate limits.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Finish the selected exact-candidate native cohort, real self-source/rights, public kit/download/publisher and contrasting consumer lifecycle gates under98/70/116. Unknown supported OS/libc minima remain unknown. No version/tag, hosted dispatch, release, registry publication or account setting was selected.
+Planned native cohorts, selected root brand source, new release/publication and real consumer adoption remain
+separate. Raw-host screenshot mismatch is diagnostic; the exact Docker baseline passes unchanged.
 
 ## Next dependency-ready work
 
-Continue ordered source integration and the bounded native-candidate qualification package. Preserve actual compile/runtime/host labels and blocked outcomes; reconcile116 only after its owner acceptance is satisfied.
+Integrate PR 171 in order, then review PR 172 against verified main.
 
 ## Parallel changes and reconciliation
 
-The170–174 stack shares one continuity file. Each child retains its own checkpoint and historical receipts while taking its parent's normal followup fixes. Merge parents first and retarget children to main; avoid merging child changes into parent feature branches.
+The remaining stack is listed above. Preserve child scopes and reconcile this snapshot without concatenation.
 
 ## Privacy and redaction
 
-Public-safe source/check summaries only. Omit private inventories, credentials, raw logs, machine paths and unrelated personal context. Synthetic test fixtures are not private consumer data.
+Retain public source and synthetic evidence; exclude credentials, private paths, unrestricted logs and conversation text.
 
 ## Handoff update protocol
 
-After actual checks, refresh the time-bounded candidate/provider observations and validation limits. Preserve prior evidence clocks and the proposed ADR status. Merge alone does not establish release or adoption.
+Refresh after domain checks and before PR handoff; verify source/target state, schema, headings, privacy and budgets.
 
 ## Compaction and supersession
 
-Keep the twelve sections below240 lines and16384UTF-8bytes. Git, canonical contracts and dated receipts retain detailed history; this checkpoint supplies current navigation.
+Keep twelve headings, at most 240 lines and 16,384 bytes. Git and the issue trackers preserve detailed history.
