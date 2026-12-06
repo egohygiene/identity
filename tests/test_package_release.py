@@ -352,13 +352,23 @@ class PackageReleaseTests(unittest.TestCase):
             self.assertIs(observed["physicalHardwareAttested"], False)
 
     def test_nonfinite_json_metadata_is_not_admitted(self):
-        for constant in ("NaN", "Infinity", "-Infinity"):
+        for constant in ("NaN", "Infinity", "-Infinity", "1e9999", "-1e9999"):
             for document in ('{"value":' + constant + '}', '{"outer":[{"value":' + constant + '}]}'):
                 with self.subTest(document=document), self.assertRaises(package.PackageError):
                     package.parse_json(document.encode())
         depth = sys.getrecursionlimit() + 20
         with self.assertRaises(package.PackageError):
             package.parse_json(b'{"outer":' * depth + b"0" + b"}" * depth)
+
+    def test_json_depth_budget_preserves_quoted_brackets_and_finite_values(self):
+        value = {"text": '\\"' + "{[" * (package.MAX_JSON_DEPTH + 1), "number": 1.25}
+        self.assertEqual(package.parse_json(json.dumps(value).encode()), value)
+        nested = b'{"outer":' + b"[" * (package.MAX_JSON_DEPTH - 1) + b"0" + b"]" * (package.MAX_JSON_DEPTH - 1) + b"}"
+        self.assertIsInstance(package.parse_json(nested), dict)
+        with self.assertRaises(package.PackageError):
+            package.parse_json(b'{"outer":' + b"[" * package.MAX_JSON_DEPTH + b"0" + b"]" * package.MAX_JSON_DEPTH + b"}")
+        with self.assertRaises(package.PackageError):
+            package.parse_json(b" " * (package.MAX_METADATA + 1))
 
     def test_smoke_bounds_and_hash_binds_selected_binary(self):
         row = target()
