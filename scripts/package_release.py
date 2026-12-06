@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -35,6 +36,7 @@ SCHEMA = "identity.target-package/v1"
 OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 MAX_BINARY = 256 * 1024 * 1024
 MAX_METADATA = 16 * 1024 * 1024
+MAX_JSON_DEPTH = 64
 MAX_EXPANDED = MAX_BINARY + MAX_METADATA * 2 + 1024 * 1024
 MAX_ARCHIVE = MAX_EXPANDED + 1024 * 1024
 RECEIPT_NAME = "target-receipt.json"
@@ -74,9 +76,45 @@ def _invalid_constant(value):
     raise PackageError("JSON numbers must be finite")
 
 
+def _finite_float(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise PackageError("JSON numbers must be finite")
+    return number
+
+
+def _check_json_depth(text: str) -> None:
+    # Bound nesting before the platform decoder allocates a deeply nested tree.
+    # Do not depend on CPython's version-specific recursion behavior.
+    depth = 0
+    quoted = False
+    escaped = False
+    for character in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                quoted = False
+        elif character == '"':
+            quoted = True
+        elif character in "{[":
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                raise PackageError("metadata exceeds the JSON nesting budget")
+        elif character in "}]":
+            depth -= 1
+
+
 def parse_json(data: bytes) -> dict:
+    if len(data) > MAX_METADATA:
+        raise PackageError("metadata exceeds the JSON byte budget")
     try:
-        result = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_invalid_constant)
+        text = data.decode("utf-8")
+        _check_json_depth(text)
+        result = json.loads(text, object_pairs_hook=_pairs, parse_constant=_invalid_constant,
+                            parse_float=_finite_float)
     except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
         raise PackageError("metadata must be UTF-8 JSON") from error
     if not isinstance(result, dict):

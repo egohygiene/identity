@@ -112,3 +112,8 @@ The smoke establishes local archive execution only. Published download,
 clean installation, offline availability, upgrade/uninstall/rollback,
 minimum-runtime qualification and release availability retain independent
 evidence under the [release plan](NEXT_RELEASE_MATRIX.md).
+
+Archive JSON metadata is limited to16MiB and64 nested object/array levels.
+Duplicate keys, nonfinite constants and numeric exponents that overflow the
+local finite-float representation are refused before package admission.
+Quoted or escaped bracket characters do not consume the nesting budget.
