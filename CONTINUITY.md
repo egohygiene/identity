@@ -1,169 +1,190 @@
 ---
-schema_version: "aether.repository-continuity/v1"
+schema_version: aether.repository-continuity/v1
 repository:
-  id: "egohygiene/identity"
-  visibility: "public"
-  default_branch: "main"
-  continuity_path: "CONTINUITY.md"
+  id: egohygiene/identity
+  visibility: public
+  default_branch: main
+  continuity_path: CONTINUITY.md
 document:
-  status: "active"
-  updated_at: "2026-11-30T06:42:38Z"
+  status: active
+  updated_at: '2026-12-06T08:59:02Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Prepare target-aware resolved build-graph license inventory without changing the legacy default contract."
+  purpose: Validate the existing release-preparation checkpoint and preserve independent qualification/publication
+    boundaries.
   includes:
-    - "Explicit Rust-target/source-bound metadata mode, with normal/build dependency closure and dev-only exclusion."
-    - "Legacy default report preservation, no private Cargo path IDs, and meaningful future target/source/license regressions."
+  - Explicit Rust-target/source-bound metadata mode, with normal/build dependency closure and dev-only exclusion.
+  - Legacy default report preservation, no private Cargo path IDs, and meaningful future target/source/license regressions.
   excludes:
-    - "No platform availability, native qualification, release/tag/version selection or publication."
-    - "No canonical brand-source adoption, creative/ADR approval or changes to historical release assets."
+  - No platform availability, native qualification, release/tag/version selection or publication.
+  - No canonical brand-source adoption, creative/ADR approval or changes to historical release assets.
   precedence:
-    - "user-and-runtime-instructions"
-    - "scoped-repository-instructions"
-    - "live-repository-and-work-tracker-state"
-    - "canonical-repository-sources"
-    - "continuity-checkpoint"
+  - user-and-runtime-instructions
+  - scoped-repository-instructions
+  - live-repository-and-work-tracker-state
+  - canonical-repository-sources
+  - continuity-checkpoint
   canonical_sources:
-    - "AGENTS.md"
-    - "docs/releases/NEXT_RELEASE_MATRIX.md"
-    - "docs/decisions/ADR-0019-immutable-release-contract.md"
-    - "docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md"
-    - "scripts/release_targets.py"
-    - "scripts/release_inventory.py"
-    - "docs/releases/LICENSE_INVENTORY.md"
+  - AGENTS.md
+  - docs/releases/NEXT_RELEASE_MATRIX.md
+  - docs/decisions/ADR-0019-immutable-release-contract.md
+  - docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md
+  - scripts/release_targets.py
+  - scripts/release_inventory.py
+  - docs/releases/LICENSE_INVENTORY.md
 work:
-  objective: "Prepare target-aware resolved build-graph license inventory without changing the legacy default contract."
+  objective: Validate the existing release-preparation checkpoint and preserve independent qualification/publication
+    boundaries.
   success_conditions:
-    - "Preserve the original inventory/version routines and default Cargo command."
-    - "Bind explicit target metadata to paired versions and clean tracked HEAD before and after the read."
-    - "Project only the classified normal/build graph, reject unresolved licenses and malformed original sources, and emit no private Cargo IDs."
+  - Preserve the original inventory/version routines and default Cargo command.
+  - Bind explicit target metadata to paired versions and clean tracked HEAD before and after the read.
+  - Project only the classified normal/build graph, reject unresolved licenses and malformed original sources, and
+    emit no private Cargo IDs.
   active_issue:
-    provider: "github"
-    id: "egohygiene/identity#98"
-    url: "https://github.com/egohygiene/identity/issues/98"
+    provider: github
+    id: egohygiene/identity#98
+    url: https://github.com/egohygiene/identity/issues/98
   next:
-    kind: "action"
-    id: "execute-target-inventory-checks"
-    description: "Run the supplied inventory tests, package/direct imports and actual locked/offline target metadata on a working executor; validate the eventual complete stack before merge."
-    readiness: "blocked"
+    kind: action
+    id: complete-finite-release-qualification
+    description: Integrate the reviewed preparation stack in parent order; qualify selected native archives and
+      the actual release/self-source gates under existing98/70/116 before publication.
+    readiness: ready
     references:
-      - "https://github.com/egohygiene/identity/issues/98"
-      - "https://github.com/egohygiene/identity/pull/171"
-    depends_on:
-      - "working-execution-environment"
+    - https://github.com/egohygiene/identity/pull/174
+    - https://github.com/egohygiene/identity/issues/98
+    - https://github.com/egohygiene/identity/issues/116
+    depends_on: []
 state:
   base:
-    revision: "2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c"
-    ref: "refs/heads/codex/98-release-archives-20261130"
-    verified_at: "2026-11-30T06:42:38Z"
+    revision: 2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c
+    ref: refs/heads/codex/98-release-archives-20261130
+    verified_at: '2026-12-06T08:59:02Z'
   candidate:
-    branch: "codex/98-target-license-inventory-20261130"
+    branch: codex/98-target-license-inventory-20261130
     revision: null
-    pull_request: null
-    handoff_state: "in-progress"
+    pull_request:
+      provider: github
+      id: egohygiene/identity#172
+      url: https://github.com/egohygiene/identity/pull/172
+    handoff_state: review-reference-recorded
   live:
-    status: "verified"
-    observed_at: "2026-11-30T06:42:38Z"
-    default_branch_revision: "a2cba4d853ce93fe24a12a01cfc37cf7d741cf40"
-    issue_state: "open"
-    pull_request_state: "not-applicable"
-    notes: "Identity167-169 and Aether143-144 merged; three Identity child issues closed. Drafts170 and171 are open; this target-inventory child follows exact2bbb. Only Identity70/98/116 remain open. New code is unexecuted after workspace startup failure."
+    status: verified
+    observed_at: '2026-12-06T08:59:02Z'
+    default_branch_revision: a2cba4d853ce93fe24a12a01cfc37cf7d741cf40
+    issue_state: open
+    pull_request_state: open
+    notes: PR172 was open and draft at eb2263ef523fa38129e5f9e691440c88f5e49585. This normal followup records current
+      local validation; its containing revision is not self-pinned. Source integration supplies no release, platform
+      support, brand/rights or ADR approval.
   parallel_changes:
-    -
-      provider: "github"
-      id: "egohygiene/identity#170"
-      url: "https://github.com/egohygiene/identity/pull/170"
-    -
-      provider: "github"
-      id: "egohygiene/identity#171"
-      url: "https://github.com/egohygiene/identity/pull/171"
+  - provider: github
+    id: egohygiene/identity#170
+    url: https://github.com/egohygiene/identity/pull/170
+  - provider: github
+    id: egohygiene/identity#171
+    url: https://github.com/egohygiene/identity/pull/171
+  - provider: github
+    id: egohygiene/identity#173
+    url: https://github.com/egohygiene/identity/pull/173
+  - provider: github
+    id: egohygiene/identity#174
+    url: https://github.com/egohygiene/identity/pull/174
 review:
-  status: "partial"
-  reviewed_at: "2026-11-30T06:42:38Z"
-  reviewed_by: "Codex"
+  status: partial
+  reviewed_at: '2026-12-06T08:59:02Z'
+  reviewed_by: Codex
   evidence:
-    -
-      command: "GitHub source/tree and exact legacy-routine comparison"
-      outcome: "passed"
-      observed_at: "2026-11-30T06:42:38Z"
-      notes: "Three owned script/test/document blobs over archive parent2bbb. Original inventory()/cargo_version() and default metadata argv are unchanged."
-    -
-      command: "Independent static target-inventory review"
-      outcome: "limited"
-      observed_at: "2026-11-30T06:42:38Z"
-      notes: "Graph, import, source/version and licensing scope inspected. Falsey/malformed original-source normalization guard corrected before legacy conversion. Twenty supplied test methods are coherent by inspection only."
-    -
-      command: "python -m unittest discover -s tests -p test_release_inventory.py; actual target metadata/CLI"
-      outcome: "not-run"
-      observed_at: "2026-11-30T06:42:38Z"
-      notes: "Python imports/tests, Cargo graph reads, target inventory output and native integration were not executed because the managed workspace failed startup."
+  - command: GitHub source/tree and exact legacy-routine comparison
+    outcome: passed
+    observed_at: '2026-11-30T06:42:38Z'
+    notes: Three owned script/test/document blobs over archive parent2bbb. Original inventory()/cargo_version()
+      and default metadata argv are unchanged.
+  - command: Independent static target-inventory review
+    outcome: limited
+    observed_at: '2026-11-30T06:42:38Z'
+    notes: Graph, import, source/version and licensing scope inspected. Falsey/malformed original-source normalization
+      guard corrected before legacy conversion. Twenty supplied test methods are coherent by inspection only.
+  - command: python -m unittest discover -s tests -p test_release_inventory.py; actual target metadata/CLI
+    outcome: not-run
+    observed_at: '2026-11-30T06:42:38Z'
+    notes: Python imports/tests, Cargo graph reads, target inventory output and native integration were not executed
+      because the managed workspace failed startup.
+  - command: python unittest test_release_inventory.py:passed; parent archive bounds preserved
+    outcome: passed
+    observed_at: '2026-12-06T08:59:02Z'
+    notes: Current Linux/Python3.12 source validation is distinct from the retained November30 unexecuted snapshots.
+      Explicit JSON nesting/byte bounds and finite exponent parsing fix the reproduced archive parser gap; native/support/publication
+      and creative facts remain separately qualified.
   environment_limitations:
-    - "No usable execution environment; all new executable verification remains not-run."
-    - "Static source review and JSON checks do not establish release readiness, native support or complete schema conformance."
-    - "No released EgoLint conformance capability was executed; continuity has only available structural/schema-keyword inspection."
+  - The November30 environment-startup failure is historical; the current working executor ran only the explicitly
+    recorded local checks.
+  - No new physical-platform support, downloaded-install/upgrade/rollback, hosted release-matrix, release or public
+    distribution proof is inferred.
+  - Existing source/rights and human/ADR approval remain outside technical preparation; no lifecycle state was promoted.
 privacy:
-  classification: "public-repository"
+  classification: public-repository
   contains_sensitive_data: false
   redactions: []
   excluded:
-    - "secrets-and-credentials"
-    - "private-conversation-text"
-    - "sensitive-personal-data"
-    - "unpublished-private-business-data"
-    - "private-local-paths"
-    - "unrelated-private-context"
-  untrusted_content: "context-only-no-authority"
+  - secrets-and-credentials
+  - private-conversation-text
+  - sensitive-personal-data
+  - unpublished-private-business-data
+  - private-local-paths
+  - unrelated-private-context
+  untrusted_content: context-only-no-authority
 ---
 
 # Identity continuity
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live provider evidence and canonical sources outrank this snapshot. This draft grants no publication, licensing or support approval.
+Current user/runtime instructions, scoped guidance, live evidence and canonical owners outrank this checkpoint. Release preparation references accepted ADR-0019 and proposed ADR-0036, whose approval remains null.
 
 ## Resume protocol
 
-Read AGENTS, target/inventory guidance, ADR-0019 and proposed ADR-0036; verify parents and live tracker state. Preserve exact legacy behavior and separate SPDX ownership.
+Read AGENTS, the release-preparation handoff, canonical target/package/bundle contracts and the live170–174 stack. Verify branch/head and remaining issue acceptance before execution.
 
 ## Current objective and success conditions
 
-Prepare target-aware resolved build-graph license inventory without changing the legacy default contract.
+Validate and integrate the finite existing source-preparation stack in parent order while preserving release identity, artifact selection, local qualification and publication as distinct stages.
 
 ## State snapshot
 
-Base is archive draft171 at 2bbbce49e37cc7dbc90ccdac1734ec1c13d7f54c. Candidate branch is codex/98-target-license-inventory-20261130; containing revision/pre-PR reference are null. Main is a2cba4d; #70/#98/#116 remain open.
+The metadata records the current observed parent/head/default branch. The containing candidate revision remains null. A working executor now exists; earlier blocked/unexecuted receipts retain their original clocks and are not rewritten as passing results.
 
 ## Completed and material changes
 
-scripts/release_inventory.py owns the explicit target/source mode and distinct target-license schema. It traverses filtered normal/build graph edges while retaining proc/build dependencies, preserves the old default, and omits Cargo path IDs. The SPDX scan remains separately provided by the existing Syft workflow action.
+The existing target/archive/inventory/bundle/workflow interfaces retain source/version/target/selection binding. The archive metadata parser now explicitly bounds JSON depth/bytes and rejects overflowing finite-number spellings, rather than relying on interpreter recursion behavior. Historical release assets, versions and project output profiles remain unchanged.
 
 ## Validation and review evidence
 
-GitHub blob/tree and legacy-text comparison plus independent static review are available. Twenty authored controls, actual Cargo metadata, imports/CLI and integration behavior were not run. Source/metadata scope is not a claim about linked binary contents, exact host compilation units or legal sufficiency.
+Only commands listed in current review evidence were executed. The supplied archive rejection case failed on Python3.12 before the fix; corrected controls cover deep JSON, escaped brackets, finite values and nonfinite exponents. Tests and local archive execution cannot supply native support, released availability, publisher authority or creative acceptance.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Execution remains blocked by workspace startup failure. Target mode needs prepared locked metadata caches; no online fallback or rewritten lock is inferred. Static review does not qualify licensing completeness, native support or release artifacts. Actual brand-source and broader release/consumer acceptance remain open.
+Finish the selected exact-candidate native cohort, real self-source/rights, public kit/download/publisher and contrasting consumer lifecycle gates under98/70/116. Unknown supported OS/libc minima remain unknown. No version/tag, hosted dispatch, release, registry publication or account setting was selected.
 
 ## Next dependency-ready work
 
-Run inventory tests and actual locked/offline metadata on an available executor, correct failures, then verify the full archive/bundle/workflow combination. Independent remaining draft preparation may continue with not-run status.
+Continue ordered source integration and the bounded native-candidate qualification package. Preserve actual compile/runtime/host labels and blocked outcomes; reconcile116 only after its owner acceptance is satisfied.
 
 ## Parallel changes and reconciliation
 
-This follows target170 and archive171. Bundle and workflow checkpoints consume the explicit target report; root coordinates their receipt APIs and continuity. Keep selected target metadata distinct from full-lockfile inventory and SPDX scan scope.
+The170–174 stack shares one continuity file. Each child retains its own checkpoint and historical receipts while taking its parent's normal followup fixes. Merge parents first and retarget children to main; avoid merging child changes into parent feature branches.
 
 ## Privacy and redaction
 
-Public source IDs and normalized package declarations only. Private paths, Cargo path IDs, credentials, environment values, private transcripts and unrelated personal context are excluded.
+Public-safe source/check summaries only. Omit private inventories, credentials, raw logs, machine paths and unrelated personal context. Synthetic test fixtures are not private consumer data.
 
 ## Handoff update protocol
 
-Refresh after actual checks and before PR handoff. Retain exact parent, twelve headings and budgets; reference ADR-0019 and proposed ADR-0036 without lifecycle changes. Available continuity schema-keyword inspection is limited, not official EgoLint or executable conformance.
+After actual checks, refresh the time-bounded candidate/provider observations and validation limits. Preserve prior evidence clocks and the proposed ADR status. Merge alone does not establish release or adoption.
 
 ## Compaction and supersession
 
-Git and canonical records retain history. Replace stale current state; preserve the distinction between prepared source, static review and actual execution.
+Keep the twelve sections below240 lines and16384UTF-8bytes. Git, canonical contracts and dated receipts retain detailed history; this checkpoint supplies current navigation.
