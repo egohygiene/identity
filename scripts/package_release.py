@@ -423,6 +423,9 @@ def package_release(repository_root: Path, binary: Path, rust_target: str, versi
     for path, original in inputs.items():
         if regular_bytes(path, MAX_BINARY if path == Path(binary) else MAX_METADATA) != original:
             raise PackageError("input changed before output creation")
+    # Source identity is part of the package tuple too. Recheck it after archive
+    # construction, just as the selected binary and metadata bytes are rechecked.
+    source_identity(root, source_commit, version)
     output = Path(output_directory)
     if ".." in output.parts:
         raise PackageError("output path must not contain parent traversal")

@@ -109,9 +109,17 @@ class SelectionTests(unittest.TestCase):
             inventory.assert_not_called()
 
     def test_json_duplicate_keys_and_nonfinite_values_are_rejected(self):
-        for data in (b'{"a":1,"a":2}', b'{"a":NaN}', b'[]', '{"a":1}'.encode("utf-16")):
+        for data in (b'{"a":1,"a":2}', b'[]', '{"a":1}'.encode("utf-16")):
             with self.subTest(data=data), self.assertRaises(bundle.BundleError):
                 bundle.parse_json(data, "fixture")
+        for value in ("NaN", "Infinity", "-Infinity", "1e9999", "-1e9999"):
+            for text in ('{"a":' + value + '}', '{"outer":[{"a":' + value + '}]}'):
+                with self.subTest(text=text), self.assertRaisesRegex(bundle.BundleError, "non-finite"):
+                    bundle.parse_json(text.encode("utf-8"), "fixture")
+        self.assertEqual(
+            bundle.parse_json(b'{"outer":[{"a":1.25},{"a":-1e308}]}', "fixture"),
+            {"outer": [{"a": 1.25}, {"a": -1e308}]},
+        )
 
 
 @unittest.skipUnless(shutil.which("git"), "release source binding requires Git")

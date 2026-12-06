@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -90,8 +91,14 @@ def parse_json(data: bytes, context: str) -> dict[str, Any]:
         return result
     def constant(_: str) -> None:
         raise BundleError(f"{context} contains non-finite JSON")
+    def finite_float(value: str) -> float:
+        number = float(value)
+        if not math.isfinite(number):
+            raise BundleError(f"{context} contains non-finite JSON")
+        return number
     try:
-        value = json.loads(data.decode("utf-8"), object_pairs_hook=pairs, parse_constant=constant)
+        value = json.loads(data.decode("utf-8"), object_pairs_hook=pairs,
+                           parse_constant=constant, parse_float=finite_float)
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
         raise BundleError(f"{context} is not UTF-8 JSON") from error
     if not isinstance(value, dict):
