@@ -7,18 +7,17 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-06T16:40:58+00:00'
+  updated_at: '2026-12-06T16:48:22+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify frozen multi-target release workflow and preserve the ordered release-stack handoff.
+  purpose: Close engineering stabilization and preserve remaining actual source/release acceptance.
   includes:
-  - Current bounded release tooling and local regression/qualification evidence.
-  - Ordered PR integration and explicit remaining acceptance.
+  - Ordered release PR merges, local source-bound engineering evidence and current navigation.
   excludes:
-  - No new release/tag/deployment, native support promotion or human brand/ADR approval.
+  - No new source/creative/ADR approval, release, deployment or new supported platform claim.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -28,57 +27,55 @@ scope:
   canonical_sources:
   - AGENTS.md
   - ROADMAP.md
-  - docs/decisions/ADR-0019-immutable-release-contract.md
-  - docs/decisions/ADR-0036-evidence-backed-multi-target-releases.md
-  - docs/work/116/RELEASE_PREPARATION_2026-11-30.md
+  - docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md
+  - docs/work/116/engineering-closeout-20261206/checks.json
+  - docs/work/98/source-assembly/README.md
   - https://github.com/egohygiene/identity/issues/70
   - https://github.com/egohygiene/identity/issues/98
   - https://github.com/egohygiene/identity/issues/116
 work:
-  objective: Qualify and integrate frozen multi-target release workflow in dependency order.
+  objective: Close the finite current engineering acceptance and prepare the requested comprehensive polish
+    audit.
   success_conditions:
-  - Required local regression and exact helper interfaces pass.
-  - Preserve source/artifact binding and planned platform states.
-  - Retain independent source-approval, release and consumer gates.
+  - Current qualified source and actual tests/proofs remain inspectable.
+  - Roadmap and continuity match merged source without promoting approval or release states.
   active_issue:
     provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
+    id: egohygiene/identity#70
+    url: https://github.com/egohygiene/identity/issues/70
   next:
     kind: action
-    id: identity-release-174-integration
-    description: Integrate qualified PR 174; then reconcile engineering issue 70, source/release issue
-      98 and tracker 116.
+    id: identity-comprehensive-polish-audit
+    description: Create and execute the comprehensive polish/adoption audit roadmap under tracker 116;
+      preserve issue 98 actual source/release gates.
     readiness: ready
     references:
-    - https://github.com/egohygiene/identity/pull/174
+    - https://github.com/egohygiene/identity/issues/116
     - https://github.com/egohygiene/identity/issues/98
     depends_on: []
 state:
   base:
-    revision: 20686a90a108e4f6ae39725e57c9435f7eb75935
+    revision: 7e21e43c9e783877b1e79689cdb0bbe1e21d7689
     ref: refs/heads/main
-    verified_at: '2026-12-06T16:40:58+00:00'
+    verified_at: '2026-12-06T16:48:22+00:00'
   candidate:
-    branch: codex/98-release-workflow-20261130
+    branch: codex/identity-closeout-dec6
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/identity#174
-      url: https://github.com/egohygiene/identity/pull/174
+    pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-06T16:40:58+00:00'
-    default_branch_revision: 20686a90a108e4f6ae39725e57c9435f7eb75935
+    observed_at: '2026-12-06T16:48:22+00:00'
+    default_branch_revision: 7e21e43c9e783877b1e79689cdb0bbe1e21d7689
     issue_state: open
-    pull_request_state: open
-    notes: Current main and ordered draft stack verified live. This candidate is unmerged when authored.
-      Previously merged checkpoints retain their dated scope.
+    pull_request_state: not-applicable
+    notes: PRs 170 through 174 are merged in order; none remains open. Issues 70/#98/#116 are open when
+      observed. This documentation candidate closes only finite engineering scope; no source approval
+      or publication is inferred.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-06T16:40:58+00:00'
+  reviewed_at: '2026-12-06T16:48:22+00:00'
   reviewed_by: Codex
   evidence:
   - command: Focused frozen multi-target release workflow Python and CLI controls
@@ -108,6 +105,11 @@ review:
     observed_at: '2026-12-06T16:40:58+00:00'
     notes: Existing docs, generated-validator and extraction checks pass on combined source. Continuity
       structural validation follows exact pinned draft schema; this is not released EgoLint conformance.
+  - command: 445-input browser inventory and product/helper tree equality against frozen d0c2805
+    outcome: passed
+    observed_at: '2026-12-06T16:48:22+00:00'
+    notes: Current integrated source matches all qualified browser-critical inputs and tested product/helper
+      bytes; only operational documentation changes.
   environment_limitations:
   - Hosted Actions are skipped; no provider security/publication equivalence or other native platform
     proof.
@@ -133,51 +135,52 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped instructions, verified live state and canonical owners outrank this handoff.
+User/runtime instructions, scoped instructions, verified live state and canonical source owners outrank this handoff.
 
 ## Resume protocol
 
-Read AGENTS.md, roadmap/trackers and release source. Recheck main and the remaining PR heads before acting.
+Read AGENTS.md, current closeout, roadmap and #98/#116; recheck live main, issues and any new PR before acting.
 
 ## Current objective and success conditions
 
-Qualify and integrate frozen multi-target release workflow, preserving exact-source packaging and independent acceptance gates.
+Engineering stabilization is qualified. Reconcile its closure while preserving actual source/release/adoption gates.
 
 ## State snapshot
 
-The metadata separates the actual base, unmerged candidate and time-qualified live state; containing revision is null.
+PRs 170–174 are merged; the metadata names their integrated base and this documentation-only candidate separately.
+The containing revision and not-yet-created PR remain null.
 
 ## Completed and material changes
 
-Finite target contracts, deterministic archives, target metadata inventories, exact bundles and guarded workflow
-retain their owners. Concrete archive source-drift and nonfinite bundle parser defects have regression controls.
+Real source-drift/nonfinite release fixes, strict local tests, qualified browser, Kern, exact archive/install/Mantle
+and controlled recovery proofs are complete. Roadmap Q19/Q21/Q27 reconcile closed owner scopes; all 40 IDs/88 edges remain.
 
 ## Validation and review evidence
 
-The local combined source passes Rust/Python/renderer checks and the unchanged qualified browser profile.
-Actual Linux archive/extracted-binary proof retains its precise d0c2805 source and debug-candidate limits.
+The closeout records 119 Rust passes, 348 Python passes/two existing skips, 424 renderer tests and the qualified Docker browser,
+real archive/extracted binary, install/drift/rollback/recovery and 22 Bash/actionlint/schema controls. All 445 qualified inputs match.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Planned native cohorts, selected root brand source, new release/publication and real consumer adoption remain
-separate. Raw-host screenshot mismatch is diagnostic; the exact Docker baseline passes unchanged.
+The root source packet is still unselected. Planned native release cohorts, new immutable publication, deployed
+rollback and real released-consumer adoption stay under #98; #116 coordinates. No approval or release success is invented.
 
 ## Next dependency-ready work
 
-Integrate PR 174 in order, then reconcile 70/98/116 against verified main.
+Create the requested comprehensive polish/adoption audit and its prioritized issue/milestone roadmap; reconcile #98 after real evidence.
 
 ## Parallel changes and reconciliation
 
-The remaining stack is listed above. Preserve child scopes and reconcile this snapshot without concatenation.
+No open PR was observed after the five ordered merges. Preserve any later source or handoff edits by live comparison.
 
 ## Privacy and redaction
 
-Retain public source and synthetic evidence; exclude credentials, private paths, unrestricted logs and conversation text.
+Public hashes/source/limits only; exclude private paths, unrestricted logs, credentials and conversation text.
 
 ## Handoff update protocol
 
-Refresh after domain checks and before PR handoff; verify source/target state, schema, headings, privacy and budgets.
+Refresh after domain validation and before PR handoff; verify schema/formats, twelve headings, budgets and exact source claims.
 
 ## Compaction and supersession
 
-Keep twelve headings, at most 240 lines and 16,384 bytes. Git and the issue trackers preserve detailed history.
+Keep at most 240 lines/16,384 bytes. Git, issue trackers and source receipts retain history and human dispositions.

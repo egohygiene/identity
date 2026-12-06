@@ -8,7 +8,7 @@ status: active
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-11-14
+updated: 2026-12-06
 governed_by:
   - architecture-roadmap
 depends_on:
@@ -26,7 +26,24 @@ supersedes: []
 
 # Identity Roadmap
 
-## Current source closeout — 2026-11-14
+## Current engineering closeout — 2026-12-06
+
+Release PRs #170 → #171 → #172 → #173 → #174 are merged in dependency order.
+The [engineering closeout](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md)
+records current local Rust/Python/renderer, original qualified Docker browser,
+actual Kern, source-candidate archive/install/Mantle/recovery and workflow proof.
+The eighteen #70 stabilization scopes have finite engineering acceptance;
+#98 retains canonical source selection, successor release/platform/publication
+and real released-consumer adoption. #116 coordinates that remaining work and
+the requested comprehensive polish/adoption audit. No release or human approval
+is inferred from the merges. Older dated checkpoints below remain historical.
+
+Explicit `v1-init` is implemented as a separate candidate preparation command;
+legacy `init` remains v0. A candidate never approves or adopts itself. Preserve
+all forty stable IDs, dependency edges and human ADR/asset dispositions.
+IDN-Q06 remains intentionally planned and unissued.
+
+## Historical source closeout — 2026-11-14
 
 The [source closeout](docs/work/116/SOURCE_CLOSEOUT_2026-11-14.md) supersedes the
 older mutable scheduling snapshots below. All four original open PRs are
@@ -575,7 +592,7 @@ issues: [79]
 
 <!-- roadmap-step
 id: IDN-Q19
-status: blocked
+status: complete
 depends_on: []
 issues: [80]
 -->
@@ -585,9 +602,9 @@ issues: [80]
 
 **Exit criteria:**
 
-- [ ] Unchanged approved baselines pass locally and in CI; a deliberate change fails without tolerance relaxation or automatic baseline updates.
+- [x] Unchanged approved baselines pass locally and in CI; a deliberate change fails without tolerance relaxation or automatic baseline updates.
 
-**Evidence and scope:** [#80](https://github.com/egohygiene/identity/issues/80) now has [actual local native-amd64 Docker proof](docs/evidence/browser-local-2026-11-14/README.md) at clean `695f14c0c4f3b272b83b96619246eb981adaf6e5`: nine positive cases, deliberate visual failure and restored pass, with all sixteen hashed artifacts retained. PR123 is merged; its older hosted receipts retain their original scope. Current-source CI execution remains for the later `act` campaign, so this exit and #80 remain open. The current source campaign may prepare #82/#88 against the qualified local profile without claiming that deferred CI gate complete. Preserve [ADR-0011](docs/decisions/ADR-0011-accessibility-and-visual-evidence.md), the approved PNG and tolerance.
+**Evidence and scope:** The owning issue is closed after its reviewed local/reference-workflow acceptance. The current [December 6 engineering closeout](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md) rechecks relevant unchanged inputs and preserves exact evidence sources. Hosted provider security and release behavior remain independent; current raw-host visual mismatch does not replace the successful pinned Docker result. Historical observations remain in the owning issue and Git.
 
 <!-- roadmap-step
 id: IDN-Q20
@@ -607,7 +624,7 @@ issues: [81]
 
 <!-- roadmap-step
 id: IDN-Q21
-status: blocked
+status: complete
 depends_on: [IDN-Q19, IDN-Q20]
 issues: [82]
 -->
@@ -617,9 +634,9 @@ issues: [82]
 
 **Exit criteria:**
 
-- [ ] Bounded setup, repeated activation, representative dispatch, and qualified clean-base checks pass and catch an intentional fault.
+- [x] Bounded setup, repeated activation, representative dispatch, and qualified clean-base checks pass and catch an intentional fault.
 
-**Evidence and scope:** [#82](https://github.com/egohygiene/identity/issues/82) is CI work deferred to final stabilization. #81/Q20 is complete; #80/Q19 remains the unmet prerequisite. Keep Q21 blocked until reviewed browser acceptance is complete, and distinguish local check coverage from full integrity validation.
+**Evidence and scope:** The owning issue is closed after its reviewed local/reference-workflow acceptance. The current [December 6 engineering closeout](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md) rechecks relevant unchanged inputs and preserves exact evidence sources. Hosted provider security and release behavior remain independent; current raw-host visual mismatch does not replace the successful pinned Docker result. Historical observations remain in the owning issue and Git.
 
 <!-- roadmap-step
 id: IDN-Q22
@@ -703,7 +720,7 @@ issues: [87]
 
 <!-- roadmap-step
 id: IDN-Q27
-status: blocked
+status: complete
 depends_on: [IDN-Q10, IDN-Q14, IDN-Q15, IDN-Q19]
 issues: [88]
 -->
@@ -713,9 +730,9 @@ issues: [88]
 
 **Exit criteria:**
 
-- [ ] Release/audience/path regressions, accessibility, keyboard/routing, downloads, and qualified visual checks remain green.
+- [x] Release/audience/path regressions, accessibility, keyboard/routing, downloads, and qualified visual checks remain green.
 
-**Evidence and scope:** [#88](https://github.com/egohygiene/identity/issues/88) now has the [implemented private extraction](docs/work/116/RENDERER_EXTRACTION.md), twenty-four exact function hashes, byte-identical reference HTML, 424 renderer passes and fresh nine-case local Docker/AX/visual/keyboard/download proof at clean `65807c6d65238f280fd748cede6f4a6e48275bb5`. Source contracts and the approved PNG are unchanged. #80/Q19 still retains current-source CI acceptance, so this prerequisite and final issue88 acceptance remain for the later `act` phase.
+**Evidence and scope:** The owning issue is closed after its reviewed local/reference-workflow acceptance. The current [December 6 engineering closeout](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md) rechecks relevant unchanged inputs and preserves exact evidence sources. Hosted provider security and release behavior remain independent; current raw-host visual mismatch does not replace the successful pinned Docker result. Historical observations remain in the owning issue and Git.
 
 <!-- roadmap-step
 id: IDN-Q28
@@ -937,7 +954,7 @@ issues: [98]
 ### Final self-dogfood and release acceptance
 
 - [ ] Establish real consumer-owned v1 source for Identity's existing approved brand, preserving source rights, provenance, and exact approval subjects. The current tracked root has no `.identity/`; generated assets and publication configuration are inventory inputs, not proof of completed self-adoption.
-- [ ] Follow the documented onboarding path in a clean qualified environment. Current `init` creates v0 source; do not claim automatic v1 initialization. Generate twice, compare complete inventories/checksums, and verify drift without mutation.
+- [ ] Follow the documented onboarding path in a clean qualified environment. Use explicit `v1-init` for candidate preparation and authoritative source preflight; legacy `init` remains v0 and neither command supplies human approval. Generate twice, compare complete inventories/checksums, and verify drift without mutation.
 - [ ] Obtain the correct copy, marks, favicon/avatar, colors, type guidance, rights, and one selected presentation output through the kit. Exercise minimal/expanded input, optional omission, public filtering, unsafe paths, and release mismatches.
 - [ ] Exercise a second writer, interrupted generation, read-only inspection, explicit recovery, and regeneration while canonical/unrelated files remain intact. Check qualified browser, accessibility, keyboard/focus, reduced-motion, route-prefix/CDN downloads, and reviewed visual baselines.
 - [ ] Publish a new immutable stable release containing the completed work and prove its supported clean-install/platform matrix, checksums, SBOM/license inventory, and provenance. Preserve earlier tags and distinguish Linux binary distribution from macOS/Windows source-install evidence.

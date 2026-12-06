@@ -1,0 +1,230 @@
+{
+  "kind": "dated Identity engineering closeout; not a release or human approval",
+  "sourceRevision": "d0c2805b94c71545202e7bcc681d6d98ac78471e",
+  "integratedMainBeforeDocumentation": "7e21e43c9e783877b1e79689cdb0bbe1e21d7689",
+  "tests": {
+    "rustPassed": 119,
+    "explicitProcessWorkersIgnoredAsStandalone": 4,
+    "pythonDiscovered": 350,
+    "pythonPassed": 348,
+    "pythonExistingSkips": 2,
+    "rendererPassed": 424,
+    "rendererFiles": 19,
+    "releaseFocusedMethods": 88,
+    "archiveMethods": 16
+  },
+  "browser": {
+    "status": "passed",
+    "positive": {
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "deliberateVisualFailure": {
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "expectedFailure": "screenshot-comparison",
+      "baselineUnchanged": true
+    },
+    "restored": {
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "baseImage": [
+      "mcr.microsoft.com/playwright@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e"
+    ],
+    "approvedBaselineSha256": "53d7d144734ac63ceb730e95c7a39acc47d3fa64c5429f752233978289088543",
+    "buildSourceInventory": {
+      "encoding": "sorted UTF-8 relative path, NUL, lowercase SHA-256, newline",
+      "files": 445,
+      "scope": "Critical browser/profile/registry/font-source/workflow files; tracked non-Markdown inputs outside docs; all tracked fixtures. Documentation-only changes are excluded except the critical registry and font source receipts.",
+      "sha256": "d6b23120dc7b7656ee3fd7f005d9f236f5cde8fd87b473fd4043d85a81fa6a97"
+    },
+    "criticalSourceFiles": {
+      ".dockerignore": "af53b70c3be0cd13f9445135b73f288255c299ca9b8e49d32a10abbac7f225a1",
+      ".github/workflows/decision-validation.yml": "4b490e6ee629afce4df22eb3d1aa11de55d17d0bcd88a73e4a371850043422e4",
+      ".github/workflows/development-image.yml": "9f32b34e61201151c08e5da32ce258a9b0ed3e4968f76c2a1b2a97ea074c043c",
+      ".github/workflows/identity-experience.yml": "7a5968888eb338cf8c804c211171bee63e33d0444417c6aa338b378ef98ea2a1",
+      ".github/workflows/publish-brand-kit.yml": "464dc25cc55ca8554f64a32f746bb1e6c34e9869dd1055943c9f7c2a56ba7be3",
+      ".github/workflows/reference-renderer.yml": "56e6ee46a725096cbe3270295ec3156d7dd4555f664281d062b2ad2120beb8d9",
+      ".github/workflows/release.yml": "9464bfdbfbdf258c06ced22749b638731e1d8085e864cdcf16a80106707a4daa",
+      ".github/workflows/validate.yml": "9538c77339296381e302f1e49d55f219ab86fc6722aefb4320bbbb9cb948b2fd",
+      "dev/browser/Dockerfile": "031960e25b42865d14cc381dc1c4b06558f508507f3b89dea1d8fdd873670280",
+      "dev/browser/install-fonts.mjs": "6c09e54e039b710984655c7d60be83ba4a5d429727cd053df5253db01d429efa",
+      "dev/browser/profile.json": "0f80c5ee4fa65ccb697399471f10de11adbadc37973ca22966aa337e0e19c790",
+      "docs/evidence/identity-browser-fonts-2026-10-20.json": "191f09a07796a9d14e71b249b9a6837900ceae6b391a32d590f51b1856f5c711",
+      "docs/evidence/identity-browser-registry-2026-10-20.json": "9f1e06793ef3641db2986f2efe0c0f0fe5bebffe4008e155619fb8adb6fe0ec9",
+      "renderer/package.json": "f6069281b03191b42be6d9ad89e8c5ee884dedd555f0cdce049d8fb6c4146b5f",
+      "renderer/playwright.config.js": "b97cbd42101ad391afd45003baa5a4d01f856884efa7241a4eee61da45c86fd9",
+      "renderer/pnpm-lock.yaml": "b6010634af1f120a51a0ce242dc743f5691a4557feed4dc647dfbcdd69782489",
+      "renderer/scripts/qualify-browser.mjs": "351a05084f3111918b42609c426944c005bcdec4bf07161cf2776072d86bb26d",
+      "renderer/tests/e2e/__snapshots__/brand-kit-page.png": "53d7d144734ac63ceb730e95c7a39acc47d3fa64c5429f752233978289088543",
+      "renderer/tests/e2e/renderer.spec.js": "5ed1d83f998a269e1cd7219d75e25807db134456a6cd9157e09638c98c5ca58e",
+      "scripts/qualify_browser.py": "1acb2da62a9bc2afd634cae33f7aef65d9e111bf825324d90db5fd405c0f9738"
+    },
+    "receiptSha256": "a2e38be4b768979173c75a756762bf66d58fa56d8bce43c13556b7b1eb66ea34"
+  },
+  "kern": {
+    "schema_version": 1,
+    "observed_at": "2026-12-06T16:33:44.554Z",
+    "status": "passed",
+    "scope": "Existing selected Kern static source-checkout consumer; no new artwork, approval, release or deployment.",
+    "browser": "151.0.7922.34",
+    "html_sha256": "30d6160c46c71218c2181b88171c387c51031888cb2c21416b6b3999b574651f",
+    "approval_subjects_preserved": [
+      {
+        "id": "approve-kern-mascot",
+        "subject": "mascot:kern",
+        "reviewed_at": "2026-08-29T08:12:00Z"
+      },
+      {
+        "id": "approve-kern-mascot-asset",
+        "subject": "mascot-kern-master",
+        "reviewed_at": "2026-08-29T08:12:00Z"
+      }
+    ],
+    "exact_alt_text": "Portrait of Kern with three glowing eyes, open hands, and the identity kernel integrated into his robe.",
+    "minimum_width": 160,
+    "axe_violations": 0,
+    "keyboard_navigation": "passed",
+    "downloaded": [
+      {
+        "path": "assets/identity/mascot/kern-full.png",
+        "sha256": "56d68e14d92aab9f61b821ee97c1b63a1759b0d0fc2d49141aad962f9d094e3c",
+        "bytes": 692047
+      },
+      {
+        "path": "assets/identity/mascot/kern-portrait.png",
+        "sha256": "bf3dad6ff9b75ef998f662b9cadd6bde9a5dffeaff54d01a1a1bec8681cefc99",
+        "bytes": 288668
+      },
+      {
+        "path": "assets/identity/mascot/kern-icon.png",
+        "sha256": "e902dc0f264f94ae1a06b9020d3b07fae8e4a2ec0c09dab4d9ec35bc0f9089e7",
+        "bytes": 92515
+      }
+    ],
+    "layouts": [
+      {
+        "width": 1440,
+        "horizontalOverflow": 0,
+        "portraitWidth": 160
+      },
+      {
+        "width": 390,
+        "horizontalOverflow": 0,
+        "portraitWidth": 160
+      }
+    ],
+    "reduced_motion": "unchanged static portrait; no animation",
+    "source_preservation": "All original canonical source, approvals, artwork and profile bytes unchanged."
+  },
+  "archive": {
+    "archive": {
+      "bytes": 15282836,
+      "filename": "identity-1.0.0-linux-x86_64-gnu.tar.gz",
+      "format": "tar.gz",
+      "sha256": "700e969919f8a56fdf75887f7dd68d3350ac30ae733d7ff598fd4c406b40da18"
+    },
+    "binary": {
+      "architecture": "x86_64",
+      "bytes": 64352528,
+      "filename": "identity",
+      "format": "elf64",
+      "sha256": "9bc46fb7033293db41d7efa4f8a43b1dda610b20277ee610cca864bfc125543e"
+    },
+    "inventory": {
+      "packages": 77,
+      "scope": "cargo-metadata-normal-build-closure",
+      "sha256": "21817d209b6b1333bde7b777ef1377c3d135c39ff4ddeb975343c3c691e3be2f"
+    },
+    "spdx": {
+      "bytes": 516306,
+      "downloadArchiveSha256": "8fcb33017a0dc1058298c923c436d19dfa68ae93968e0b423248542e3afb9fc3",
+      "executableSha256": "abca2def61de9952fa06d3977bb1e064818facb9badfce502b450d3d6846a91f",
+      "packages": 248,
+      "producer": "Syft 1.51.1",
+      "producerActionDefaultSource": "anchore/sbom-action@65f438523a6c695224053b36fa18a54cb7026ea3:src/SyftVersion.ts",
+      "schema": "SPDX-2.3",
+      "scope": "actual frozen source-directory scan; external Cargo build output not scanned; not exact linked runtime inventory",
+      "sha256": "b93d1ae1af69ffb911e48e43f965e9ca0ce26cca17e8ed6f38cd18f7b68b9df9"
+    },
+    "determinism": {
+      "twoIndependentArchivesByteIdentical": true
+    },
+    "extractedCommandsPassed": 6,
+    "generatedFiles": 14,
+    "claims": {
+      "downloadedInstall": "not-run",
+      "formatAndArchitecture": "passed",
+      "nativeExecution": "not-run",
+      "published": "not-run"
+    }
+  },
+  "installAndRecovery": {
+    "baseline": {
+      "archiveSha256": "f8a961790b959fc683b215729c20c743399c7b1d4d8aadf8b1a30e8c3663532a",
+      "archiveUrl": "https://github.com/egohygiene/identity/releases/download/v1.0.0/identity-1.0.0-linux-x86_64-gnu.tar.gz",
+      "extractedBinarySha256": "eea5397c9bc4140210edc9a56c68679c89ddc496cf37aa207078719a3e93eac3",
+      "officialHistoricalReleaseArchiveDownloaded": true,
+      "releaseSourceRevision": "aaad8839104704cf57bfa846539b3b875421e03d",
+      "releaseTag": "v1.0.0"
+    },
+    "candidateBinarySha256": "9bc46fb7033293db41d7efa4f8a43b1dda610b20277ee610cca864bfc125543e",
+    "consumer": {
+      "consumedFilesCompared": 14,
+      "consumedFilesMatchRevision": true,
+      "repository": "egohygiene/mantle",
+      "revision": "b08045acc1e982dd9424c1d8c91b0badd64744e8",
+      "selectedRightsPreservedWithoutNewApproval": true,
+      "sourceDigest": "fb5b86b632cb47eb160b13da92742687f5e76148b6d5300239a601b7d29147e8"
+    },
+    "implementationRevision": "d0c2805b94c71545202e7bcc681d6d98ac78471e",
+    "limits": [
+      "Both binaries print version1.0.0; source/binary digests distinguish replacement. This does not prove semantic-version upgrade.",
+      "New source candidate was transported over actual loopback HTTP using local single-file harness archives, not an official published candidate download or the five-member release bundle.",
+      "Historical baseline is independently downloaded from its official release. Its original source build provenance remains historical release evidence.",
+      "Controlled interruption uses a test-only checkpoint in the actual production-library worker, then the shipping CLI; no claim of a naturally interrupted shipping CLI or power-loss durability.",
+      "Native macOS/Windows release cohorts, final canonical source/rights approval, creative approval, new release publication, provider/deployed-site proof, and post-release downstream repinning remain separate.",
+      "No GitHub Actions, Docker rebuild, repo pin writes, canonical authoring, ADR disposition, publication or deployment was performed."
+    ],
+    "observedAt": "2026-12-06T16:42:31.257134+00:00",
+    "proofs": [
+      {
+        "actualProcessExitCode": 0,
+        "installedCommands": 17,
+        "receipt": "local-install-confirmed-20261206.json",
+        "sha256": "d87f6d7c211797f8730cd81819fc658ced5591df0aaf5751a21749590f7c0b6f"
+      },
+      {
+        "actualProcessExitCode": 0,
+        "receipt": "actual-interruption-recovery-20261206.json",
+        "sha256": "b3ec18c71c516ea866dd572c29b1347a76fb0080978a8b755519aa4e7218de37",
+        "shippingCommands": 10,
+        "workerExitCode": -9
+      }
+    ],
+    "scope": "GNU/Linux amd64 local source-candidate engineering qualification; historical released baseline plus unreleased source-candidate install, consumer drift, exact rollback, controlled interrupted-generation recovery.",
+    "scratchProofScriptSha256": "1a52be735895781ab9a57d5b40fb3c4c327fc4cee120d84e0e6725e3371e6dde"
+  },
+  "workflow": {
+    "yamlJobs": 6,
+    "bashSyntaxBlocks": 22,
+    "actionlintVersion": "1.7.12",
+    "actionlintExit": 0,
+    "workflowSha256": "9464bfdbfbdf258c06ced22749b638731e1d8085e864cdcf16a80106707a4daa",
+    "registeredFormats": true,
+    "receiptSha256": "21dc247a703e20fa8ae48a5353b3380cb2a68364d6ce1c36414f110cac4ce73b"
+  },
+  "limits": [
+    "Current-head hosted Actions and other native release platforms are not qualified.",
+    "The actual root brand-source packet remains unselected; historical artwork and ADR dispositions are preserved.",
+    "No successor release, provider deployment, new published download or downstream pin change is inferred.",
+    "GitHub reported dependency advisory counts during push; details API returned 403. The comprehensive audit must triage actual advisory reachability and compatible updates."
+  ]
+}

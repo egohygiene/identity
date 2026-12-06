@@ -299,6 +299,9 @@ These commands write generated state only under the disposable consumer's
 `assets/identity/`. The current `init` and `validate` CLI commands are v0
 entry points; they do not initialize or validate this v1 authoring topology.
 Use the standard-library source validator and the explicit `v1-*` commands.
+The implemented `v1-init --request <request.json> --output-directory <new-candidate>`
+prepares a separate reviewed-input candidate; it does not approve or adopt it.
+See [the current initialization handoff](INITIALIZATION_AND_VALIDATION_HANDOFFS.md).
 Optional packages have their own projection and integrity checks; core
 `v1-verify` does not establish that a separately generated Press Kit is current.
 
