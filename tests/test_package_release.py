@@ -314,6 +314,28 @@ class PackageReleaseTests(unittest.TestCase):
             self.assertEqual(binary.read_bytes(), executable(row))
             self.assertEqual(git("status", "--porcelain", "--untracked-files=no"), "")
 
+            original_archive_bytes = package.archive_bytes
+            cargo = root / "Cargo.toml"
+            original_cargo = cargo.read_bytes()
+            for mutation in ("tracked-source", "head"):
+                def mutate_during_archive(files, selected_target):
+                    data = original_archive_bytes(files, selected_target)
+                    if mutation == "tracked-source":
+                        cargo.write_bytes(original_cargo + b"\n# source changed during packaging\n")
+                    else:
+                        git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                            "commit", "--allow-empty", "--quiet", "-m", "source moved during packaging")
+                    return data
+
+                destination = work / ("source-drift-" + mutation)
+                with self.subTest(source_mutation=mutation), \
+                     mock.patch.object(package, "archive_bytes", side_effect=mutate_during_archive), \
+                     self.assertRaises(package.PackageError):
+                    package.package_release(root, binary, row["rustTarget"], VERSION, commit,
+                                            license_file, sbom_file, destination)
+                self.assertFalse(destination.exists())
+                cargo.write_bytes(original_cargo)
+
     def test_smoke_rejects_mismatched_or_translated_host_before_execution(self):
         with mock.patch.object(smoke.platform, "system", return_value="Darwin"), \
              mock.patch.object(smoke.platform, "machine", return_value="x86_64"), \
