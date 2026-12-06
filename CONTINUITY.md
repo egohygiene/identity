@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-06T16:36:56+00:00'
+  updated_at: '2026-12-06T16:37:58+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify archive packaging and preserve the ordered release-stack handoff.
+  purpose: Qualify target dependency inventory and preserve the ordered release-stack handoff.
   includes:
   - Current bounded release tooling and local regression/qualification evidence.
   - Ordered PR integration and explicit remaining acceptance.
@@ -35,7 +35,7 @@ scope:
   - https://github.com/egohygiene/identity/issues/98
   - https://github.com/egohygiene/identity/issues/116
 work:
-  objective: Qualify and integrate archive packaging in dependency order.
+  objective: Qualify and integrate target dependency inventory in dependency order.
   success_conditions:
   - Required local regression and exact helper interfaces pass.
   - Preserve source/artifact binding and planned platform states.
@@ -46,39 +46,36 @@ work:
     url: https://github.com/egohygiene/identity/issues/98
   next:
     kind: action
-    id: identity-release-171-integration
-    description: Integrate qualified PR 171; then reconcile and qualify PR 172 against main.
+    id: identity-release-172-integration
+    description: Integrate qualified PR 172; then reconcile and qualify PR 173 against main.
     readiness: ready
     references:
-    - https://github.com/egohygiene/identity/pull/171
     - https://github.com/egohygiene/identity/pull/172
+    - https://github.com/egohygiene/identity/pull/173
     - https://github.com/egohygiene/identity/issues/98
     depends_on: []
 state:
   base:
-    revision: ca80d2a9c4a9fe244c2a06131e03affd673376f7
+    revision: 38cf3c9cc55da8a7938ae0eae6701407e6cee254
     ref: refs/heads/main
-    verified_at: '2026-12-06T16:36:56+00:00'
+    verified_at: '2026-12-06T16:37:58+00:00'
   candidate:
-    branch: codex/98-release-archives-20261130
+    branch: codex/98-target-license-inventory-20261130
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/identity#171
-      url: https://github.com/egohygiene/identity/pull/171
+      id: egohygiene/identity#172
+      url: https://github.com/egohygiene/identity/pull/172
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-06T16:36:56+00:00'
-    default_branch_revision: ca80d2a9c4a9fe244c2a06131e03affd673376f7
+    observed_at: '2026-12-06T16:37:58+00:00'
+    default_branch_revision: 38cf3c9cc55da8a7938ae0eae6701407e6cee254
     issue_state: open
     pull_request_state: open
     notes: Current main and ordered draft stack verified live. This candidate is unmerged when authored.
       Previously merged checkpoints retain their dated scope.
   parallel_changes:
-  - provider: github
-    id: egohygiene/identity#172
-    url: https://github.com/egohygiene/identity/pull/172
   - provider: github
     id: egohygiene/identity#173
     url: https://github.com/egohygiene/identity/pull/173
@@ -87,34 +84,34 @@ state:
     url: https://github.com/egohygiene/identity/pull/174
 review:
   status: partial
-  reviewed_at: '2026-12-06T16:36:56+00:00'
+  reviewed_at: '2026-12-06T16:37:58+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Focused archive packaging Python and CLI controls
+  - command: Focused target dependency inventory Python and CLI controls
     outcome: passed
-    observed_at: '2026-12-06T16:36:56+00:00'
+    observed_at: '2026-12-06T16:37:58+00:00'
     notes: Relevant helper/test bytes match the locally tested combined leaf except this reconciled handoff.
       Archive source drift and nonfinite-number regressions are repaired in their owning checkpoints.
   - command: 'Combined leaf d0c2805: cargo fmt/clippy/test and full Python discovery with required frontends'
     outcome: passed
-    observed_at: '2026-12-06T16:36:56+00:00'
+    observed_at: '2026-12-06T16:37:58+00:00'
     notes: 119 Rust passes/4 explicit ignored; Python 350 discovered, 348 passed/2 existing skips. Native
       checksum-pinned Task 3.45.3 avoids test-fixture interception of the npm launcher.
   - command: Combined leaf d0c2805 renderer and pinned Docker browser qualification
     outcome: passed
-    observed_at: '2026-12-06T16:36:56+00:00'
+    observed_at: '2026-12-06T16:37:58+00:00'
     notes: '424 renderer tests/19 files, build/public verify; original pinned image/fonts/PNG: nine positive
       cases, intended visual rejection and restored pass, no skips/retries. Kern actual consumer/download/AX
       checks pass.'
   - command: Actual Linux source-candidate archive and extracted-binary qualification at d0c2805
     outcome: passed
-    observed_at: '2026-12-06T16:36:56+00:00'
+    observed_at: '2026-12-06T16:37:58+00:00'
     notes: Two identical archives; six exact extracted-binary commands and repeated 14-file outputs pass.
       Real Syft source SPDX and conservative 77-package target metadata inventory remain distinct from
       linked-binary completeness.
   - command: Documentation, standalone validator, provenance/extraction and pinned continuity schema
     outcome: passed
-    observed_at: '2026-12-06T16:36:56+00:00'
+    observed_at: '2026-12-06T16:37:58+00:00'
     notes: Existing docs, generated-validator and extraction checks pass on combined source. Continuity
       structural validation follows exact pinned draft schema; this is not released EgoLint conformance.
   environment_limitations:
@@ -150,7 +147,7 @@ Read AGENTS.md, roadmap/trackers and release source. Recheck main and the remain
 
 ## Current objective and success conditions
 
-Qualify and integrate archive packaging, preserving exact-source packaging and independent acceptance gates.
+Qualify and integrate target dependency inventory, preserving exact-source packaging and independent acceptance gates.
 
 ## State snapshot
 
@@ -173,7 +170,7 @@ separate. Raw-host screenshot mismatch is diagnostic; the exact Docker baseline 
 
 ## Next dependency-ready work
 
-Integrate PR 171 in order, then review PR 172 against verified main.
+Integrate PR 172 in order, then review PR 173 against verified main.
 
 ## Parallel changes and reconciliation
 
