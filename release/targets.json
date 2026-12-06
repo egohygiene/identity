@@ -1,0 +1,181 @@
+{
+  "schema": "identity.release-targets/v1",
+  "targets": [
+    {
+      "id": "macos-aarch64",
+      "rustTarget": "aarch64-apple-darwin",
+      "os": "macos",
+      "architecture": "aarch64",
+      "abi": "darwin",
+      "cohort": "primary",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": "macos-15",
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "macos-x86_64",
+      "rustTarget": "x86_64-apple-darwin",
+      "os": "macos",
+      "architecture": "x86_64",
+      "abi": "darwin",
+      "cohort": "primary",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": "macos-15-intel",
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86_64-gnu",
+      "rustTarget": "x86_64-unknown-linux-gnu",
+      "os": "linux",
+      "architecture": "x86_64",
+      "abi": "gnu",
+      "cohort": "primary",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": "ubuntu-24.04",
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86_64-msvc",
+      "rustTarget": "x86_64-pc-windows-msvc",
+      "os": "windows",
+      "architecture": "x86_64",
+      "abi": "msvc",
+      "cohort": "primary",
+      "archiveFormat": "zip",
+      "binaryName": "identity.exe",
+      "runnerLabel": "windows-2025",
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "linux-aarch64-gnu",
+      "rustTarget": "aarch64-unknown-linux-gnu",
+      "os": "linux",
+      "architecture": "aarch64",
+      "abi": "gnu",
+      "cohort": "expansion",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": null,
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86_64-musl",
+      "rustTarget": "x86_64-unknown-linux-musl",
+      "os": "linux",
+      "architecture": "x86_64",
+      "abi": "musl",
+      "cohort": "expansion",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": null,
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "linux-aarch64-musl",
+      "rustTarget": "aarch64-unknown-linux-musl",
+      "os": "linux",
+      "architecture": "aarch64",
+      "abi": "musl",
+      "cohort": "expansion",
+      "archiveFormat": "tar.gz",
+      "binaryName": "identity",
+      "runnerLabel": null,
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "windows-aarch64-msvc",
+      "rustTarget": "aarch64-pc-windows-msvc",
+      "os": "windows",
+      "architecture": "aarch64",
+      "abi": "msvc",
+      "cohort": "expansion",
+      "archiveFormat": "zip",
+      "binaryName": "identity.exe",
+      "runnerLabel": null,
+      "runtime": {
+        "pythonMinimum": "3.11",
+        "pythonBundled": false,
+        "pythonRequiredFor": [
+          "v1-init",
+          "v1-source-preflight"
+        ],
+        "minimumOS": null,
+        "minimumLibc": null
+      },
+      "status": "planned"
+    }
+  ]
+}
