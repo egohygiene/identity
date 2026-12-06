@@ -1,5 +1,40 @@
 # Release preparation sprint — 2026-11-30
 
+## Executed qualification — December 6, 2026
+
+PRs #170 through #173 are merged in dependency order; #174 is the current
+qualified candidate. The earlier failed-startup limitation below is historical.
+Local execution at clean source `d0c2805b94c71545202e7bcc681d6d98ac78471e`
+passes 119 Rust tests (four independently invoked process workers are ignored
+as standalone cases), 350 Python checks (348 passes/two existing skips), and
+424 renderer tests. The pinned native Task 3.45.3 avoids npm-launcher
+interception by command-test doubles; no test assertions were weakened.
+
+All 88 focused release tests and 16 archive controls pass. Real Git regression
+controls repair archive source/HEAD changes before output reservation; bundle
+parsing rejects nested positive/negative exponent overflow. The matching
+helpers were backported to their owning PRs before merge. Original action,
+font, approved PNG, schema and Rust/product source remain unchanged.
+
+The exact qualified Docker browser profile passes nine positive cases, an
+intended visual rejection and restored pass without skips/retries. Host-only
+visual mismatch remains diagnostic font-environment evidence. Actual Kern
+PNG downloads, rights/alt/keyboard, narrow layout and static reduced-motion
+checks pass without changing approvals.
+
+A real Linux debug source candidate produces two byte-identical archives and
+passes six commands through the exact extracted binary. Two 14-file output
+trees match. Real Syft source SPDX and conservative target Cargo metadata are
+recorded separately from linked-binary licensing. This is local candidate
+evidence, not an official new release or other-native-platform qualification.
+
+Current parent integration preserves all tested product/helper bytes. Hosted
+Actions are skipped. All support rows remain planned; historical v1.0.0 is
+immutable. Root brand-source packet selection, actual new release-backed
+publication and Mantle adoption remain independent #98 acceptance.
+
+## Historical preparation record — November 30, 2026
+
 The five previous drafts are merged in parent order: Identity #167, #168 and
 #169; Aether #143 and #144. Identity main is
 `a2cba4d853ce93fe24a12a01cfc37cf7d741cf40`; Aether main is
