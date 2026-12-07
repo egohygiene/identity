@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-07T19:05:15Z"
+  updated_at: "2026-12-07T19:09:12Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -36,7 +36,7 @@ state:
   base:
     revision: "d74d2cafdad80bc43531dc7d110924e5aef3b013"
     ref: "d74d2cafdad80bc43531dc7d110924e5aef3b013"
-    verified_at: "2026-12-07T19:05:15Z"
+    verified_at: "2026-12-07T19:09:12Z"
   candidate:
     branch: "codex/176-mac-pilot-integration-20261207"
     revision: null
@@ -47,7 +47,7 @@ state:
     handoff_state: "in-progress"
   live:
     status: "verified"
-    observed_at: "2026-12-07T19:05:15Z"
+    observed_at: "2026-12-07T19:09:12Z"
     default_branch_revision: "d837acae77943019694944f65a53ee92a5884b70"
     issue_state: "open"
     pull_request_state: "draft"
@@ -55,9 +55,9 @@ state:
   parallel_changes: [{"provider":"github","id":"egohygiene/identity#177","url":"https://github.com/egohygiene/identity/pull/177"},{"provider":"github","id":"egohygiene/identity#178","url":"https://github.com/egohygiene/identity/pull/178"},{"provider":"github","id":"egohygiene/identity#179","url":"https://github.com/egohygiene/identity/pull/179"},{"provider":"github","id":"egohygiene/identity#180","url":"https://github.com/egohygiene/identity/pull/180"},{"provider":"github","id":"egohygiene/identity#181","url":"https://github.com/egohygiene/identity/pull/181"},{"provider":"github","id":"egohygiene/identity#182","url":"https://github.com/egohygiene/identity/pull/182"}]
 review:
   status: "partial"
-  reviewed_at: "2026-12-07T19:05:15Z"
+  reviewed_at: "2026-12-07T19:09:12Z"
   reviewed_by: "Codex"
-  evidence: [{"command":"Connected GitHub immutable source/diff and scoped static review","outcome":"limited","observed_at":"2026-12-07T19:05:15Z","notes":"Exact composition preserves forty-seven checkpoint blobs and nine hundred unaffected baseline blobs. Independent static resource/API/lifecycle review repaired concrete defects, including selected-Python Task propagation. New compile/test/native checks remain NOT RUN; no prior executed evidence is reattributed."},{"command":"Current candidate Cargo, Python, schema-engine, installer and native execution","outcome":"not-run","observed_at":"2026-12-07T19:05:15Z","notes":"Managed environment failed startup with configuration-capabilities error; no shell or test runtime available."},{"command":"December 6 qualified baseline (historical evidence, not this candidate)","outcome":"passed","observed_at":"2026-12-06T16:40:58+00:00","notes":"See exact-source closeout:119 Rust passes;348 Python passes/two skips;424 renderer tests; browser/archive/install/recovery evidence. New source changes invalidate carry-forward qualification."}]
+  evidence: [{"command":"Connected GitHub immutable source/diff and scoped static review","outcome":"limited","observed_at":"2026-12-07T19:09:12Z","notes":"Exact composition preserves forty-seven checkpoint blobs and nine hundred unaffected baseline blobs. Independent static resource/API/lifecycle review repaired concrete defects, including selected-Python Task propagation and the nonreserved Mac output root. New compile/test/native checks remain NOT RUN; no prior executed evidence is reattributed."},{"command":"Current candidate Cargo, Python, schema-engine, installer and native execution","outcome":"not-run","observed_at":"2026-12-07T19:09:12Z","notes":"Managed environment failed startup with configuration-capabilities error; no shell or test runtime available."},{"command":"December 6 qualified baseline (historical evidence, not this candidate)","outcome":"passed","observed_at":"2026-12-06T16:40:58+00:00","notes":"See exact-source closeout:119 Rust passes;348 Python passes/two skips;424 renderer tests; browser/archive/install/recovery evidence. New source changes invalidate carry-forward qualification."}]
   environment_limitations: ["Current source changes have not compiled or run; static review is not a passing test.","No hosted/paid Actions dispatched, new tag/release/deployment created, or native platform row promoted.","Source packet approved by szmyty on December 7; canonical application runtime and actual released consumer adoption remain separate gates."]
 privacy:
   classification: "public-repository"

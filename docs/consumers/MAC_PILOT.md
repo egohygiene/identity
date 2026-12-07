@@ -118,8 +118,8 @@ This operates only on the disposable clone, using a separate generated root:
 
 ```sh
 "$IDENTITY_PYTHON" -I scripts/validate_identity.py --repository-root . --format json --snapshot &&
-"$HOME/.identity-pilot/bin/identity" v1-generate --repository-root . --output-root .cache/identity-mac-pilot &&
-"$HOME/.identity-pilot/bin/identity" v1-verify --repository-root . --output-root .cache/identity-mac-pilot
+"$HOME/.identity-pilot/bin/identity" v1-generate --repository-root . --output-root generated/identity-mac-pilot &&
+"$HOME/.identity-pilot/bin/identity" v1-verify --repository-root . --output-root generated/identity-mac-pilot
 ```
 
 These new source checks have not run here. Report any rejection without adding

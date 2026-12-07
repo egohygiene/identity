@@ -86,6 +86,12 @@
         "Task selected-interpreter propagation"
       ],
       "limit": "Static source review cannot establish compilation or native behavior."
+    },
+    {
+      "check": "Final Mac command, API and embedded-resource closure review",
+      "outcome": "limited",
+      "observedAt": "2026-12-07T19:09:12Z",
+      "notes": "Selected-Python Task fix checked. Optional real-source output uses nonreserved generated/identity-mac-pilot; reserved .cache path corrected. No commands executed."
     }
   ],
   "execution": {

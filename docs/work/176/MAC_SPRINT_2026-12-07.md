@@ -25,7 +25,7 @@ Token projection #179 precedes source-reader hardening #180. The other checkpoin
 
 **Current compilation, formatting, Clippy, Python/schema-engine tests, source builds, zipapp execution, native Mac and real source round trips are NOT RUN.** The selected managed executor explicitly failed startup. No alternative hosted or paid Actions run was dispatched.
 
-Independent static reviews caught and repaired concrete smoke, interpreter, Git export and Task defects; they do not establish runtime success. GitHub tree inspection matches all 47 selected feature blobs and preserves 900 unaffected baseline blobs. Scope-specific JSON/hash/reference/roundtrip checks are attributed in the individual drafts. Those narrow checks are not authoritative source/schema/native qualification.
+Independent static reviews caught and repaired concrete smoke, interpreter, Git export, Task and Mac output-root defects; they do not establish runtime success. GitHub tree inspection matches all 47 selected feature blobs and preserves 900 unaffected baseline blobs. Scope-specific JSON/hash/reference/roundtrip checks are attributed in the individual drafts. Those narrow checks are not authoritative source/schema/native qualification.
 
 The December 6 closeout retains its actual 119 Rust passes, 348 Python passes/two existing skips, 424 renderer tests, browser/archive/install/Mantle and recovery proof at the exact recorded source. New code changes are not covered by those historical passes. The old published `v1.0.0` remains immutable, and the candidate's same package version is distinguished by source/tree/binary hashes.
 
