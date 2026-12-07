@@ -32,22 +32,42 @@ tasks:
     cmds: ['bash scripts/dev-env.sh preview {{.CLI_ARGS}}']
 
   identity:install:
-    desc: Install this pinned source candidate into a user prefix; pass commit, tree and prefix after --
+    desc: Install a pinned pilot in the repo cache; pass commit and tree after --
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py source --repository-root . {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py source --repository-root . --prefix "${IDENTITY_INSTALL_PREFIX:-.cache/identity/pilot}" {{.CLI_ARGS}}'
   identity:doctor:
-    desc: Inspect a managed install and run its doctor; pass --prefix after --
+    desc: Inspect the repo pilot; pass --prefix after -- to override
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py doctor {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py doctor --prefix "${IDENTITY_INSTALL_PREFIX:-.cache/identity/pilot}" {{.CLI_ARGS}}'
   identity:self-test:
-    desc: Exercise the installed binary; pass a new --output-directory after --
+    desc: Test the pilot in new repo-cache results; optional CLI arguments override the default run
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - '"${IDENTITY_BINARY:-$HOME/.identity-pilot/bin/identity}" self-test {{.CLI_ARGS}}'
+      - |
+        set -eu
+        set -- {{.CLI_ARGS}}
+        pilot_binary="$("${IDENTITY_PYTHON:-python3}" -I -c 'import os; from pathlib import Path; value=os.environ.get("IDENTITY_BINARY") or str(Path(os.environ.get("IDENTITY_INSTALL_PREFIX") or ".cache/identity/pilot") / "bin" / "identity"); path=Path(value).expanduser(); print(path.parent.resolve(strict=False) / path.name)')"
+        if [ ! -x "$pilot_binary" ]; then
+          printf '%s\n' 'Pilot binary is missing; run the pinned install command first.' >&2
+          exit 1
+        fi
+        if [ "$#" -gt 0 ]; then
+          exec "$pilot_binary" self-test "$@"
+        fi
+        check_root="$("${IDENTITY_PYTHON:-python3}" -I -c 'import os; from pathlib import Path; print(Path(os.environ.get("IDENTITY_CHECK_ROOT") or ".cache/identity/checks").expanduser().resolve(strict=False))')"
+        (umask 077; mkdir -p "$check_root")
+        check_parent="$(mktemp -d "$check_root/run.XXXXXX")"
+        "$pilot_binary" self-test --output-directory "$check_parent/result"
+        printf 'Self-test report: %s\n' "$check_parent/result/self-test-report.json"
   identity:rollback:
-    desc: Reactivate a retained installation; pass --prefix after --
+    desc: Reactivate a retained repo pilot; pass --prefix after -- to override
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py rollback {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py rollback --prefix "${IDENTITY_INSTALL_PREFIX:-.cache/identity/pilot}" {{.CLI_ARGS}}'
   identity:uninstall:
-    desc: Remove only an unchanged owned install; pass --prefix after --
+    desc: Remove the unchanged owned pilot; retain parent cache and check results
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py uninstall {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py uninstall --prefix "${IDENTITY_INSTALL_PREFIX:-.cache/identity/pilot}" {{.CLI_ARGS}}'

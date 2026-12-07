@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import stat
 import sys
 import tarfile
 import tempfile
@@ -205,6 +206,184 @@ class PrefixTests(unittest.TestCase):
         with self.assertRaises(install.InstallError):
             install.install_members(self.prefix, {"identity": executable(self.row), "LICENSE": b"MIT"}, metadata)
         self.assertFalse(self.prefix.exists())
+
+
+
+    def test_nested_cache_preserves_existing_containers_and_compiler_report_siblings(self):
+        repository = self.prefix.parent / "repository"; repository.mkdir()
+        cache = repository / ".cache"; cache.mkdir(); cache.chmod(0o755)
+        container = cache / "identity"; container.mkdir(); container.chmod(0o755)
+        (container / "writer.lock").write_text("compiler-owned")
+        (container / "transactions").mkdir()
+        checks = container / "checks"; checks.mkdir()
+        (checks / "report.json").write_text("keep")
+        self.prefix = container / "pilot"
+        self.put()
+        install.uninstall(self.prefix)
+        self.assertFalse(self.prefix.exists())
+        self.assertEqual(stat.S_IMODE(cache.stat().st_mode), 0o755)
+        self.assertEqual(stat.S_IMODE(container.stat().st_mode), 0o755)
+        self.assertEqual((container / "writer.lock").read_text(), "compiler-owned")
+        self.assertEqual((checks / "report.json").read_text(), "keep")
+        self.assertTrue((container / "transactions").is_dir())
+
+    def test_missing_parents_are_private_and_remain_after_uninstall_or_failed_probe(self):
+        self.prefix = self.prefix.parent / "new-cache" / "identity" / "pilot"
+        self.put()
+        parents = (self.prefix.parent.parent, self.prefix.parent)
+        for path in parents:
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700)
+        install.uninstall(self.prefix)
+        self.assertTrue(all(path.is_dir() for path in parents))
+        with mock.patch.object(install, "probe_executable", side_effect=install.InstallError("failure")):
+            with self.assertRaises(install.InstallError):
+                self.put()
+        self.assertFalse(self.prefix.exists())
+        self.assertTrue(all(path.is_dir() for path in parents))
+
+    def test_parent_alias_preserves_existing_modes_and_file_ancestor_refuses(self):
+        target = self.prefix.parent / "containers"; target.mkdir(); target.chmod(0o755)
+        alias = self.prefix.parent / "alias"; alias.symlink_to(target, target_is_directory=True)
+        self.prefix = alias / "new" / "pilot"
+        self.put(); install.uninstall(self.prefix)
+        self.assertTrue(alias.is_symlink())
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o755)
+        self.assertTrue((target / "new").is_dir())
+        file = target / "file"; file.write_text("keep")
+        self.prefix = file / "nested" / "pilot"
+        with self.assertRaises((install.InstallError, OSError)):
+            self.put()
+        self.assertEqual(file.read_text(), "keep")
+
+
+class ConfigurationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="identity-config-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.cwd = self.root / "project"; self.cwd.mkdir()
+        self.home = self.root / "home"; self.home.mkdir()
+
+    def config(self, path, prefix):
+        import json
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('schema = "identity.install-config/v1"\n[install]\nprefix = '
+                        + json.dumps(prefix) + "\n", encoding="utf-8")
+        return path
+
+    def resolve(self, prefix=None, config=None, environment=None, cwd=None):
+        return install.resolve_install_prefix(
+            prefix, config, environment={} if environment is None else environment,
+            cwd=self.cwd if cwd is None else cwd, home=self.home)
+
+    def test_default_is_durable_xdg_data_and_ignores_relative_data_or_cache(self):
+        self.assertEqual(self.resolve(), self.home / ".local" / "share" / "identity")
+        data = self.root / "data"
+        self.assertEqual(self.resolve(environment={"XDG_DATA_HOME": str(data)}), data / "identity")
+        self.assertEqual(self.resolve(environment={"XDG_DATA_HOME": "relative",
+                                                  "XDG_CACHE_HOME": str(self.root / "cache")}),
+                         self.home / ".local" / "share" / "identity")
+        self.assertFalse((self.home / ".local").exists())
+        self.assertFalse(data.exists())
+
+    def test_cli_and_environment_prefix_skip_unused_lower_config(self):
+        selected = self.cwd / "cli"
+        environment = {"IDENTITY_INSTALL_PREFIX": "environment",
+                       "IDENTITY_INSTALL_CONFIG": "missing.toml"}
+        with mock.patch.object(install, "read_install_config",
+                               side_effect=AssertionError("unused config read")):
+            self.assertEqual(self.resolve(selected, self.cwd / "missing.toml", environment), selected)
+            self.assertEqual(self.resolve(environment=environment), self.cwd / "environment")
+
+    def test_main_resolves_after_parse_and_higher_prefix_skips_selected_config(self):
+        broken = self.cwd / "missing.toml"; selected = self.cwd / "selected"
+        result = subprocess.CompletedProcess([], 0, b"", b"")
+        for arguments, environment in (
+                (["doctor", "--prefix", str(selected), "--config", str(broken)],
+                 {"IDENTITY_INSTALL_PREFIX": "ignored", "IDENTITY_INSTALL_CONFIG": str(broken)}),
+                (["doctor", "--config", str(broken)],
+                 {"IDENTITY_INSTALL_PREFIX": str(selected), "IDENTITY_INSTALL_CONFIG": str(broken)})):
+            with self.subTest(arguments=arguments), mock.patch.dict(os.environ, environment), \
+                    mock.patch.object(install, "read_install_config",
+                                      side_effect=AssertionError("unused config read")), \
+                    mock.patch.object(install, "run_binary", return_value=result) as run, \
+                    mock.patch.object(install.sys, "stdout", mock.Mock(buffer=io.BytesIO())), \
+                    mock.patch.object(install.sys, "stderr", mock.Mock(buffer=io.BytesIO())):
+                self.assertEqual(install.main(arguments), 0)
+                run.assert_called_once_with(selected, ["doctor", "--format", "json"])
+
+    def test_explicit_config_then_env_selector_then_xdg(self):
+        explicit = self.config(self.root / "settings" / "explicit.toml", "../explicit-data")
+        selector = self.config(self.root / "settings" / "selected.toml", "selected-data")
+        xdg = self.root / "xdg"; self.config(xdg / "identity" / "install.toml", "xdg-data")
+        environment = {"IDENTITY_INSTALL_CONFIG": str(selector), "XDG_CONFIG_HOME": str(xdg)}
+        self.assertEqual(install.checked_path(self.resolve(config=explicit, environment=environment)),
+                         self.root / "explicit-data")
+        self.assertEqual(self.resolve(environment=environment), selector.parent / "selected-data")
+        self.assertEqual(self.resolve(environment={"XDG_CONFIG_HOME": str(xdg)}),
+                         xdg / "identity" / "xdg-data")
+
+    def test_relative_config_uses_file_directory_and_env_prefix_uses_cwd(self):
+        selected = self.config(self.cwd / "config" / "local.toml", "../.cache/identity/pilot")
+        self.assertEqual(install.checked_path(self.resolve(config=Path("config/local.toml"))),
+                         self.cwd / ".cache" / "identity" / "pilot")
+        elsewhere = self.root / "elsewhere"; elsewhere.mkdir()
+        self.assertEqual(install.checked_path(self.resolve(config=selected, cwd=elsewhere)),
+                         self.cwd / ".cache" / "identity" / "pilot")
+        self.assertEqual(self.resolve(environment={"IDENTITY_INSTALL_PREFIX": "relative"}),
+                         self.cwd / "relative")
+
+    def test_relative_xdg_config_is_ignored(self):
+        self.config(self.cwd / "relative-config" / "identity" / "install.toml", "/do-not-read")
+        selected = self.config(self.home / ".config" / "identity" / "install.toml", "home-data")
+        self.assertEqual(self.resolve(environment={"XDG_CONFIG_HOME": "relative-config"}),
+                         selected.parent / "home-data")
+
+    def test_no_implicit_project_or_parent_config_discovery(self):
+        self.config(self.cwd / "install.toml", "unexpected")
+        self.config(self.cwd / ".config" / "identity" / "install.toml", "unexpected")
+        self.assertEqual(self.resolve(), self.home / ".local" / "share" / "identity")
+        self.assertEqual(self.resolve(config=self.cwd / "install.toml"), self.cwd / "unexpected")
+
+    def test_missing_explicit_or_env_config_never_falls_back(self):
+        self.config(self.home / ".config" / "identity" / "install.toml", "would-fallback")
+        for kwargs in ({"config": self.cwd / "missing.toml"},
+                       {"environment": {"IDENTITY_INSTALL_CONFIG": "missing.toml"}}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(install.InstallError):
+                self.resolve(**kwargs)
+
+    def test_empty_environment_is_ignored_but_blank_cli_and_prefix_refuse(self):
+        self.assertEqual(self.resolve(environment={"IDENTITY_INSTALL_PREFIX": "",
+                                                  "IDENTITY_INSTALL_CONFIG": ""}),
+                         self.home / ".local" / "share" / "identity")
+        for value in ("", "  ", "\n"):
+            with self.subTest(value=value), self.assertRaises(install.argparse.ArgumentTypeError):
+                install.cli_path(value)
+        with self.assertRaises(install.InstallError):
+            self.resolve(environment={"IDENTITY_INSTALL_PREFIX": "   "})
+
+    def test_config_rejects_malformed_unknown_pins_types_and_oversized_content(self):
+        path = self.cwd / "bad.toml"
+        invalid = [
+            'schema = "wrong"\n[install]\nprefix = "data"\n',
+            'schema = "identity.install-config/v1"\n[install]\nprefix = true\n',
+            'schema = "identity.install-config/v1"\n[install]\nprefix = " "\n',
+            'schema = "identity.install-config/v1"\n[install]\nprefix = "data"\nsourceCommit = "untrusted"\n',
+            'schema = "identity.install-config/v1"\n[runtime]\npython = "/tmp/execute"\n',
+            "not valid TOML!", "#" + "x" * install.MAX_CONFIG,
+        ]
+        for value in invalid:
+            path.write_text(value, encoding="utf-8")
+            with self.subTest(value=value[:70]), self.assertRaises(install.InstallError):
+                self.resolve(config=path)
+        self.assertFalse((self.cwd / "data").exists())
+
+    @unittest.skipUnless(os.name == "posix", "regular configuration leaf control")
+    def test_linked_config_is_refused(self):
+        target = self.config(self.root / "settings" / "target.toml", "data")
+        alias = self.cwd / "linked.toml"; alias.symlink_to(target)
+        with self.assertRaises(install.InstallError):
+            self.resolve(config=alias)
 
 
 class DownloadTests(unittest.TestCase):

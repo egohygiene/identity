@@ -1,0 +1,66 @@
+{
+  "recordKind": "Identity repository-local/XDG pilot preparation; not execution evidence",
+  "preparedAt": "2026-12-07T19:40:52Z",
+  "functionalSource": {
+    "commit": "fadfdf9436e39dd9d59222784bbafe39bd791837",
+    "tree": "5dc82b015729ee7a954746749b6236d82d0a7ec4",
+    "packageVersion": "1.0.0",
+    "published": false
+  },
+  "pullRequest": "https://github.com/egohygiene/identity/pull/184",
+  "dependsOn": "https://github.com/egohygiene/identity/pull/183",
+  "previousPreparation": "docs/work/176/MAC_CANDIDATE_2026-12-07.json",
+  "layout": {
+    "pilotDefault": ".cache/identity/pilot",
+    "checkResultsDefault": ".cache/identity/checks",
+    "cacheContainerOwned": false,
+    "ignoredByExistingGitignore": true
+  },
+  "settings": {
+    "prefixPrecedence": [
+      "--prefix",
+      "nonempty IDENTITY_INSTALL_PREFIX",
+      "prefix in selected config",
+      "XDG_DATA_HOME/identity or ~/.local/share/identity"
+    ],
+    "configSelection": [
+      "--config",
+      "nonempty IDENTITY_INSTALL_CONFIG",
+      "existing XDG_CONFIG_HOME/identity/install.toml or ~/.config/identity/install.toml"
+    ],
+    "automaticProjectDiscovery": false,
+    "relativeXdgBaseIgnored": true,
+    "sourceVersionTreePins": "explicit CLI only",
+    "taskPilotSelection": "explicit local prefix, overridable by environment or later CLI flag",
+    "runtimeInterpreter": "IDENTITY_PYTHON"
+  },
+  "staticReview": {
+    "outcome": "limited",
+    "installer": "Config/ownership/parent tests and docs inspected by independent peer; no concrete blocker found.",
+    "repairs": [
+      "Normalize Task binary/check paths including tilde and missing parent components.",
+      "Remove isolated -I from development unittest discovery so scripts imports resolve."
+    ],
+    "preparedInstallerTests": 40,
+    "newInstallerTests": 14,
+    "executedInstallerTests": 0
+  },
+  "execution": {
+    "python": "not-run",
+    "task": "not-run",
+    "sourceBuild": "not-run",
+    "zipapp": "not-run",
+    "nativeMac": "not-run",
+    "schemaEngine": "not-run"
+  },
+  "environment": "Managed execution environment failed startup; connector source preparation only.",
+  "claims": {
+    "releaseCreated": false,
+    "tagCreated": false,
+    "hostedActionsDispatched": false,
+    "platformRowsPromoted": false,
+    "existingHomePrefixMigrated": false,
+    "adr0037Accepted": false
+  },
+  "next": "Execute this pinned candidate and native reports, fix failures and audit residuals before release qualification."
+}

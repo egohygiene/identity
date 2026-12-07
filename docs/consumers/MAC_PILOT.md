@@ -1,28 +1,27 @@
-# Try the Identity candidate on your MacBook
+# Try Identity on your MacBook
 
-This is a **source candidate**, not a newly published release. The December 7
-cloud executor failed startup; these new changes have not compiled or run here.
-Use the disposable trial first and send back its report before adopting it in
-a real project. The [installer guide](../releases/INSTALLING.md) explains the
-owned-prefix lifecycle.
+This source candidate keeps the pilot in the checkout at
+`.cache/identity/pilot` and test results at `.cache/identity/checks`.
+Both sit under the repository's existing ignored cache directory.
+The installer owns only the `pilot` leaf; compiler state and test results
+are separate siblings.
 
-The commands pin functional source **d74d2cafdad80bc43531dc7d110924e5aef3b013**
-and Git tree **387eaeed6737a905a1979989aee4d383071963be**.
-This guide is a later documentation commit, so it can name the source without
-a circular self-pin. The package still reports version `1.0.0`; source commit and
-binary SHA-256 distinguish this candidate from the historical `v1.0.0` release.
+Functional source: **fadfdf9436e39dd9d59222784bbafe39bd791837**. Git tree: **5dc82b015729ee7a954746749b6236d82d0a7ec4**.
+These commands name an existing source snapshot from a later documentation
+commit. The pinned snapshot contains earlier documentation; this page supplies
+the current trial commands. The package still reports version `1.0.0`; use the source and executable
+hashes to distinguish it from the historical release.
 
-## 1. Check prerequisites
+**New builds/tests are NOT RUN:** the cloud executor failed startup. This is
+a disposable source trial, not an official macOS binary or platform qualification.
 
-Use a native Terminal and native Python: Apple Silicon and Intel are detected
-separately; translated Rosetta execution is refused by the installer.
+## Prerequisites
 
-You need Git, Apple's Command Line Tools, Python 3.11+ and Rustup with the exact
-Rust 1.97.1 toolchain. A source build downloads locked Cargo dependencies.
-The installed CLI does not need Rust, Node, Task or a browser; its v1 preflight
-and initialization still need Python 3.11+.
-
-Check your existing tools:
+Use a native Terminal/Python, outside Rosetta. You need Git, Apple's Command
+Line Tools, Python 3.11+ and Rustup with the exact Rust 1.97.1 toolchain.
+The initial source build downloads locked Cargo dependencies; the installed
+CLI needs Python for v1 initialization/preflight but does not need Rust, Node,
+Task or a browser.
 
 ```sh
 git --version
@@ -31,9 +30,9 @@ python3 --version
 rustup --version
 ```
 
-If Command Line Tools are missing, run `xcode-select --install`, finish Apple's
-installer, and reopen Terminal. If you already use Homebrew and are missing
-Python or Rustup, install only the missing formula:
+If Apple's tools are missing, run `xcode-select --install` and finish that
+installer. If you use Homebrew and need Python/Rustup, install only the missing
+formula, then select those executable directories:
 
 ```sh
 brew install python@3.13
@@ -41,9 +40,8 @@ brew install rustup
 export PATH="$(brew --prefix rustup)/bin:$(brew --prefix python@3.13)/libexec/bin:$PATH"
 ```
 
-Homebrew is optional; an existing trusted Python/Rustup works. The installer
-does not install or change these tools for you. Select the interpreter and
-install the exact toolchain without changing Rust's global default:
+An existing trusted installation also works. Select Python and install the
+exact toolchain without changing Rust's global default:
 
 ```sh
 export IDENTITY_PYTHON="$(command -v python3)"
@@ -51,135 +49,177 @@ export IDENTITY_PYTHON="$(command -v python3)"
 rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
 ```
 
-If your trusted interpreter has a different path, export that absolute path as
-`IDENTITY_PYTHON` instead. Keep that selection for installation and testing.
+A different trusted Python can be selected by exporting its absolute executable
+path as `IDENTITY_PYTHON`.
 
-## 2. Install the pinned candidate
+## Install and test
 
-Run from a folder where you want the new checkout. The new clone name refuses
-an existing destination; choose a different new name if repeating the trial.
-The user prefix is separate from your real repositories.
+Run this from the directory where you want the new checkout. The clone name
+must be new; choose another name if you already have it.
 
 ```sh
-git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-d74d2caf &&
-cd identity-mac-pilot-d74d2caf &&
-git checkout --detach d74d2cafdad80bc43531dc7d110924e5aef3b013 &&
+git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-fadfdf94 &&
+cd identity-mac-pilot-fadfdf94 &&
+git checkout --detach fadfdf9436e39dd9d59222784bbafe39bd791837 &&
+export IDENTITY_INSTALL_PREFIX="$("$IDENTITY_PYTHON" -I -c 'import os; from pathlib import Path; path=Path(os.environ.get("IDENTITY_INSTALL_PREFIX") or ".cache/identity/pilot").expanduser(); print(path.parent.resolve(strict=False) / path.name)')" &&
 "$IDENTITY_PYTHON" -I scripts/install_identity.py source \
   --repository-root . \
-  --source-commit d74d2cafdad80bc43531dc7d110924e5aef3b013 \
-  --source-tree 387eaeed6737a905a1979989aee4d383071963be \
-  --prefix "$HOME/.identity-pilot"
+  --source-commit fadfdf9436e39dd9d59222784bbafe39bd791837 \
+  --source-tree 5dc82b015729ee7a954746749b6236d82d0a7ec4 \
+  --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 
-The first build may take several minutes. It uses a temporary build directory,
-isolated Cargo cache and locked dependencies, then checks the exact executable
-before activating it. The commit, tree, exported file set, executable modes
-and Git blob bytes are verified; the archive SHA-256 is recorded as observed
-provenance. No expected archive digest is invented.
+The first build may take several minutes. The installer checks the full
+commit/tree and exported member bytes/modes before a private locked build.
+Only verified payloads activate the managed prefix; missing parent directories
+are created without changing or adopting existing ancestors.
+The archive SHA-256 is observed provenance, not an invented expected digest.
+No shell profile, global Rust default or sibling tool is changed.
 
-An unowned prefix or modified managed file is a refusal, not an invitation to
-force overwrite. The source checkout must stay at that exact clean tracked
-revision. No sudo, shell-profile changes or global Rust default changes occur.
-
-## 3. Run the installed checks
-
-From the retained checkout:
+Keep the same Terminal and checkout for these checks:
 
 ```sh
-"$HOME/.identity-pilot/bin/identity" --version &&
-"$IDENTITY_PYTHON" -I scripts/install_identity.py doctor --prefix "$HOME/.identity-pilot" &&
-IDENTITY_CHECK_PARENT="$(mktemp -d -t identity-check)" &&
-"$HOME/.identity-pilot/bin/identity" self-test --output-directory "$IDENTITY_CHECK_PARENT/run" &&
-printf 'Self-test report: %s\n' "$IDENTITY_CHECK_PARENT/run/self-test-report.json"
+"$IDENTITY_INSTALL_PREFIX/bin/identity" --version &&
+"$IDENTITY_PYTHON" -I scripts/install_identity.py doctor --prefix "$IDENTITY_INSTALL_PREFIX" &&
+IDENTITY_CHECK_ROOT="$("$IDENTITY_PYTHON" -I -c 'import os; from pathlib import Path; print(Path(os.environ.get("IDENTITY_CHECK_ROOT") or ".cache/identity/checks").expanduser().resolve(strict=False))')" &&
+(umask 077; mkdir -p "$IDENTITY_CHECK_ROOT") &&
+IDENTITY_CHECK_PARENT="$(mktemp -d "$IDENTITY_CHECK_ROOT/run.XXXXXX")" &&
+"$IDENTITY_INSTALL_PREFIX/bin/identity" self-test --output-directory "$IDENTITY_CHECK_PARENT/result" &&
+printf 'Self-test report: %s\n' "$IDENTITY_CHECK_PARENT/result/self-test-report.json"
 ```
 
-The report path is printed locally. `doctor` reports the actual binary hash and
-selected interpreter. The self-test runs 18 checks on that exact executable:
-legacy v0 initialization/validation, separate incomplete v1 review preparation,
-fictional valid-source import, v1 generation/verification, missing-runtime
-refusal, drift refusal and controlled fixture restoration, repeated output
-equality, unrelated-file preservation and Python-free inspect/no-op recovery.
-It never creates real creative approvals or adopts source in your projects.
-An idle recovery check does not qualify a simulated crash or disconnect.
+The self-test runs 18 checks against that exact executable with synthetic
+consumers: v0 initialization/validation, incomplete v1 review preparation,
+valid fictional source import/generation/verification, missing-runtime and
+drift refusal, controlled fixture restoration, repeat output equality,
+unrelated-file preservation, and Python-free inspect/no-op recovery.
+It does not approve or adopt real project source, rebuild, upload, or use a
+paid provider. An idle recovery test is not crash/disconnect qualification.
 
-The self-test requires a new destination under an existing parent and retains
-its synthetic files/report. On POSIX the root is private mode 0700. The report
-omits absolute paths and child logs; it records exact binary/source/output
-hashes and observed OS/Python/process architecture. It is evidence for the
-observed machine and commands, not a green support row for all macOS versions.
+Send back doctor JSON and `self-test-report.json`. The report omits absolute
+paths/child logs and retains exact binary/source/output hashes plus observed
+OS/Python/process architecture. If a command fails, retain the run and report
+the command/error with local paths redacted.
 
-Send back `self-test-report.json` and the doctor JSON. If installation fails,
-send the failing command and relevant error text with local paths redacted;
-keep the prefix/source until we inspect the failure.
+## Settings and XDG
 
-## Optional: inspect the real approved Identity source
+| Setting | Purpose |
+| --- | --- |
+| `--prefix` | Explicit installation directory; highest precedence |
+| `IDENTITY_INSTALL_PREFIX` | Environment override for installation and pilot Task commands |
+| `--config FILE` / `IDENTITY_INSTALL_CONFIG` | Explicit selection of a declarative installer TOML file |
+| `XDG_CONFIG_HOME` | User config directory; fallback `~/.config` |
+| `XDG_DATA_HOME` | Durable user-wide installation base; fallback `~/.local/share` |
+| `IDENTITY_PYTHON` | Trusted Python interpreter used by v1 commands and wrappers |
+| `IDENTITY_CHECK_ROOT` | Pilot check-results parent; default repo `.cache/identity/checks` |
+| `IDENTITY_BINARY` | Optional self-test Task executable override |
 
-This operates only on the disposable clone, using a separate generated root:
+For the direct installer, prefix resolution is explicit CLI > nonempty
+environment prefix > selected config > XDG data default.
+Config selection is `--config`, then `IDENTITY_INSTALL_CONFIG`, then
+`$XDG_CONFIG_HOME/identity/install.toml`. No working-directory/project config
+is discovered automatically. Relative XDG base values are ignored as required
+by XDG; relative config prefix values are based on that file's directory.
+
+The small config contract is:
+
+```toml
+schema = "identity.install-config/v1"
+
+[install]
+prefix = "../../.cache/identity/pilot"
+```
+
+For example, that relative prefix works when the file is explicitly selected
+at `.config/identity/install.toml` inside this repository. The file is not
+created or loaded automatically by the pilot commands. No shell code or
+environment interpolation is executed in TOML, and source/version/tree trust
+pins remain explicit CLI inputs.
+
+Without a prefix override/config, ordinary user-wide installations default to
+`$XDG_DATA_HOME/identity` (or `~/.local/share/identity`).
+A durable installed binary and its receipts belong in XDG data; this disposable
+pilot deliberately chooses a project-local cache instead.
+The local pilot commands explicitly select their prefix, so an unrelated
+global config cannot redirect them.
+
+For twelve-factor-style per-run settings, export an absolute
+`IDENTITY_INSTALL_PREFIX` or `IDENTITY_CHECK_ROOT`, or pass explicit flags.
+An already-exported value wins over the documented default. No config file is
+needed. The `pilot` install must stay separate from its sibling check results.
+
+## Task shortcuts
+
+Task is optional. From the pinned checkout:
+
+```sh
+task identity:install -- --source-commit fadfdf9436e39dd9d59222784bbafe39bd791837 --source-tree 5dc82b015729ee7a954746749b6236d82d0a7ec4
+task identity:doctor
+task identity:self-test
+```
+
+Run install only once for the same candidate; duplicates are refused.
+The no-argument self-test Task creates a fresh cache run and prints its report
+path. Explicit self-test arguments are forwarded instead:
+
+```sh
+task identity:self-test -- --output-directory /existing/parent/new-run
+```
+
+All manager Tasks explicitly choose the local pilot prefix, honor the
+environment override, and let a later `--prefix` argument override it.
+Use the direct installer without a CLI/env prefix when selecting a prefix
+through config. Task commands run from the Taskfile's repository root.
+
+## Optional real-source and developer checks
+
+These operate on the disposable clone. A separate nonreserved generated root
+preserves legacy artwork:
 
 ```sh
 "$IDENTITY_PYTHON" -I scripts/validate_identity.py --repository-root . --format json --snapshot &&
-"$HOME/.identity-pilot/bin/identity" v1-generate --repository-root . --output-root generated/identity-mac-pilot &&
-"$HOME/.identity-pilot/bin/identity" v1-verify --repository-root . --output-root generated/identity-mac-pilot
+"$IDENTITY_INSTALL_PREFIX/bin/identity" v1-generate --repository-root . --output-root generated/identity-mac-pilot &&
+"$IDENTITY_INSTALL_PREFIX/bin/identity" v1-verify --repository-root . --output-root generated/identity-mac-pilot
 ```
 
-These new source checks have not run here. Report any rejection without adding
-approvals or deleting existing files. This separate output root preserves the
-legacy artwork and does not prove default-path legacy adoption, actual public
-downloads or deployed release acceptance. The complete
-[source/release checklist](../releases/CANDIDATE_ACCEPTANCE.md) remains separate.
-
-## Optional: Task shortcuts and developer checks
-
-Task is optional. The pinned checkout includes wrappers for the same commands:
-
-```sh
-task identity:install -- --source-commit d74d2cafdad80bc43531dc7d110924e5aef3b013 --source-tree 387eaeed6737a905a1979989aee4d383071963be --prefix "$HOME/.identity-pilot"
-task identity:doctor -- --prefix "$HOME/.identity-pilot"
-task identity:self-test -- --output-directory "$HOME/Downloads/identity-task-check"
-```
-
-Do not repeat installation merely to test the wrapper after the same candidate
-is already installed; duplicate candidate state is refused. The self-test
-destination must be new. All four manager wrappers honor `IDENTITY_PYTHON`;
-the self-test wrapper honors`IDENTITY_BINARY` (defaulting to the pilot binary).
-
-If you want to run the source checks as well:
+Do not add approvals or remove existing files to bypass a rejection.
+Full default-path/legacy preservation and actual download/publication evidence
+remain in the [candidate checklist](../releases/CANDIDATE_ACCEPTANCE.md).
 
 ```sh
 cargo +1.97.1 fmt --all -- --check &&
 cargo +1.97.1 clippy --locked --all-targets --all-features -- -D warnings &&
 cargo +1.97.1 test --locked &&
-"$IDENTITY_PYTHON" -I -m unittest discover -s tests -p 'test_self_test_identity.py' -v &&
-"$IDENTITY_PYTHON" -I -m unittest discover -s tests -p 'test_install_identity.py' -v &&
-"$IDENTITY_PYTHON" -I -m unittest discover -s tests -p 'test_identity_source_confinement.py' -v
+"$IDENTITY_PYTHON" -m unittest discover -s tests -p 'test_install_identity.py' -v &&
+"$IDENTITY_PYTHON" -m unittest discover -s tests -p 'test_self_test_identity.py' -v &&
+"$IDENTITY_PYTHON" -m unittest discover -s tests -p 'test_identity_source_confinement.py' -v
 ```
 
-These are prepared checks, **NOT RUN** in this session. The renderer/full
-repository qualification and existing bundle/archive checks are additional
-release work; the short pilot is deliberately smaller.
+These checks are prepared, NOT RUN. Full renderer/browser/archive/zipapp
+qualification and the audit residuals remain additional work.
 
-## Rollback or uninstall
+## Rollback and uninstall
 
-Keep this exact reviewed checkout for management commands. After installing a
-later candidate into the same prefix, reactivate its retained predecessor:
+Keep the reviewed checkout and selected prefix. After a later candidate
+installation, reactivate its retained predecessor:
 
 ```sh
-"$IDENTITY_PYTHON" -I scripts/install_identity.py rollback --prefix "$HOME/.identity-pilot"
+"$IDENTITY_PYTHON" -I scripts/install_identity.py rollback --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 
-The first installation has no predecessor, so rollback then refuses safely.
-To remove the unchanged owned prefix:
+The first install has no predecessor and refuses rollback safely. Remove only
+the unchanged owned pilot with:
 
 ```sh
-"$IDENTITY_PYTHON" -I scripts/install_identity.py uninstall --prefix "$HOME/.identity-pilot"
+"$IDENTITY_PYTHON" -I scripts/install_identity.py uninstall --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 
-Uninstall does not remove the source clone or self-test directory. It refuses
-extra files, changed payloads and unexpected links. Keep personal work outside
-the managed prefix.
+The manager preserves the checkout, parent cache directories, sibling compiler
+state and check results. It refuses changed managed files, extras or unexpected
+links. Existing older home-prefix installations are not moved or deleted.
 
-A successful Mac trial is the next evidence checkpoint. Selecting/tagging the
-successor, qualified official downloads and other native cohorts, signing/
-minimum-OS proof, live-site rollback and real released Mantle adoption remain
-under [#98](https://github.com/egohygiene/identity/issues/98);
-[#116](https://github.com/egohygiene/identity/issues/116) closes last.
+A successful Mac trial is the next checkpoint. Remaining audit repairs,
+successor/cohort qualification, actual release/install/site and released-Mantle
+acceptance stay under [#176](https://github.com/egohygiene/identity/issues/176),
+[#98](https://github.com/egohygiene/identity/issues/98) and
+[#116](https://github.com/egohygiene/identity/issues/116).
