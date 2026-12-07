@@ -48,7 +48,7 @@ tasks:
       - |
         set -eu
         set -- {{.CLI_ARGS}}
-        pilot_binary="${IDENTITY_BINARY:-${IDENTITY_INSTALL_PREFIX:-.cache/identity/pilot}/bin/identity}"
+        pilot_binary="$("${IDENTITY_PYTHON:-python3}" -I -c 'import os; from pathlib import Path; value=os.environ.get("IDENTITY_BINARY") or str(Path(os.environ.get("IDENTITY_INSTALL_PREFIX") or ".cache/identity/pilot") / "bin" / "identity"); path=Path(value).expanduser(); print(path.parent.resolve(strict=False) / path.name)')"
         if [ ! -x "$pilot_binary" ]; then
           printf '%s\n' 'Pilot binary is missing; run the pinned install command first.' >&2
           exit 1
