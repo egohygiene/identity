@@ -210,13 +210,27 @@ pub(super) fn render_raster(
         ));
     }
 
-    let options = usvg::Options::default();
+    // String image references must never consult files outside captured source.
+    // Keep the default embedded-data resolver, including nested inline SVGs.
+    let blocked = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let observed = std::sync::Arc::clone(&blocked);
+    let mut options = usvg::Options::default();
+    options.image_href_resolver.resolve_string = Box::new(move |_, _| {
+        observed.store(true, std::sync::atomic::Ordering::Relaxed);
+        None
+    });
     let tree = usvg::Tree::from_data(source.text.as_bytes(), &options).map_err(|error| {
         render_error(
             &target.relative_path,
             format!("cannot parse approved SVG source for raster projection: {error}"),
         )
     })?;
+    if blocked.load(std::sync::atomic::Ordering::Relaxed) {
+        return Err(render_error(
+            &target.relative_path,
+            "approved SVG source contains an external image reference".to_owned(),
+        ));
+    }
     let mut pixmap = tiny_skia::Pixmap::new(width, height).ok_or_else(|| {
         render_error(
             &target.relative_path,
