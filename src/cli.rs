@@ -18,11 +18,15 @@ pub struct Cli {
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
-    /// Initialize a consumer-owned .identity directory.
+    /// Initialize legacy v0 source; use v1-init for a separate v1 review candidate.
     Init(InitArguments),
     /// Prepare a separate v1 source candidate from a local request, without adopting it.
     V1Init(V1InitArguments),
-    /// Validate the project specification and selected profiles.
+    /// Check this executable and its selected Python runtime without installing anything.
+    Doctor(DoctorArguments),
+    /// Exercise this exact installed executable in a new, explicitly synthetic consumer directory.
+    SelfTest(SelfTestArguments),
+    /// Validate legacy v0 source and profiles; v1-generate and v1-verify preflight v1 source.
     Validate(RepositoryArguments),
     /// Resolve selected profiles into an explainable asset plan.
     Plan(PlanArguments),
@@ -138,4 +142,24 @@ pub struct V1CompilationArguments {
     /// Repository-relative authorized root for generated Identity projections.
     #[arg(long, default_value = "assets/identity")]
     pub output_root: PathBuf,
+}
+
+#[derive(Clone, Copy, Debug, ValueEnum)]
+pub enum HealthFormat {
+    Human,
+    Json,
+}
+
+#[derive(Debug, Args)]
+pub struct DoctorArguments {
+    /// Diagnostic presentation. Reports omit absolute paths and make no platform-support claim.
+    #[arg(long, value_enum, default_value = "human")]
+    pub format: HealthFormat,
+}
+
+#[derive(Debug, Args)]
+pub struct SelfTestArguments {
+    /// New private test directory; its parent must exist and an existing destination is refused.
+    #[arg(long)]
+    pub output_directory: PathBuf,
 }

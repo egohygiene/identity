@@ -16,8 +16,7 @@ const INITIALIZER: &str = include_str!("../scripts/initialize_identity.py");
 const VALIDATOR: &str = include_str!("../scripts/validate_identity.py");
 
 pub(crate) fn run(arguments: &V1InitArguments) -> Result<()> {
-    let python = std::env::var_os("IDENTITY_PYTHON")
-        .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.into());
+    let python = crate::python_runtime::executable();
     let mut child = Command::new(python)
         .args(["-I", "-S", "-", "--repository-root"])
         .arg(&arguments.repository_root)

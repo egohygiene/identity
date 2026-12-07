@@ -294,10 +294,15 @@ def _validate_spdx(data: bytes) -> None:
         raise BundleError("provided source/build scan is not a supported SPDX JSON document")
 
 
-def validate_package(
-    root: Path, raw_receipt: bytes, archive: bytes, target: dict[str, Any],
-    selection: dict[str, Any], *, candidate: bool,
+def validate_package_payload(
+    raw_receipt: bytes, archive: bytes, target: dict[str, Any],
+    selection: dict[str, Any], source_license: bytes, *, candidate: bool,
 ) -> dict[str, Any]:
+    """Verify selected package bytes without Git, Cargo or a source checkout.
+
+    Callers supply their trusted target/selection/license boundary. This verifies
+    integrity and binding; it does not authenticate a remote publisher.
+    """
     receipt = require_keys(parse_json(raw_receipt, "target package receipt"), PACKAGE_KEYS, "target package receipt")
     expected_selection = None if candidate else selection
     if (
@@ -329,8 +334,7 @@ def validate_package(
             raise BundleError("archive member size/mode is invalid")
         _digest(metadata["sha256"], "archive member")
     archive_lib.verify_archive(archive, target, receipt["members"])
-    selected_license = regular_bytes(root / "LICENSE")
-    if not selected_license.strip() or _member_bytes(archive, target, "LICENSE") != selected_license:
+    if not isinstance(source_license, bytes) or not source_license.strip() or _member_bytes(archive, target, "LICENSE") != source_license:
         raise BundleError("archive license differs from the selected source license")
     if _member_bytes(archive, target, "README.txt") != archive_lib.runtime_readme(target, selection["version"], selection["commit_sha"]):
         raise BundleError("archive runtime guidance differs from the selected source contract")
@@ -344,6 +348,18 @@ def validate_package(
     _validate_inventory(_member_bytes(archive, target, "LICENSE_INVENTORY.json"), target, selection)
     _validate_spdx(_member_bytes(archive, target, "SBOM.spdx.json"))
     return receipt
+
+
+
+def validate_package(
+    root: Path, raw_receipt: bytes, archive: bytes, target: dict[str, Any],
+    selection: dict[str, Any], *, candidate: bool,
+) -> dict[str, Any]:
+    """Retain the producer's source-license boundary and existing call API."""
+    return validate_package_payload(
+        raw_receipt, archive, target, selection, regular_bytes(root / "LICENSE"),
+        candidate=candidate,
+    )
 
 
 def validate_smoke(

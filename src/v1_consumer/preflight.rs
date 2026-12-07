@@ -105,8 +105,7 @@ struct SourceDiagnostic {
 }
 
 pub(super) fn validate(root: &Path) -> CompilerResult<Snapshot> {
-    let python = std::env::var_os("IDENTITY_PYTHON")
-        .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.into());
+    let python = crate::python_runtime::executable();
     let mut child = Command::new(python)
         .args(["-I", "-S", "-", "--repository-root"])
         .arg(root)

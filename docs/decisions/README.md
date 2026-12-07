@@ -66,6 +66,7 @@ accepted records and fifteen proposed records.
 | ADR-0034 | Publish verified native v1 artifacts through the existing release publisher | proposed | 2026-11-05 | [ADR-0034](ADR-0034-native-release-publication-input.md) |
 | ADR-0035 | Scope Identity logo reuse to truthful identification and distinct derivatives | proposed | 2026-11-22 | [ADR-0035](ADR-0035-scoped-logo-use-policy.md) |
 | ADR-0036 | Prepare finite multi-target release artifacts with evidence-backed compatibility | proposed | 2026-11-30 | [ADR-0036](ADR-0036-evidence-backed-multi-target-releases.md) |
+| ADR-0037 | Manage pinned Identity candidates in a closed user-owned prefix | proposed | 2026-12-07 | [ADR-0037](ADR-0037-managed-user-installation.md) |
 
 ## Ongoing capture
 

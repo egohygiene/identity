@@ -1,0 +1,974 @@
+{
+  "schema": "aether.repository-audit-report/v1",
+  "contract_version": "1.0.0",
+  "audit_id": "identity-install-adoption-20261207t184911z",
+  "visibility": "public",
+  "scope": {
+    "kind": "repository",
+    "repositories": [
+      {
+        "full_name": "egohygiene/identity",
+        "revision": "d837acae77943019694944f65a53ee92a5884b70",
+        "visibility": "public"
+      }
+    ],
+    "include": [
+      "Current Identity implementation, contracts, CLI, release helpers, public renderer and onboarding",
+      "Explicit public EgoLint/Mantle consumer evidence and locked SVG dependency source"
+    ],
+    "exclude": [
+      "Private sources, credentials, personal paths and raw logs",
+      "Publication, paid/hosted execution, fleet mutation and experimental features"
+    ],
+    "inspected": [
+      "Pinned instructions/decisions, current README/guides and engineering receipts",
+      "Compiler, validator, source snapshot, writer/recovery, renderer/download and release seams",
+      "Published asset inventory and current consumer pins/source blobs"
+    ],
+    "uninspected": [
+      "Fresh runtime probes and focused/full new tests",
+      "Authorized current dependency advisory details/reachability",
+      "Native Mac/Windows/minimum runtime qualification and actual new release/site adoption"
+    ]
+  },
+  "profiles": {
+    "registry_version": "1.0.0",
+    "registry_sha256": "58fd660134444c480d16c48c106b1572974fd2243beedfe665962c96fccfe525",
+    "requested": [
+      {
+        "id": "holistic",
+        "version": "1.0.0"
+      }
+    ],
+    "resolved": [
+      {
+        "id": "contract-drift",
+        "version": "1.0.0"
+      },
+      {
+        "id": "feature-opportunity",
+        "version": "1.0.0"
+      },
+      {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "started_at": "2026-12-07T18:33:45Z",
+  "completed_at": "2026-12-07T18:49:11Z",
+  "completion": {
+    "state": "partial",
+    "reason": "Static inspection completed; dynamic source-bound validation, native/publication acceptance and authorized advisory details remain unavailable.",
+    "continuation": [
+      "Execute preserved diagnostics and new focused tests on exact integrated source.",
+      "Capture actual Mac candidate trial and authorized advisory evidence.",
+      "Complete #98 release/adoption acceptance and validate the sidecar with the pinned helper."
+    ],
+    "profiles": [
+      {
+        "profile": {
+          "id": "contract-drift",
+          "version": "1.0.0"
+        },
+        "state": "partial",
+        "reason": "Runtime qualification and current advisory/native/real-adoption evidence remain incomplete."
+      },
+      {
+        "profile": {
+          "id": "feature-opportunity",
+          "version": "1.0.0"
+        },
+        "state": "partial",
+        "reason": "Runtime qualification and current advisory/native/real-adoption evidence remain incomplete."
+      },
+      {
+        "profile": {
+          "id": "implementation-quality",
+          "version": "1.0.0"
+        },
+        "state": "partial",
+        "reason": "Runtime qualification and current advisory/native/real-adoption evidence remain incomplete."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "AUDIT-001",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Current onboarding still sends consumers through historical stabilization guidance",
+      "classification": "documentation-gap",
+      "nature": "defect",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "onboarding",
+      "effort": "small",
+      "impact": "medium",
+      "observation": "README says #70 retains stabilization and links November14 as the current handoff, although #70 closed after December6 qualification. USAGE and initializer guidance also assign current native/CI work to #70.",
+      "why_it_matters": "Readers cannot distinguish ready engineering from remaining source/release adoption, or find one tested installed-consumer route.",
+      "recommendation": "Use the current engineering closeout and this sprint's candidate/Mac guide; preserve historical receipts unchanged.",
+      "suggested_validation": [
+        "Run link verification and follow the README from a fresh consumer shell.",
+        "Keep old dated receipts and closed issue history intact."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-1",
+        "EVIDENCE-2",
+        "EVIDENCE-10"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-002",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Fresh users lack one verified install-and-test route for current source",
+      "classification": "future-enhancement",
+      "nature": "opportunity",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "needs-validation",
+      "area": "installation",
+      "effort": "medium",
+      "impact": "high",
+      "observation": "Only v1.0.0 and rc.2 Linux archives are published; repository tree has no consumer installer. Current v1-init/recovery and nullable-guidance behavior require later source. Source and old release both print1.0.0.",
+      "why_it_matters": "A Mac user can accidentally install the historical behavior or confuse a fixture/source checkout with the tool's actual installation.",
+      "recommendation": "Provide source-bound candidate installation, exact binary doctor/self-test and copyable Mac steps, while retaining explicit runtimes and native-release limits.",
+      "suggested_validation": [
+        "Install under a new user prefix, exercise the exact detached binary and preserve preexisting source.",
+        "Test repeat-install refusal, corrupted payload, runtime failure, rollback and managed uninstall.",
+        "Run the user-native Mac trial separately before claiming macOS qualification."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-7",
+        "EVIDENCE-8",
+        "EVIDENCE-10",
+        "EVIDENCE-14"
+      ],
+      "source_profile": {
+        "id": "feature-opportunity",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Native Mac execution and newly published compatible archives."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-003",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "CLI legacy initialization and validation need explicit v0 labeling",
+      "classification": "documentation-gap",
+      "nature": "defect",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "CLI diagnostics",
+      "effort": "small",
+      "impact": "medium",
+      "observation": "`init` and `validate` help appears generic; both use legacy project/profile v0 while v1 commands use an embedded authoritative validator. A dedicated read-only installed v1 validation entrypoint is absent at the baseline.",
+      "why_it_matters": "A new consumer may invoke the wrong validator or believe v1-init adopted or approved source.",
+      "recommendation": "Label the existing v0 commands clearly; expose or document a read-only authoritative v1 validation route and concise runtime diagnosis.",
+      "suggested_validation": [
+        "Inspect top-level and subcommand help.",
+        "Reject using v0 validate as v1 proof; preserve v0 compatibility.",
+        "Validate synthetic v1 using the installed binary without invoking generation."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-2",
+        "EVIDENCE-7",
+        "EVIDENCE-8"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-004",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Authoritative source JSON admission has finite-number and malformed-input parity gaps",
+      "classification": "probable-issue",
+      "nature": "risk",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "needs-validation",
+      "area": "source validation",
+      "effort": "medium",
+      "impact": "medium",
+      "observation": "The source loader uses default Python json.loads, unlike the finite-number guard already used by release bundles. Recursive or excessive-number failures are not normalized to the stable diagnostic envelope. Token description/deprecated types are not checked against the curated schema.",
+      "why_it_matters": "The standalone validator can disagree with Rust parsing or fail to produce machine-readable diagnostics for malformed source.",
+      "recommendation": "Reproduce negative controls; reject non-finite JSON and normalize bounded depth/number failures, then align the demonstrated token metadata fields without adding a second canonical schema.",
+      "suggested_validation": [
+        "Use NaN, Infinity and overflowing exponent values in a digest-updated synthetic layer.",
+        "Use nested JSON and an excessive integer; require a bounded stable diagnostic result with unchanged inputs.",
+        "Compare numeric description/deprecated metadata with the actual curated schema and test direct standalone plus embedded validation."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-3",
+        "EVIDENCE-4",
+        "EVIDENCE-5",
+        "EVIDENCE-7"
+      ],
+      "source_profile": {
+        "id": "contract-drift",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Disposable current-source runtime reproduction."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-005",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Token projections can lose distinct identifiers or emit invalid string literals",
+      "classification": "probable-issue",
+      "nature": "risk",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "needs-validation",
+      "area": "token projections",
+      "effort": "medium",
+      "impact": "high",
+      "observation": "CSS lowercases path characters and maps punctuation to hyphens without checking collisions; TypeScript token paths are interpolated directly into quoted unions. The source schema permits these token/group names. The generic string fallback in css_token_value also bypasses type-specific CSS serialization; reachability through an accepted non-CSS type/value needs its own contract/probe.",
+      "why_it_matters": "Distinct source tokens can collapse into one CSS custom property or yield invalid declarations while JSON/JS retains another view.",
+      "recommendation": "Reject a demonstrated projection collision before writes, or preserve a lossless documented mapping; serialize TypeScript string literals and safely handle CSS string values. Preserve unaffected output bytes.",
+      "suggested_validation": [
+        "Add distinct audit.foo and audit-foo numeric tokens; compare complete CSS/JSON outputs and verification.",
+        "Test quote/backslash-bearing names and font families.",
+        "Require unchanged source/output on refusal and existing golden outputs unchanged."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-4",
+        "EVIDENCE-5",
+        "EVIDENCE-6"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Disposable current-source runtime reproduction.",
+        "Allowed non-CSS token type/string fallback reachability and expected contract behavior."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-006",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "SVG parsing defaults may read source-unbound local image bytes",
+      "classification": "probable-issue",
+      "nature": "risk",
+      "severity": "high",
+      "confidence": "high",
+      "status": "needs-validation",
+      "area": "SVG source confinement",
+      "effort": "medium",
+      "impact": "high",
+      "observation": "Both raster projection and quality parsing use usvg default options. Exact locked usvg0.48.1's string resolver reads local files. Identity's lexical resource check only recognizes certain double-quoted URL prefixes and is not an effective parser boundary.",
+      "why_it_matters": "An approved source digest may not bind all bytes influencing raster output, and a machine-local image could be copied into a generated artifact.",
+      "recommendation": "Disable local/string resource resolution at every SVG parse boundary; validate direct and nested SVG references semantically and keep any permitted embedded data explicitly bounded.",
+      "suggested_validation": [
+        "Reference a controlled external SVG in a synthetic approved master; change only that external file between two fresh roots.",
+        "Prove the source digest cannot yield different output bytes from that external change.",
+        "Cover absolute, relative, single-quoted, whitespace and nested-data references, with no private files or network."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-6",
+        "EVIDENCE-18",
+        "EVIDENCE-19"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Current compiled artifact reproduction before confirming impact."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-007",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Source/subprocess resource bounds are not explicit at the runtime boundary",
+      "classification": "maintainability-risk",
+      "nature": "policy-conformance",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "resource budgets",
+      "effort": "medium",
+      "impact": "medium",
+      "observation": "Source reads and embedded Python output/wait are unbounded in the inspected paths, despite the existing dependency policy's size/depth and subprocess-resource requirements. Release bundling independently has explicit metadata/aggregate byte limits.",
+      "why_it_matters": "A local malformed or unexpectedly large input can consume memory or leave validation waiting without a useful bounded diagnostic.",
+      "recommendation": "Add one shared trusted-Python launch boundary with deadline/output limits and documented source byte/depth budgets; preserve isolated execution and terminate/reap the child on failure.",
+      "suggested_validation": [
+        "Timeout a controlled test interpreter and exceed bounded stdout/stderr; require nonzero failure and no surviving child.",
+        "Reject just-over-budget inputs without source/generated writes.",
+        "Keep ordinary real consumer inputs below the selected budget and document overrides only if required."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-3",
+        "EVIDENCE-7",
+        "EVIDENCE-8",
+        "EVIDENCE-9"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-008",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Dependency advisory reachability remains unknown",
+      "classification": "needs-human-clarification",
+      "nature": "clarification",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "needs-clarification",
+      "area": "dependencies and security",
+      "effort": "unknown",
+      "impact": "high",
+      "observation": "The December6 receipt records403 when reading advisory details; this audit's connector rejects that endpoint with400 allowlist. No actual advisory package/range/reachability detail was obtained.",
+      "why_it_matters": "An advisory count cannot establish either exploitability or a clean dependency set.",
+      "recommendation": "Acquire authorized lockfile-aware advisory results; identify affected runtime/build/dev paths and patch compatible reachable dependencies, retaining explicit unknowns.",
+      "suggested_validation": [
+        "Capture machine-readable Cargo/npm/pnpm advisory results bound to exact lockfiles and database times.",
+        "Document reachable versus test-only/excluded paths and compatible remediation.",
+        "Rerun affected semantic, renderer and license/inventory checks for an actual update."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-9",
+        "EVIDENCE-10",
+        "EVIDENCE-20"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Authorized advisory details and current lockfile-aware scans."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-009",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Publication, native compatibility and released consumer upgrades remain separate acceptance",
+      "classification": "intentional-trade-off",
+      "nature": "risk",
+      "severity": "informational",
+      "confidence": "high",
+      "status": "intentional-trade-off",
+      "area": "release and adoption",
+      "effort": "large",
+      "impact": "high",
+      "observation": "All eight future target rows are planned. At the inspected baseline root self-source is absent; exact packet review/application belongs to the separate #98 owner workflow. Real EgoLint and Mantle still pin historical v1.0.0 plus additive scripts; a local candidate and unchanged source comparison do not upgrade their pins.",
+      "why_it_matters": "Green source checks or a Mac candidate trial cannot supply a published binary/channel/site/support row.",
+      "recommendation": "Keep these gates in #98, reconcile #116 last, and do not recreate closed #70 or rewrite historical releases/approvals.",
+      "suggested_validation": [
+        "Capture actual native Mac trial and selected target evidence.",
+        "Select a reviewed version/commit and verify immutable published download/install/site rollback when authorized.",
+        "Upgrade EgoLint and Mantle pins/source/generated state atomically with drift and rollback proofs."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-10",
+        "EVIDENCE-14",
+        "EVIDENCE-15",
+        "EVIDENCE-16",
+        "EVIDENCE-17"
+      ],
+      "source_profile": {
+        "id": "contract-drift",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [
+        "Owner packet review, native release evidence and new immutable publication."
+      ],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-010",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Compiler preserves explicit planning, generated-state mutation and recovery authority",
+      "classification": "positive-observation",
+      "nature": "positive-observation",
+      "severity": "informational",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "compiler and recovery",
+      "effort": "small",
+      "impact": "high",
+      "observation": "The compiler separates prepare/render/verify/commit; the local store retains a persistent native lock, complete transaction batch preflight and explicit inspect/recover. December6 executes real controlled interruption and shipping CLI restoration.",
+      "why_it_matters": "This gives future consumers reviewable drift and recovery without making canonical source or stale lock-file contents authoritative.",
+      "recommendation": "Retain these interfaces while adding installation/health commands; avoid broad refactors without a demonstrated defect.",
+      "suggested_validation": [
+        "Keep existing source-preservation, contention, malformed journal and rollback regression controls.",
+        "Do not label controlled interruption as natural power-loss durability."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-10",
+        "EVIDENCE-11"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-011",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Public guidance and downloads retain distinct, byte-bound trust boundaries",
+      "classification": "positive-observation",
+      "nature": "positive-observation",
+      "severity": "informational",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "public artifacts and accessibility",
+      "effort": "small",
+      "impact": "high",
+      "observation": "Public/review guidance is filtered separately; active public assets need matching approvals/license state. Renderer download validation confines local files and checks source/model/manifest hashes. December6's qualified browser and real Kern downloads preserve original baseline, keyboard, axe and reduced-motion controls.",
+      "why_it_matters": "The product verifies actual usable artifacts instead of assuming a visible link or frontend build is sufficient.",
+      "recommendation": "Preserve these controls and retest only affected seams; keep native/publication and qualified host limits visible.",
+      "suggested_validation": [
+        "Continue public/private/candidate filtering and download tamper controls.",
+        "Retain pinned original browser/font evidence and human visual review."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-10",
+        "EVIDENCE-12",
+        "EVIDENCE-13"
+      ],
+      "source_profile": {
+        "id": "implementation-quality",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "AUDIT-012",
+      "visibility": "public",
+      "repository": "egohygiene/identity",
+      "title": "Real consumers delegate to immutable Identity tools rather than fork brand semantics",
+      "classification": "positive-observation",
+      "nature": "positive-observation",
+      "severity": "informational",
+      "confidence": "high",
+      "status": "confirmed",
+      "area": "cross-repository ownership",
+      "effort": "small",
+      "impact": "high",
+      "observation": "Fresh EgoLint and Mantle workflows bind exact released binary and additive script hashes, validate before verifying and compare optional presentation output. Mantle's13 `.identity/` blobs plus supplied Hygiene profile remain identical to retained b08045acc source.",
+      "why_it_matters": "This is a useful adoption/rollback foundation and confirms no automatic fleet configuration inheritance is needed.",
+      "recommendation": "Reuse the two contrasting consumers for the next released upgrade; keep Realm acquisition, Holon scaffolding, Aether guidance and EgoLint semantics with their owners.",
+      "suggested_validation": [
+        "Preserve consumer overrides and source approvals.",
+        "Change exact pins, source/profile snapshots and generated artifacts together in their owner PRs."
+      ],
+      "dependencies": [],
+      "evidence_classification": "observed",
+      "evidence_refs": [
+        "EVIDENCE-16",
+        "EVIDENCE-17"
+      ],
+      "source_profile": {
+        "id": "contract-drift",
+        "version": "1.0.0"
+      },
+      "missing_evidence": [],
+      "history": {
+        "delta": "not-compared",
+        "prior_audit_id": null,
+        "prior_finding_id": null,
+        "evidence_classification": "unverified",
+        "evidence_refs": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVIDENCE-1",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/README.md",
+      "path": "README.md",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Current README links the November14 handoff and describes closed #70 as retaining stabilization."
+    },
+    {
+      "id": "EVIDENCE-2",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/cli.rs",
+      "path": "src/cli.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "General init/validate help describes project initialization/validation although those operations use only v0 contracts."
+    },
+    {
+      "id": "EVIDENCE-3",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/scripts/identity_validation/common.py",
+      "path": "scripts/identity_validation/common.py",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Authoritative JSON loader uses default json.loads numeric/depth behavior and unbounded source reads."
+    },
+    {
+      "id": "EVIDENCE-4",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/scripts/identity_validation/tokens.py",
+      "path": "scripts/identity_validation/tokens.py",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Token metadata is flattened and allowed names checked without description/deprecated value type parity."
+    },
+    {
+      "id": "EVIDENCE-5",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/contracts/v1/tokens.schema.json",
+      "path": "contracts/v1/tokens.schema.json",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Curated token schema declares description string and deprecated boolean/string."
+    },
+    {
+      "id": "EVIDENCE-6",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/brandkit/render.rs",
+      "path": "src/brandkit/render.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "CSS identifier normalization is lossy, TypeScript token paths are interpolated without string-literal serialization, SVG options use defaults."
+    },
+    {
+      "id": "EVIDENCE-7",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/v1_consumer/preflight.rs",
+      "path": "src/v1_consumer/preflight.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Trusted embedded Python is isolated, input-bound and reverified; child wait/output/read have no explicit resource deadline/cap."
+    },
+    {
+      "id": "EVIDENCE-8",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/v1_initializer.rs",
+      "path": "src/v1_initializer.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Explicit v1 initializer embeds trusted scripts and uses isolated Python with separate candidate destination."
+    },
+    {
+      "id": "EVIDENCE-9",
+      "classification": "observed",
+      "kind": "policy",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/docs/DEPENDENCY_POLICY.md",
+      "path": "docs/DEPENDENCY_POLICY.md",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Existing dependency policy requires untrusted input size/depth limits and justified subprocess resource limits."
+    },
+    {
+      "id": "EVIDENCE-10",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md",
+      "path": "docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Dated qualified baseline:119 Rust/348 Python/424 renderer, qualified browser and real Linux candidate/install/recovery evidence with native/publication limits."
+    },
+    {
+      "id": "EVIDENCE-11",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/compiler/filesystem.rs",
+      "path": "src/compiler/filesystem.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Persistent native writer lock, confined transactions, complete batch preflight and explicit recovery."
+    },
+    {
+      "id": "EVIDENCE-12",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/brandkit/guidance.rs",
+      "path": "src/brandkit/guidance.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Public and review guidance are separately filtered; candidate/private records are retained only in review."
+    },
+    {
+      "id": "EVIDENCE-13",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/renderer/src/download-integrity.js",
+      "path": "renderer/src/download-integrity.js",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Actual download files are confined, hashed, manifest-bound and source/model matched rather than validated by URL alone."
+    },
+    {
+      "id": "EVIDENCE-14",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/release/targets.json",
+      "path": "release/targets.json",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "All eight future distribution rows remain planned; Python minimum3.11 separate from Rust/build prerequisites."
+    },
+    {
+      "id": "EVIDENCE-15",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/docs/work/98/source-assembly/README.md",
+      "path": "docs/work/98/source-assembly/README.md",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Exact root self-source packet needs new explicit layer/descriptor/output review; existing earlier approvals are separate."
+    },
+    {
+      "id": "EVIDENCE-16",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/egolint",
+      "revision": "89b5e586d02a522289144a3f02fbf0841314541c",
+      "uri": "https://github.com/egohygiene/egolint/blob/89b5e586d02a522289144a3f02fbf0841314541c/.github/workflows/identity.yml",
+      "path": ".github/workflows/identity.yml",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Real EgoLint consumer pins v1.0.0 plus additive3c2fd314 script hashes and delegates verification without reimplementing brand semantics."
+    },
+    {
+      "id": "EVIDENCE-17",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/mantle",
+      "revision": "dc6a6985e0da23cd026fb0b651372fe0e5116dd5",
+      "uri": "https://github.com/egohygiene/mantle/blob/dc6a6985e0da23cd026fb0b651372fe0e5116dd5/.github/workflows/identity.yml",
+      "path": ".github/workflows/identity.yml",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Real Mantle consumer retains same historical release and additive scripts, with atomic source/pin/output rollback documentation."
+    },
+    {
+      "id": "EVIDENCE-18",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "linebender/resvg",
+      "revision": "68b14c4c3bccdb60344c777406486b54c36ec1a4",
+      "uri": "https://github.com/linebender/resvg/blob/68b14c4c3bccdb60344c777406486b54c36ec1a4/crates/usvg/src/parser/image.rs",
+      "path": "crates/usvg/src/parser/image.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Exact locked usvg0.48.1 default string resolver loads local file bytes; custom resolver can forbid this."
+    },
+    {
+      "id": "EVIDENCE-19",
+      "classification": "observed",
+      "kind": "source",
+      "repository": "egohygiene/identity",
+      "revision": "d837acae77943019694944f65a53ee92a5884b70",
+      "uri": "https://github.com/egohygiene/identity/blob/d837acae77943019694944f65a53ee92a5884b70/src/quality/mod.rs",
+      "path": "src/quality/mod.rs",
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Lexical SVG external-resource check recognizes only specific double-quoted http/https/file prefixes."
+    },
+    {
+      "id": "EVIDENCE-20",
+      "classification": "observed",
+      "kind": "provider",
+      "repository": "egohygiene/identity",
+      "revision": null,
+      "uri": "https://api.github.com/repos/egohygiene/identity/dependabot/alerts",
+      "path": null,
+      "sha256": null,
+      "observed_at": "2026-12-07T18:43:32Z",
+      "summary": "Current GitHub connector rejected the advisory endpoint with400 INVALID_ARGUMENT because it is outside its allowed endpoint family. This differs from the prior December6 receipt's403; no advisory detail or clean-dependency result was obtained."
+    }
+  ],
+  "positive_observations": {
+    "finding_ids": [
+      "AUDIT-010",
+      "AUDIT-011",
+      "AUDIT-012"
+    ],
+    "absence_reason": null
+  },
+  "candidate_issues": [
+    {
+      "id": "CANDIDATE-001",
+      "status": "suggested",
+      "finding_ids": [
+        "AUDIT-001",
+        "AUDIT-002",
+        "AUDIT-003"
+      ],
+      "priority": "high",
+      "outcome": "Finish the already-authorized source-bound installer, installed health/smoke and Mac candidate quickstart under the current #176 sprint.",
+      "acceptance_criteria": [
+        "Exact candidate source/binary identity and Python/runtime prerequisites are visible.",
+        "Detached install/doctor/self-test, source preservation and managed rollback/refusal pass on available hosts.",
+        "Native Mac trial remains a separate actual user capture; historical release unchanged."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "CANDIDATE-002",
+      "status": "suggested",
+      "finding_ids": [
+        "AUDIT-004",
+        "AUDIT-006",
+        "AUDIT-007"
+      ],
+      "priority": "high",
+      "outcome": "Bound source admission and embedded validation without changing canonical or creative authority.",
+      "acceptance_criteria": [
+        "No external SVG bytes can influence generation or quality parsing.",
+        "Finite/deep/excessive JSON and demonstrated metadata-schema negatives return stable non-mutating diagnostics.",
+        "Trusted Python deadline/output and source budgets are explicit; exact negative controls pass."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "CANDIDATE-003",
+      "status": "suggested",
+      "finding_ids": [
+        "AUDIT-005"
+      ],
+      "priority": "medium",
+      "outcome": "Preserve token identity and safe literal serialization in selected projections.",
+      "acceptance_criteria": [
+        "Distinct token paths cannot silently collide in CSS.",
+        "Quoted/control/backslash names and font families are escaped or rejected before writes.",
+        "Existing unaffected projection golden bytes remain identical."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "CANDIDATE-004",
+      "status": "suggested",
+      "finding_ids": [
+        "AUDIT-008",
+        "AUDIT-009"
+      ],
+      "priority": "high",
+      "outcome": "Reuse existing #98 for advisory evidence, actual self-source and native/released adoption; do not open duplicate publication or #70 stabilization issues.",
+      "acceptance_criteria": [
+        "Authorized lockfile-aware advisory reachability is recorded and real compatible repairs verified.",
+        "Actual selected native artifacts/downloads/runtime/lifecycle match the release matrix.",
+        "Published kit and real EgoLint/Mantle atomic upgrade/drift/rollback evidence exist before closure."
+      ],
+      "dependencies": [
+        "M1 candidate path",
+        "M2 source/runtime hardening",
+        "M3 token projection hardening"
+      ]
+    }
+  ],
+  "prior_audits": [],
+  "provenance": {
+    "producer": {
+      "name": "Codex source-bound audit",
+      "version": "2026-12-07",
+      "uri": null
+    },
+    "tools": [
+      {
+        "name": "GitHub connector",
+        "version": null
+      },
+      {
+        "name": "JavaScript metadata/hash checks",
+        "version": null
+      }
+    ],
+    "commands": [
+      {
+        "command": "Disposable probes documented in docs/work/176/PROBES.md",
+        "state": "unavailable",
+        "exit_code": null,
+        "evidence_refs": [],
+        "reason": "Managed environment startup failed; no runtime execution."
+      },
+      {
+        "command": "Exact pinned Aether audit_contract.py validate_report plus JSON Schemas",
+        "state": "not_run",
+        "exit_code": null,
+        "evidence_refs": [],
+        "reason": "No Python executor; static source/field/reference/hash checks only."
+      }
+    ],
+    "limitations": [
+      "Static source evidence is not executed reproduction or verified remediation.",
+      "December6 qualification retains its actual source and is not new execution.",
+      "No current authorized advisory details, native Mac/Windows support, signing, release, deployment or real successor consumer adoption proof.",
+      "Draft audit package/extension do not gain approval or host discovery through use."
+    ],
+    "privacy": {
+      "contains_sensitive_data": false,
+      "redactions": [
+        "No raw logs, credentials, personal paths or private conversation content included."
+      ]
+    },
+    "execution": "read-only"
+  },
+  "canonical_report": {
+    "path": "audits/identity-install-adoption-20261207T184911Z.md",
+    "uri": null,
+    "sha256": "c68bb3eb2550cafcf783f63ecffc1fa930ff442add3505a4e9dfdfb347c87b42"
+  }
+}

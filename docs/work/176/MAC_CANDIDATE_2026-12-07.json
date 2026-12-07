@@ -1,0 +1,120 @@
+{
+  "recordKind": "Identity Mac candidate preparation; static evidence only",
+  "preparedAt": "2026-12-07T19:05:15Z",
+  "baseline": {
+    "commit": "d837acae77943019694944f65a53ee92a5884b70",
+    "executedEvidence": "docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md"
+  },
+  "functionalSource": {
+    "commit": "d74d2cafdad80bc43531dc7d110924e5aef3b013",
+    "tree": "387eaeed6737a905a1979989aee4d383071963be",
+    "version": "1.0.0",
+    "published": false
+  },
+  "integrationPullRequest": "https://github.com/egohygiene/identity/pull/183",
+  "checkpoints": [
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/177",
+      "branch": "codex/176-installed-self-test-20261207",
+      "productHead": "151be01ce280fb835e08c0c6434c12b7a05d5100",
+      "headWithContinuity": "87b0fd39e90b4ff011ce4c7d8839a6b2ee805c80",
+      "tree": "3ba906bd700988bdef40c53fab71da73a61369eb"
+    },
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/178",
+      "branch": "codex/98-approved-self-source-20261207",
+      "productHead": "d980d019cbb057c19e0b5115d702acb5fb9d73a7",
+      "headWithContinuity": "003cf2132b63ceb34491e06f97ecc6e515eb687a",
+      "tree": "a6104b17ef5ac2bd5fb394c6a673d5931d3ae80d"
+    },
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/179",
+      "branch": "codex/176-token-projection-20261207",
+      "productHead": "27e9edb68de100e33ec052a950b0a7da667ea663",
+      "headWithContinuity": "221c540d034f869386c85d531b201dcd5dd0d6e1",
+      "tree": "7bb4adc3e4f08898c50c63857e030bd262ab612c"
+    },
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/180",
+      "branch": "codex/176-confined-source-readers-20261207",
+      "productHead": "5134c1bbddc6dfe3e6f624122fb7f08261d48f94",
+      "headWithContinuity": "fa80a78fb6b5239aa94e1bcbee852f91eb2d8460",
+      "tree": "47bf63690f8047b749b54c1be52d34babbdb0451"
+    },
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/181",
+      "branch": "codex/176-install-adoption-audit-20261207",
+      "productHead": "4a3674ef1ed611002038f749f75102720efcb9c7",
+      "headWithContinuity": "de05196432a4b1d37b0d6007eb969a66f22afd20",
+      "tree": "3a77bcd8851d9b49deba37b3b1dfc7b3a8ea61d3"
+    },
+    {
+      "pullRequest": "https://github.com/egohygiene/identity/pull/182",
+      "branch": "codex/176-managed-install-20261207",
+      "productHead": "c506160bb0b72959f37937affe64ecf3310e6041",
+      "headWithContinuity": "325593427fd3d51b022acd470fdc3d5f7dbb7cf2",
+      "tree": "25b783244fb933a1c80fb447d79473625d932f22"
+    }
+  ],
+  "ownerReview": {
+    "evidence": "https://github.com/egohygiene/identity/issues/98#issuecomment-7492343887",
+    "reviewer": "szmyty",
+    "capturedAt": "2026-12-07T18:35:28Z",
+    "scope": "Existing exact source-assembly packet; no retrospective artwork timestamp, ADR promotion or release qualification."
+  },
+  "staticEvidence": [
+    {
+      "check": "Exact checkpoint-owned Git blob composition",
+      "outcome": "passed",
+      "files": 47,
+      "limit": "Only selected immutable file identities; no execution."
+    },
+    {
+      "check": "Unchanged baseline blob preservation outside declared feature/Task/continuity paths",
+      "outcome": "passed",
+      "files": 900,
+      "limit": "Expected scoped modifications are excluded."
+    },
+    {
+      "check": "Independent code/resource/API/source-binding review",
+      "outcome": "limited",
+      "repairs": [
+        "Manifest drift victim and explicit restoration boundary",
+        "Relative Python selection across changed working directories",
+        "Outer self-test deadline",
+        "Git export member/mode/blob binding",
+        "Task selected-interpreter propagation"
+      ],
+      "limit": "Static source review cannot establish compilation or native behavior."
+    },
+    {
+      "check": "Final Mac command, API and embedded-resource closure review",
+      "outcome": "limited",
+      "observedAt": "2026-12-07T19:09:12Z",
+      "notes": "Selected-Python Task fix checked. Optional real-source output uses nonreserved generated/identity-mac-pilot; reserved .cache path corrected. No commands executed."
+    }
+  ],
+  "execution": {
+    "cargo": "not-run",
+    "python": "not-run",
+    "yamlAndSchemaEngine": "not-run",
+    "sourceBuild": "not-run",
+    "installerZipapp": "not-run",
+    "nativeMacPilot": "not-run",
+    "sourceRoundTrip": "not-run",
+    "hostedActions": "not-dispatched",
+    "successorRelease": "not-created"
+  },
+  "environmentFailure": "Managed executor failed startup: configuration capabilities could not be queried.",
+  "next": [
+    "Execute the pinned source candidate on a working executor/native Mac and repair failures.",
+    "Run authoritative real-source validation/generation/repeated-output/drift and legacy-preservation checks.",
+    "Qualify finite successor artifacts/cohorts, select actual version/commit/tag, then perform official release/download/site/released-Mantle acceptance."
+  ],
+  "residuals": [
+    "Installer captured subprocess output is bounded after completion, not by a running memory cap (audit finding AUDIT-007).",
+    "No qualified minimum macOS/libc versions, new native supported-platform rows or signing/notarization claim.",
+    "No public successor macOS archive; this is an explicit prerequisite-based source trial.",
+    "No current full renderer/browser/advisory or released-consumer acceptance is inferred."
+  ]
+}

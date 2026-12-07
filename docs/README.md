@@ -6,6 +6,7 @@ guides run from the checkout root; consumer paths remain explicit.
 | Work | Guides |
 | --- | --- |
 | Understand the product | [Overview, preview and capabilities](OVERVIEW.md), [architecture](../ARCHITECTURE.md), [system responsibilities](../SYSTEM.md) |
+| Install and try on macOS | [Pinned Mac candidate trial](consumers/MAC_PILOT.md), [installation and rollback](releases/INSTALLING.md), [candidate acceptance](releases/CANDIDATE_ACCEPTANCE.md) |
 | Author a project's identity | [Authoring worksheet](consumers/AUTHORING.md), [v1 examples](../examples/v1/README.md), [explicit v1 initializer](consumers/V1_INITIALIZATION.md), [field review](reviews/identity-fields-2026-10-18.md) |
 | Adopt and generate | [Adoption](consumers/ADOPTION.md), [CLI and optional projections](USAGE.md), [complete Brand Kit](consumers/COMPLETE_BRAND_KIT.md) |
 | Select optional outputs | [Presentation profiles](consumers/PRESENTATION_PROFILES.md), [launch documents](consumers/LAUNCH_DOCUMENTS.md), [outreach email and social kits](consumers/OUTREACH_KITS.md), [visuals](consumers/OPTIONAL_VISUALS.md) |
@@ -13,7 +14,7 @@ guides run from the checkout root; consumer paths remain explicit.
 | Develop and inspect | [Development setup and Task commands](DEVELOPMENT.md), [compiler/packages/evidence](IMPLEMENTATION.md), [renderer](../renderer/README.md), [validator modules](../scripts/identity_validation/README.md) |
 | Qualify and recover | [Browser environment](BROWSER_ENVIRONMENT.md), [quality contract](contracts/QUALITY_GATES_V1.md), [consumer recovery](consumers/RECOVERY.md) |
 | Release and publish | [Release process](releases/RELEASE_PROCESS.md), [next-release distribution matrix](releases/NEXT_RELEASE_MATRIX.md), [v1 release guide](releases/V1.md), [Brand Kit publication](publication/IDENTITY_PAGES.md), [native publisher source handoff](publication/NATIVE_V1_DRAFT.md), [product experience](../experience/README.md) |
-| Follow decisions and work | [Decision index](decisions/README.md), [roadmap](../ROADMAP.md), [current source closeout](work/116/SOURCE_CLOSEOUT_2026-11-14.md), [owner questionnaire](work/98/QUESTIONNAIRE.md), [owner packet](work/98/OWNER_PACKET.md), [qualification handoff](work/83/QUALIFICATION_HANDOFF.md), [continuity checkpoint](../CONTINUITY.md) |
+| Follow decisions and work | [Decision index](decisions/README.md), [roadmap](../ROADMAP.md), [December 6 engineering closeout](work/116/ENGINEERING_CLOSEOUT_2026-12-06.md), [current source review](work/98/SOURCE_APPROVAL_2026-12-07.md), [audit roadmap](work/176/ROADMAP.md), [qualification handoff](work/83/QUALIFICATION_HANDOFF.md), [continuity checkpoint](../CONTINUITY.md) |
 
 ## Versioned contracts
 
