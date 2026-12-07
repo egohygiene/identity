@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -309,7 +310,7 @@ class SourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
-            (root / "tracked").write_text("reviewed source")
+            (root / "tracked").write_text("reviewed source $Format:%H$")
             subprocess.run(["git", "-C", str(root), "add", "tracked"], check=True)
             subprocess.run(["git", "-C", str(root), "-c", "user.name=Fixture",
                             "-c", "user.email=fixture@example.invalid", "-c", "core.hooksPath=/dev/null",
@@ -322,6 +323,15 @@ class SourceTests(unittest.TestCase):
             (root / ".cargo" / "config.toml").write_text("untracked and never built")
             self.assertEqual(install.export_source(root, commit, tree, expected), archive)
             self.assertEqual(install.export_source(root, commit, tree), archive)
+            attributes = root / ".git" / "info" / "attributes"
+            for rule in ("tracked export-ignore\n", "tracked export-subst\n"):
+                attributes.write_text(rule)
+                # No optional archive digest: the Git tree/blob binding itself
+                # must reject local export omission or substitution.
+                with self.subTest(rule=rule), self.assertRaises(install.InstallError):
+                    install.export_source(root, commit, tree)
+            attributes.unlink()
+            self.assertEqual(install.export_source(root, commit, tree), archive)
             with self.assertRaises(install.InstallError):
                 install.export_source(root, commit, "0" * len(tree))
             with self.assertRaises(install.InstallError):
@@ -331,6 +341,33 @@ class SourceTests(unittest.TestCase):
             (root / "tracked").write_text("changed")
             with self.assertRaises(install.InstallError):
                 install.export_source(root, commit, tree, expected)
+
+
+    def test_source_archive_requires_exact_git_blob_bytes_and_executable_bits(self):
+        raw = b"source"
+        oid = hashlib.sha1(b"blob 6\0source").hexdigest()
+        expected = {"file": {"mode": "100644", "objectId": oid}}
+        install.verify_source_archive(self.source_tar(), expected)
+        for archive in (self.source_tar("different"), self.source_tar(data=b"edited"),
+                        self.source_tar(kind=tarfile.SYMTYPE)):
+            with self.assertRaises(install.InstallError):
+                install.verify_source_archive(archive, expected)
+        output = io.BytesIO()
+        with tarfile.open(fileobj=output, mode="w") as archive:
+            entry = tarfile.TarInfo("file")
+            entry.size = len(raw); entry.mode = 0o755
+            archive.addfile(entry, io.BytesIO(raw))
+        with self.assertRaises(install.InstallError):
+            install.verify_source_archive(output.getvalue(), expected)
+
+    def test_tracked_inventory_rejects_link_submodule_duplicate_and_unknown_object_shape(self):
+        good = b"100644 blob " + b"a" * 40 + b"\tfile\0"
+        self.assertEqual(install.source_inventory(good, 40)["file"]["objectId"], "a" * 40)
+        for data in (good + good, good.replace(b"100644", b"120000"),
+                     good.replace(b"100644 blob", b"160000 commit"),
+                     good.replace(b"\tfile", b"\t../file"), good[:-1]):
+            with self.subTest(data=data[:20]), self.assertRaises(install.InstallError):
+                install.source_inventory(data, 40)
 
     def test_actual_probe_requires_identity_version_and_successful_help(self):
         for output, returncode in ((b"other 1.2.3\n", 0), (b"", 0), (b"identity 1.2.3\n", 1)):

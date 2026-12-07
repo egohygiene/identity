@@ -48,7 +48,10 @@ python3 -I scripts/install_identity.py source \
 The checkout HEAD must match the pinned commit, its tree must match the pinned
 tree, and tracked files must be unchanged. Only that Git-exported tracked
 snapshot enters the build sandbox; untracked checkout configuration is not
-copied. The exact Git archive SHA-256 is recorded as **observed** provenance.
+copied. The exported file set, executable bits and every Git blob object hash
+must match the pinned tree. Local Git export-ignore/export-subst changes are
+refused before build; use a clean reviewed checkout rather than bypassing that
+refusal. The exact Git archive SHA-256 is recorded as **observed** provenance.
 An independently supplied expected archive digest can additionally be checked
 with `--source-sha256 EXPECTED_SHA256`; computing a digest from the same
 download is not an independent trust anchor.
@@ -151,7 +154,10 @@ Uninstall removes only the exact unchanged closed owned prefix, including its
 retained versions. Put personal files and self-test output elsewhere. If a
 file changed, preserve it and inspect the refusal; do not erase the change to
 make a test green. The prefix is private, serialized user-owned state, not a
-sandbox against another process concurrently modifying it.
+sandbox against another process concurrently modifying it. Run manager
+operations serially; the read-only doctor check does not hold a manager lock.
+Child tool output is captured and checked after completion; those byte checks
+are not a streaming memory cap.
 
 An existing lock indicates another manager or an interrupted operation.
 Wait for the active process or inspect the prefix before touching the lock.

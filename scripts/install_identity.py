@@ -13,6 +13,7 @@ if sys.version_info < (3, 11):
     raise SystemExit("Identity installation requires Python 3.11+; select an existing trusted interpreter.")
 
 import argparse
+import hashlib
 from contextlib import contextmanager
 import io
 import os
@@ -126,9 +127,13 @@ def symlink_target(path: Path, expected: str | None = None) -> str:
     return actual
 
 
-def selected_host(root: Path = REPOSITORY_ROOT) -> tuple[dict, dict]:
+def require_posix() -> None:
     if os.name != "posix":
         raise InstallError("this prefix manager currently supports macOS/Linux only; Windows lifecycle qualification is pending")
+
+
+def selected_host(root: Path = REPOSITORY_ROOT) -> tuple[dict, dict]:
+    require_posix()
     system = {"Darwin": "macos", "Linux": "linux"}.get(platform.system())
     cpu = architecture(platform.machine())
     if system == "macos":
@@ -316,18 +321,23 @@ def install_members(prefix: Path, members: dict[str, bytes], metadata: dict) -> 
 
 
 def rollback(prefix: Path, installation: str | None = None) -> str:
+    require_posix()
     prefix = checked_path(prefix)
     with prefix_lock(prefix):
         current, receipts = inspect_prefix(prefix, locked=True)
         selected = installation or receipts[current]["previous"]
         if not isinstance(selected, str) or selected not in receipts:
             raise InstallError("no retained previous installation matches; no files were changed")
+        target, _ = selected_host()
+        if receipts[selected]["rustTarget"] != target["rustTarget"]:
+            raise InstallError("retained installation target does not match this host")
         activate(prefix, selected)
         inspect_prefix(prefix, locked=True)
         return selected
 
 
 def uninstall(prefix: Path) -> None:
+    require_posix()
     prefix = checked_path(prefix)
     # Do not remove an arbitrary prefix, edited binary, added file, or link.
     with prefix_lock(prefix):
@@ -459,12 +469,90 @@ def command(arguments: list[str], *, cwd: Path, maximum: int = MAX_SOURCE,
     except (OSError, subprocess.TimeoutExpired) as error:
         raise InstallError("required command unavailable or timed out: " + arguments[0]) from error
     if result.returncode:
-        # Avoid dumping inherited environment, local paths or credential-bearing tool output.
+        # Keep compiler/tool diagnostics bounded; do not dump the inherited environment.
         detail = result.stderr[-4096:].decode("utf-8", errors="replace").strip()
         raise InstallError("required command failed: " + arguments[0] + "; inspect prerequisites and the selected source" + ("\n" + detail if detail else ""))
     if len(result.stdout) > maximum:
         raise InstallError("required command output exceeds its bound")
     return result.stdout
+
+
+def source_inventory(data: bytes, oid_length: int) -> dict[str, dict[str, str]]:
+    """Read Git's NUL-delimited tracked blob inventory, not checkout attributes."""
+    result = {}
+    records = data.split(b"\0")
+    if records[-1] != b"" or len(records) > 20001:
+        raise InstallError("tracked source inventory is malformed or exceeds its bound")
+    for record in records[:-1]:
+        try:
+            metadata, raw_name = record.split(b"\t", 1)
+            mode, kind, raw_oid = metadata.split(b" ")
+            name = raw_name.decode("utf-8")
+            oid = raw_oid.decode("ascii")
+        except (ValueError, UnicodeError) as error:
+            raise InstallError("tracked source inventory must use regular UTF-8 paths") from error
+        path = PurePosixPath(name)
+        if (name in result or not path.parts or path.is_absolute() or ".." in path.parts
+                or "\\" in name or path.as_posix() != name):
+            raise InstallError("tracked source inventory contains an unsafe or duplicate path")
+        if mode not in {b"100644", b"100755"} or kind != b"blob":
+            raise InstallError("source candidate cannot contain tracked links, submodules or special files")
+        source_commit(oid, "tracked blob object")
+        if len(oid) != oid_length:
+            raise InstallError("tracked blob object format differs from the selected commit")
+        result[name] = {"mode": mode.decode("ascii"), "objectId": oid}
+    if not result:
+        raise InstallError("tracked source inventory is empty")
+    return result
+
+
+def verify_source_archive(data: bytes, expected: dict[str, dict[str, str]]) -> None:
+    """Bind build file bytes/executable bits to the independently pinned Git tree.
+
+    Git archive honors local info/attributes. Export omission/substitution must
+    therefore be refused even when HEAD/tree are correct and no archive SHA is
+    supplied. Directory/tar read-write metadata is not canonical Git file mode.
+    Extraction below always materializes private directories and fixed 644/755.
+    """
+    expected_directories = {
+        parent.as_posix() for name in expected
+        for parent in PurePosixPath(name).parents if parent.parts
+    }
+    observed = set()
+    directories = set()
+    total = 0
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+        entries = archive.getmembers()
+        if len(entries) > 20000:
+            raise InstallError("source archive has too many members")
+        for entry in entries:
+            if entry.isdir():
+                name = entry.name.rstrip("/")
+                if name not in expected_directories or name in directories:
+                    raise InstallError("source archive directories differ from the pinned Git tree")
+                directories.add(name)
+                continue
+            if not entry.isfile() or entry.name not in expected or entry.name in observed:
+                raise InstallError("source archive members differ from the pinned regular Git blobs")
+            metadata = expected[entry.name]
+            if bool(entry.mode & 0o111) != (metadata["mode"] == "100755"):
+                raise InstallError("source archive executable bits differ from the pinned Git mode")
+            total += entry.size
+            if entry.size < 0 or total > MAX_SOURCE_EXPANDED:
+                raise InstallError("source archive expanded bytes exceed their bound")
+            member = archive.extractfile(entry)
+            if member is None:
+                raise InstallError("source archive member cannot be read")
+            raw = member.read(MAX_SOURCE_EXPANDED + 1)
+            if len(raw) != entry.size:
+                raise InstallError("source archive member size differs")
+            algorithm = "sha1" if len(metadata["objectId"]) == 40 else "sha256"
+            object_bytes = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+            if hashlib.new(algorithm, object_bytes).hexdigest() != metadata["objectId"]:
+                raise InstallError("source archive bytes differ from the pinned Git blob; inspect export attributes")
+            observed.add(entry.name)
+    if observed != set(expected):
+        raise InstallError("source archive omits pinned Git files; inspect export-ignore attributes")
 
 
 def export_source(root: Path, commit: str, expected_tree: str, expected_sha: str | None = None) -> bytes:
@@ -480,7 +568,10 @@ def export_source(root: Path, commit: str, expected_tree: str, expected_sha: str
     if observed_tree != expected_tree:
         raise InstallError("source Git tree differs from the independently pinned tree object")
     command(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"], cwd=root, environment=environment)
+    listing = command(["git", "-C", str(root), "ls-tree", "-r", "-z", "--full-tree", commit], cwd=root, environment=environment)
+    expected_members = source_inventory(listing, len(commit))
     archive = command(["git", "-C", str(root), "archive", "--format=tar", commit], cwd=root, environment=environment)
+    verify_source_archive(archive, expected_members)
     if expected_sha is not None and package.sha256(archive) != expected_sha:
         raise InstallError("tracked source archive differs from the supplied SHA-256")
     return archive

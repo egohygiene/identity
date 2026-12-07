@@ -57,8 +57,10 @@ invent an independently verified publisher signature or native support.
 The source candidate route requires an exact clean tracked Git commit and its
 independently pinned full Git tree object. An independently supplied Git tar
 archive SHA-256 is an optional additional check. Record the observed archive
-SHA-256 separately from any expected digest. Build only that exported tracked
-snapshot in a fresh sandbox, using its pinned existing Rust toolchain and
+SHA-256 separately from any expected digest. Verify its exact regular-file inventory, executable bits and Git blob object
+hashes against the pinned tree; refuse export-ignore/export-subst effects from
+local Git attributes. Build only that verified tracked snapshot in a fresh
+sandbox, using its pinned existing Rust toolchain and
 locked Cargo resolution. Keep Cargo's download/build cache scoped to that
 sandbox. Do not silently install Rust, Python, a package manager or a linker.
 
