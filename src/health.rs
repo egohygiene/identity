@@ -229,19 +229,45 @@ pub(crate) fn self_test(arguments: &SelfTestArguments) -> Result<()> {
         serde_json::to_string(std::env::consts::ARCH)?,
         serde_json::to_string(SELF_TEST)?,
     );
+    run_self_test_program(&python, &binary, &arguments.output_directory, program)
+}
+
+fn run_self_test_program(
+    python: &OsStr,
+    binary: &std::path::Path,
+    output_directory: &std::path::Path,
+    program: String,
+) -> Result<()> {
     let mut child = Command::new(python)
         .args(["-I", "-S", "-", "--identity"])
         .arg(binary)
         .arg("--output-directory")
-        .arg(&arguments.output_directory)
+        .arg(output_directory)
         .stdin(Stdio::piped())
         .spawn()
         .context("cannot start the isolated installed-binary self-test")?;
     let mut stdin = child.stdin.take().context("self-test stdin is unavailable")?;
-    let sent = stdin.write_all(program.as_bytes());
-    drop(stdin);
-    let status = child.wait().context("cannot wait for the installed-binary self-test")?;
-    sent.context("cannot send the embedded installed-binary self-test")?;
+    let (sender, receiver) = mpsc::channel();
+    thread::spawn(move || {
+        let result = stdin.write_all(program.as_bytes());
+        drop(stdin);
+        let _ = sender.send(result);
+    });
+    let deadline = Instant::now() + Duration::from_secs(180);
+    let status = loop {
+        if let Some(status) = child.try_wait().context("cannot observe the installed-binary self-test")? {
+            break status;
+        }
+        if Instant::now() >= deadline {
+            stop_probe(&mut child);
+            bail!("installed-binary self-test exceeded its 180-second total limit; preserve its private output for inspection");
+        }
+        thread::sleep(Duration::from_millis(10));
+    };
+    receiver
+        .recv_timeout(Duration::from_secs(1))
+        .context("embedded self-test input was not consumed within its deadline")?
+        .context("cannot send the embedded installed-binary self-test")?;
     if !status.success() {
         bail!("installed-binary self-test failed; an existing destination is never replaced");
     }
