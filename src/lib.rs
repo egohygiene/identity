@@ -11,7 +11,9 @@ pub mod v1_consumer;
 mod cli;
 mod commands;
 mod contract;
+mod health;
 mod output;
+mod python_runtime;
 mod v1_initializer;
 
 use anyhow::Result;
@@ -24,6 +26,8 @@ pub fn run() -> Result<()> {
     match cli.command {
         Command::Init(arguments) => commands::init(&arguments),
         Command::V1Init(arguments) => v1_initializer::run(&arguments),
+        Command::Doctor(arguments) => health::doctor(&arguments),
+        Command::SelfTest(arguments) => health::self_test(&arguments),
         Command::Validate(arguments) => commands::validate(&arguments),
         Command::Plan(arguments) => commands::plan(&arguments),
         Command::Handoff(arguments) => commands::handoff(&arguments),
