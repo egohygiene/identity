@@ -56,7 +56,7 @@ tasks:
         if [ "$#" -gt 0 ]; then
           exec "$pilot_binary" self-test "$@"
         fi
-        check_root="${IDENTITY_CHECK_ROOT:-.cache/identity/checks}"
+        check_root="$("${IDENTITY_PYTHON:-python3}" -I -c 'import os; from pathlib import Path; print(Path(os.environ.get("IDENTITY_CHECK_ROOT") or ".cache/identity/checks").expanduser().resolve(strict=False))')"
         (umask 077; mkdir -p "$check_root")
         check_parent="$(mktemp -d "$check_root/run.XXXXXX")"
         "$pilot_binary" self-test --output-directory "$check_parent/result"
