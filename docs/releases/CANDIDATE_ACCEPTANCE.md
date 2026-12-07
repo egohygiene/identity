@@ -44,6 +44,10 @@ signing/notarization, minimum supported OS, or every recovery scenario.
 
 Run this after executable tools are available. Set the variables below to
 actual explicit paths; no command here supplies an unobserved pass.
+Set `IDENTITY_CANDIDATE_PYTHON` to the trusted Python 3.11+ executable selected
+for this trial, and export `IDENTITY_PYTHON` to that same value for the native
+CLI commands. Standalone helpers use the explicitly invoked interpreter; they
+do not themselves consult the CLI's `IDENTITY_PYTHON` override.
 
 1. Verify all root-source input hashes against the
    [application inventory](../work/98/source-application-20261207.json).
@@ -53,7 +57,7 @@ actual explicit paths; no command here supplies an unobserved pass.
    consumer, then use one exact selected native binary:
 
    ~~~sh
-   python3 scripts/validate_identity.py \
+   "$IDENTITY_CANDIDATE_PYTHON" scripts/validate_identity.py \
      --repository-root "$IDENTITY_CONSUMER_ONE" --format json --snapshot
    "$IDENTITY_CANDIDATE_BINARY" v1-generate \
      --repository-root "$IDENTITY_CONSUMER_ONE"
@@ -92,14 +96,14 @@ The following variables denote actual selected values and new output paths.
 Keep package/inventory outputs outside canonical `release/` configuration.
 
 ~~~sh
-python3 scripts/verify_release.py --repository-root .
+"$IDENTITY_CANDIDATE_PYTHON" scripts/verify_release.py --repository-root .
 cargo fetch --locked
 cargo build --locked --release --target "$IDENTITY_CANDIDATE_TARGET"
-python3 scripts/release_inventory.py \
+"$IDENTITY_CANDIDATE_PYTHON" scripts/release_inventory.py \
   --repository-root . --target "$IDENTITY_CANDIDATE_TARGET" \
   --source-commit "$IDENTITY_CANDIDATE_COMMIT" \
   --output "$IDENTITY_CANDIDATE_WORK/license-inventory.json"
-python3 scripts/package_release.py \
+"$IDENTITY_CANDIDATE_PYTHON" scripts/package_release.py \
   --repository-root . --target "$IDENTITY_CANDIDATE_TARGET" \
   --version "$IDENTITY_CANDIDATE_VERSION" \
   --source-commit "$IDENTITY_CANDIDATE_COMMIT" \
@@ -107,7 +111,7 @@ python3 scripts/package_release.py \
   --license-inventory "$IDENTITY_CANDIDATE_WORK/license-inventory.json" \
   --sbom "$IDENTITY_CANDIDATE_SPDX" \
   --output-directory "$IDENTITY_CANDIDATE_PACKAGE"
-python3 scripts/qualify_release_archive.py \
+"$IDENTITY_CANDIDATE_PYTHON" scripts/qualify_release_archive.py \
   --repository-root . --package-directory "$IDENTITY_CANDIDATE_PACKAGE" \
   --output "$IDENTITY_CANDIDATE_PACKAGE/local-archive-smoke.json"
 ~~~
@@ -125,11 +129,11 @@ configured target-ID directory in a new input parent. Repeat the same explicit
 target on both commands:
 
 ~~~sh
-python3 scripts/release_bundle.py assemble --candidate \
+"$IDENTITY_CANDIDATE_PYTHON" scripts/release_bundle.py assemble --candidate \
   --repository-root . --selection "$IDENTITY_CANDIDATE_SELECTION" \
   --target "$IDENTITY_CANDIDATE_TARGET" \
   --inputs "$IDENTITY_CANDIDATE_INPUTS" --output "$IDENTITY_CANDIDATE_BUNDLE"
-python3 scripts/release_bundle.py verify --candidate \
+"$IDENTITY_CANDIDATE_PYTHON" scripts/release_bundle.py verify --candidate \
   --repository-root . --selection "$IDENTITY_CANDIDATE_SELECTION" \
   --target "$IDENTITY_CANDIDATE_TARGET" --bundle "$IDENTITY_CANDIDATE_BUNDLE"
 ~~~

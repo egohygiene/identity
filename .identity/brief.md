@@ -29,3 +29,8 @@ selected for public download. Voice remains null; public usage contains only
 the exact reviewed packet's records. The horizontal artwork retains its old
 `brand kit generator` tagline; approved project copy does not alter that master.
 No organization-wide token authority, new release or deployment is selected here.
+
+The exact token files retain their original preparation-time descriptions,
+including review-only annotations, to preserve the bytes selected in this
+packet review. Read those as historical preparation notes; the current review
+receipt and canonical governance describe this application.

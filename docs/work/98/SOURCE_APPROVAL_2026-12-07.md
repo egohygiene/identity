@@ -42,7 +42,10 @@ Five new same-subject decisions record this review: `mark`,
 `usage:identity-accessibility` and `usage:identity-logo-permission`.
 Their evidence is the actual capture above. Their candidate identifiers bind
 the unchanged SVG hashes or the exact reviewed usage proposal hash.
-The original null-timestamp draft decisions remain in the historical packet;
+The token files keep their original preparation-time descriptions, including
+review-only annotations, because this review selected their exact bytes. Those
+historical annotations do not override the current review/application recorded
+here. The original null-timestamp draft decisions remain in the historical packet;
 no old decision is silently rewritten or superseded.
 
 Canonical brief/source annotations now describe this application and use
