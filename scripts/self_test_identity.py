@@ -145,12 +145,16 @@ class InstalledProbe:
         self.root = root
         self.binary_digest = digest(binary.read_bytes())
         self.expected_version = expected_version
+        self.python = str(Path(sys.executable).resolve(strict=True))
         self.steps: list[dict[str, Any]] = []
 
     def run(self, name: str, arguments: list[str], *, cwd: Path, expected_success: bool = True,
             missing_python: bool = False) -> subprocess.CompletedProcess[str]:
         require(digest(self.binary.read_bytes()) == self.binary_digest, "installed executable changed during self-test")
         environment = os.environ.copy()
+        # Freeze the actual selected interpreter before changing child cwd.
+        # Relative overrides/PATH entries must not select another executable.
+        environment["IDENTITY_PYTHON"] = self.python
         if missing_python:
             environment["IDENTITY_PYTHON"] = str(self.root / "deliberately-absent-python")
         try:
@@ -309,6 +313,7 @@ def run_self_test(binary: Path, output: Path, fixture: dict[str, dict[str, str]]
         "binarySha256": probe.binary_digest,
         "compiledBinaryArchitecture": compiled_architecture,
         "environment": observe_environment(),
+        "childInterpreterSelection": "absolute executable of this selected self-test interpreter",
         "directoryPrivacy": "POSIX mode 0700" if os.name == "posix" else "inherited local permissions; no ACL qualification",
         "networkRequested": False,
         "buildRequested": False,

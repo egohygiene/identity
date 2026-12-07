@@ -8,10 +8,12 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("identity_installed_self_test", ROOT / "scripts/self_test_identity.py")
@@ -75,14 +77,30 @@ class InstalledSelfTestControls(unittest.TestCase):
             with self.assertRaisesRegex(health.SelfTestFailure, "timed out"):
                 health.run_bounded(
                     [sys.executable, "-I", "-S", "-c", "import time; time.sleep(5)"],
-                    cwd=root, environment={}, timeout=0.05,
+                    cwd=root, environment=os.environ.copy(), timeout=0.05,
                 )
             with self.assertRaisesRegex(health.SelfTestFailure, "output limit"):
                 health.run_bounded(
                     [sys.executable, "-I", "-S", "-c", "print('x' * 70000)"],
-                    cwd=root, environment={},
+                    cwd=root, environment=os.environ.copy(),
                 )
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_selected_interpreter_survives_changed_cwd_and_preserves_parent_environment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            child_root = root / "consumer"
+            child_root.mkdir()
+            probe = health.InstalledProbe(Path(sys.executable), root, "test")
+            script = "import json,os; print(json.dumps(os.environ['IDENTITY_PYTHON']))"
+            with mock.patch.dict(os.environ, {"IDENTITY_PYTHON": "./relative-python"}):
+                result = probe.run("selected-interpreter", ["-I", "-S", "-c", script], cwd=child_root)
+                self.assertEqual(json.loads(result.stdout), str(Path(sys.executable).resolve()))
+                self.assertEqual(os.environ["IDENTITY_PYTHON"], "./relative-python")
+                missing = probe.run("explicit-missing", ["-I", "-S", "-c", script],
+                                    cwd=child_root, missing_python=True)
+                self.assertEqual(json.loads(missing.stdout), str(root / "deliberately-absent-python"))
+                self.assertEqual(os.environ["IDENTITY_PYTHON"], "./relative-python")
 
 
 if __name__ == "__main__":
