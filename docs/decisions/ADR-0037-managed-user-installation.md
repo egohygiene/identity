@@ -72,6 +72,28 @@ prefixes. Switch the current pointer atomically within the prefix. The supported
 filesystem profile is serialized and user-owned; it is not a sandbox against
 a hostile process concurrently mutating the same directories.
 
+Normal durable payloads, receipts and retained versions default to
+`$XDG_DATA_HOME/identity` (fallback `$HOME/.local/share/identity`), rather than
+a cache or ad hoc home directory. The explicitly disposable repository pilot
+uses `.cache/identity/pilot`, with reports alongside at `.cache/identity/checks`.
+Do not own the shared `.cache/identity` container, which may hold compiler state.
+
+Resolve the prefix from explicit CLI, nonempty `IDENTITY_INSTALL_PREFIX`,
+explicit `--config`/`IDENTITY_INSTALL_CONFIG`, user XDG configuration, then
+the XDG data default. Configuration is bounded regular UTF-8 TOML with exactly
+`schema = "identity.install-config/v1"` and `[install].prefix`. Relative
+configuration prefixes use the selected file's directory; CLI/env prefixes use
+cwd. Ignore relative XDG values. Never discover project configuration implicitly,
+especially during rollback/uninstall. A higher prefix short-circuits lower
+files; missing/malformed selected files fail. Trust pins and executable runtime
+selection do not come from this location-only configuration.
+
+Installation may create missing parent containers privately after candidate
+preflight. Existing ancestor permissions/ownership are not changed or adopted;
+no parent is deleted on failure, rollback or uninstall. Closed prefix ownership
+and no-clobber semantics stay intact. There is no automatic migration from the
+earlier draft's home-directory location.
+
 The installed executable's `doctor` and `self-test` operate without its source
 checkout. Self-test uses an embedded canonical synthetic fixture, the actual
 running binary and a fresh caller-selected output directory. It records scoped
@@ -89,6 +111,10 @@ publication.
   delivery and risks representing unqualified artifacts as supported.
 - Treat historical Linux v1.0.0 as current multi-platform delivery: contradicts
   its immutable artifact inventory.
+- Discover cwd/project installation configuration automatically: it could redirect
+  management based on the invocation directory; require explicit selection.
+- Put normal durable installs in a cache: cleanup may remove receipts and retained
+  rollback versions; keep that storage choice explicit for a disposable pilot.
 - Use an unqualified Windows symlink/copy shim: postpone that adapter until its
   actual ownership, native execution and lifecycle behavior can be demonstrated.
 
@@ -104,6 +130,9 @@ No static target row becomes green because installation code exists. Native
 execution, minimum OS/libc, runtime failure behavior, downloaded install,
 upgrade/rollback, signing and public availability require their own evidence.
 A user can invoke the absolute installed binary or choose their own PATH change.
+Cache cleanup can remove the disposable pilot and its receipts; durable defaults
+use XDG data. Newly created parent containers remain after uninstall because
+removing them would expand the owned-prefix boundary.
 
 ## Implementation and evidence links
 
