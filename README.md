@@ -41,6 +41,13 @@ explain the separate product-experience route at `egohygiene.io/identity/`.
 
 ## Use Identity in a project
 
+For the current source candidate, use the [pinned Mac trial](docs/consumers/MAC_PILOT.md):
+install into a user-owned prefix, run `identity doctor`, then run
+`identity self-test` in a new disposable directory. These commands are new
+candidate work and still need execution checks. The historical `v1.0.0`
+release does not include them. [Installation and rollback](docs/releases/INSTALLING.md)
+separate this source trial from future verified prebuilt downloads.
+
 Start with the [authoring worksheet](docs/consumers/AUTHORING.md) and
 [minimal and expanded examples](examples/v1/README.md). The
 [adoption guide](docs/consumers/ADOPTION.md) covers tool pins, generation,
@@ -103,9 +110,14 @@ the visual boards and mascot preview.
 | Decisions and execution order | [Decision index](docs/decisions/README.md), [roadmap](ROADMAP.md) |
 | Security and support | [Security policy](SECURITY.md), [support policy](SUPPORT.md) |
 
-[#98](https://github.com/egohygiene/identity/issues/98) retains root v1
-self-source, rights, release and dogfood acceptance after the bounded Brand Kit
-child scopes. [#70](https://github.com/egohygiene/identity/issues/70) retains
-stabilization and quality work. The [current source handoff](docs/work/116/SOURCE_CLOSEOUT_2026-11-14.md)
-records documentation reconciliation and the remaining gates. Current source, qualified evidence,
-released artifacts, deployed pages and accepted decisions have separate status.
+[#70](https://github.com/egohygiene/identity/issues/70) is closed against the
+[December 6 engineering evidence](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md).
+[#176](https://github.com/egohygiene/identity/issues/176) owns the
+[install and adoption audit](docs/work/176/ROADMAP.md).
+The [approved self-source application](docs/work/98/SOURCE_APPROVAL_2026-12-07.md)
+records the current packet selection; its runtime acceptance, the successor
+release and real consumer adoption remain under
+[#98](https://github.com/egohygiene/identity/issues/98), with
+[#116](https://github.com/egohygiene/identity/issues/116) coordinating final closure.
+Current draft source, qualified evidence, released artifacts, deployed pages
+and accepted decisions have separate status.

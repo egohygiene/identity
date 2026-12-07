@@ -7,19 +7,19 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2026-12-07T19:01:44Z"
+  updated_at: "2026-12-07T19:05:15Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Prepare one pinned installable source candidate and a disposable native Mac trial."
+  purpose: "Hand off one pinned source candidate and concrete installation/test commands for a disposable native Mac trial."
   includes: ["Current candidate, static inspection, owner review and exact unexecuted checks."]
   excludes: ["Historical receipts, original creative records, release publication and native support promotion remain separately owned."]
   precedence: ["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"]
-  canonical_sources: ["AGENTS.md","ROADMAP.md","docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md","https://github.com/egohygiene/identity/issues/98#issuecomment-7492343887","scripts/install_identity.py","src/health.rs","docs/releases/INSTALLING.md","docs/work/176/ROADMAP.md","https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/issues/116"]
+  canonical_sources: ["AGENTS.md","ROADMAP.md","docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md","https://github.com/egohygiene/identity/issues/98#issuecomment-7492343887","docs/consumers/MAC_PILOT.md","docs/work/176/MAC_CANDIDATE_2026-12-07.json","docs/work/176/MAC_SPRINT_2026-12-07.md","docs/releases/INSTALLING.md","docs/work/176/ROADMAP.md","https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/issues/116"]
 work:
-  objective: "Prepare one pinned installable source candidate and a disposable native Mac trial."
+  objective: "Hand off one pinned source candidate and concrete installation/test commands for a disposable native Mac trial."
   success_conditions: ["Candidate changes remain reviewable without claiming unavailable execution.","A working executor or native Mac run records exact new inputs and repairs failures before qualification."]
   active_issue:
     provider: "github"
@@ -34,27 +34,30 @@ work:
     depends_on: ["working-executor-or-native-mac-trial"]
 state:
   base:
-    revision: "d837acae77943019694944f65a53ee92a5884b70"
-    ref: "refs/heads/main"
-    verified_at: "2026-12-07T19:01:44Z"
+    revision: "d74d2cafdad80bc43531dc7d110924e5aef3b013"
+    ref: "d74d2cafdad80bc43531dc7d110924e5aef3b013"
+    verified_at: "2026-12-07T19:05:15Z"
   candidate:
     branch: "codex/176-mac-pilot-integration-20261207"
     revision: null
-    pull_request: null
+    pull_request:
+      provider: "github"
+      id: "egohygiene/identity#183"
+      url: "https://github.com/egohygiene/identity/pull/183"
     handoff_state: "in-progress"
   live:
     status: "verified"
-    observed_at: "2026-12-07T19:01:44Z"
+    observed_at: "2026-12-07T19:05:15Z"
     default_branch_revision: "d837acae77943019694944f65a53ee92a5884b70"
     issue_state: "open"
-    pull_request_state: "not-applicable"
+    pull_request_state: "draft"
     notes: "Main remains the December 6 closeout. Issue 70 is closed; issues 98, 116 and 176 remain open. This candidate is not merged, executed, released or deployed."
-  parallel_changes: [{"provider":"github","id":"egohygiene/identity#177","url":"https://github.com/egohygiene/identity/pull/177"},{"provider":"github","id":"egohygiene/identity#178","url":"https://github.com/egohygiene/identity/pull/178"},{"provider":"github","id":"egohygiene/identity#179","url":"https://github.com/egohygiene/identity/pull/179"},{"provider":"github","id":"egohygiene/identity#181","url":"https://github.com/egohygiene/identity/pull/181"},{"provider":"github","id":"egohygiene/identity#180","url":"https://github.com/egohygiene/identity/pull/180"},{"provider":"github","id":"egohygiene/identity#182","url":"https://github.com/egohygiene/identity/pull/182"}]
+  parallel_changes: [{"provider":"github","id":"egohygiene/identity#177","url":"https://github.com/egohygiene/identity/pull/177"},{"provider":"github","id":"egohygiene/identity#178","url":"https://github.com/egohygiene/identity/pull/178"},{"provider":"github","id":"egohygiene/identity#179","url":"https://github.com/egohygiene/identity/pull/179"},{"provider":"github","id":"egohygiene/identity#180","url":"https://github.com/egohygiene/identity/pull/180"},{"provider":"github","id":"egohygiene/identity#181","url":"https://github.com/egohygiene/identity/pull/181"},{"provider":"github","id":"egohygiene/identity#182","url":"https://github.com/egohygiene/identity/pull/182"}]
 review:
   status: "partial"
-  reviewed_at: "2026-12-07T19:01:44Z"
+  reviewed_at: "2026-12-07T19:05:15Z"
   reviewed_by: "Codex"
-  evidence: [{"command":"Connected GitHub immutable source/diff and scoped static review","outcome":"limited","observed_at":"2026-12-07T19:01:44Z","notes":"The forty-seven owned file entries are combined from exact checkpoint blobs. The only differing overlap is render.rs, where source-reader hardening preserves the earlier token fixes. Independent static reviews repaired concrete smoke, Git export and Task interpreter-selection defects. No current compile/test or native outcome is claimed."},{"command":"Current candidate Cargo, Python, schema-engine, installer and native execution","outcome":"not-run","observed_at":"2026-12-07T19:01:44Z","notes":"Managed environment failed startup with configuration-capabilities error; no shell or test runtime available."},{"command":"December 6 qualified baseline (historical evidence, not this candidate)","outcome":"passed","observed_at":"2026-12-06T16:40:58+00:00","notes":"See exact-source closeout:119 Rust passes;348 Python passes/two skips;424 renderer tests; browser/archive/install/recovery evidence. New source changes invalidate carry-forward qualification."}]
+  evidence: [{"command":"Connected GitHub immutable source/diff and scoped static review","outcome":"limited","observed_at":"2026-12-07T19:05:15Z","notes":"Exact composition preserves forty-seven checkpoint blobs and nine hundred unaffected baseline blobs. Independent static resource/API/lifecycle review repaired concrete defects, including selected-Python Task propagation. New compile/test/native checks remain NOT RUN; no prior executed evidence is reattributed."},{"command":"Current candidate Cargo, Python, schema-engine, installer and native execution","outcome":"not-run","observed_at":"2026-12-07T19:05:15Z","notes":"Managed environment failed startup with configuration-capabilities error; no shell or test runtime available."},{"command":"December 6 qualified baseline (historical evidence, not this candidate)","outcome":"passed","observed_at":"2026-12-06T16:40:58+00:00","notes":"See exact-source closeout:119 Rust passes;348 Python passes/two skips;424 renderer tests; browser/archive/install/recovery evidence. New source changes invalidate carry-forward qualification."}]
   environment_limitations: ["Current source changes have not compiled or run; static review is not a passing test.","No hosted/paid Actions dispatched, new tag/release/deployment created, or native platform row promoted.","Source packet approved by szmyty on December 7; canonical application runtime and actual released consumer adoption remain separate gates."]
 privacy:
   classification: "public-repository"
@@ -76,7 +79,7 @@ Read AGENTS.md, current candidate diff, December 6 closeout and live issues/PRs.
 
 ## Current objective and success conditions
 
-Prepare one pinned installable source candidate and a disposable native Mac trial. Execution and native qualification are still required.
+Hand off one pinned source candidate and concrete installation/test commands for a disposable native Mac trial. Execution and native qualification are still required.
 
 ## State snapshot
 
@@ -84,11 +87,11 @@ This candidate is a draft based on the immutable metadata base. Main is unchange
 
 ## Completed and material changes
 
-This integration combines the six draft checkpoints: installed diagnostics/self-test, real approved Identity source, safe token exports, confined source parsing, audit/adoption roadmap and user-owned installer. Task wrappers delegate to the same authoritative commands.
+The combined candidate integrates six checkpoints: diagnostics/self-test, approved real source, token/source hardening, audit/adoption and owned-prefix installation. This documentation follow-up pins the already-existing functional source and adds copyable Mac/Task/lifecycle instructions without changing product or canonical-source bytes.
 
 ## Validation and review evidence
 
-The forty-seven owned file entries are combined from exact checkpoint blobs. The only differing overlap is render.rs, where source-reader hardening preserves the earlier token fixes. Independent static reviews repaired concrete smoke and Git export defects. No current compile/test or native outcome is claimed. Current executable checks are NOT RUN. Historical December 6 passes retain their original source only.
+Exact composition preserves forty-seven checkpoint blobs and nine hundred unaffected baseline blobs. Independent static resource/API/lifecycle review repaired concrete defects, including selected-Python Task propagation. New compile/test/native checks remain NOT RUN; no prior executed evidence is reattributed. Current executable checks are NOT RUN. Historical December 6 passes retain their original source only.
 
 ## Blockers, risks, unknowns, and deferred work
 
