@@ -34,11 +34,11 @@ tasks:
   identity:install:
     desc: Install this pinned source candidate into a user prefix; pass commit, tree and prefix after --
     cmds:
-      - 'python3 -I scripts/install_identity.py source --repository-root . {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py source --repository-root . {{.CLI_ARGS}}'
   identity:doctor:
     desc: Inspect a managed install and run its doctor; pass --prefix after --
     cmds:
-      - 'python3 -I scripts/install_identity.py doctor {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py doctor {{.CLI_ARGS}}'
   identity:self-test:
     desc: Exercise the installed binary; pass a new --output-directory after --
     cmds:
@@ -46,8 +46,8 @@ tasks:
   identity:rollback:
     desc: Reactivate a retained installation; pass --prefix after --
     cmds:
-      - 'python3 -I scripts/install_identity.py rollback {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py rollback {{.CLI_ARGS}}'
   identity:uninstall:
     desc: Remove only an unchanged owned install; pass --prefix after --
     cmds:
-      - 'python3 -I scripts/install_identity.py uninstall {{.CLI_ARGS}}'
+      - '"${IDENTITY_PYTHON:-python3}" -I scripts/install_identity.py uninstall {{.CLI_ARGS}}'
