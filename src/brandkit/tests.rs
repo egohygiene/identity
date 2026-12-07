@@ -501,3 +501,50 @@ fn raster_preserves_embedded_svg_data_images() {
     assert_ne!(red, blue, "embedded data must retain its actual content");
     assert_ne!(red, empty, "embedded data must not be silently discarded");
 }
+
+fn data_svg_fixture(inner: &str) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let encoded: String = inner
+        .bytes()
+        .flat_map(|byte| {
+            [
+                '%',
+                char::from(HEX[usize::from(byte >> 4)]),
+                char::from(HEX[usize::from(byte & 0x0f)]),
+            ]
+        })
+        .collect();
+    format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><image width='10' height='10' href='data:image/svg+xml,{encoded}'/></svg>"
+    )
+}
+
+#[test]
+fn nested_svg_data_never_reads_its_external_image() {
+    let temporary = TempDir::new().expect("create nested external fixture");
+    let external = temporary.path().join("controlled-nested.svg");
+    let escaped = external
+        .to_string_lossy()
+        .replace('&', "&amp;")
+        .replace('"', "&quot;");
+    let inline = "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='green'/></svg>";
+    let nested = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='green'/><image width='10' height='10' href=\"{escaped}\"/></svg>"
+    );
+    let expected = confined_raster(&data_svg_fixture(inline)).expect("render inline-only data");
+    for color in ["red", "blue"] {
+        fs::write(
+            &external,
+            format!(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='{color}'/></svg>"
+            ),
+        )
+        .expect("write controlled nested external SVG");
+        let actual =
+            confined_raster(&data_svg_fixture(&nested)).expect("render safe nested SVG data");
+        assert_eq!(
+            actual, expected,
+            "usvg must ignore the nested external reference and retain inline content"
+        );
+    }
+}

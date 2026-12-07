@@ -133,6 +133,8 @@ class ConfinedSourceJsonTests(unittest.TestCase):
                             token[field] = value
                             document["metadata-probe"] = token
                         else:
+                            if field == "$type":
+                                token.pop("$type")  # Exercise the invalid inherited type too.
                             document["metadata-probe"] = {field: value, "leaf": token}
                         write_json(path, document)
                         refresh_digests(root)

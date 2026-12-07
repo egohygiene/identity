@@ -468,3 +468,49 @@ fn embedded_svg_data_is_not_an_external_resource() {
             && check.status == QualityStatus::Passed
     }));
 }
+
+#[test]
+fn nested_svg_data_cannot_consult_a_local_vector_image() {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let temporary = tempfile::TempDir::new().expect("create nested quality fixture");
+    let external = temporary.path().join("controlled-nested.svg");
+    let escaped = external
+        .to_string_lossy()
+        .replace('&', "&amp;")
+        .replace('"', "&quot;");
+    let inner = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='green'/><image width='10' height='10' href=\"{escaped}\"/></svg>"
+    );
+    let encoded: String = inner
+        .bytes()
+        .flat_map(|byte| {
+            [
+                '%',
+                char::from(HEX[usize::from(byte >> 4)]),
+                char::from(HEX[usize::from(byte & 0x0f)]),
+            ]
+        })
+        .collect();
+    let svg = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><image width='10' height='10' href='data:image/svg+xml,{encoded}'/></svg>"
+    );
+    for color in ["red", "blue"] {
+        std::fs::write(
+            &external,
+            format!(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='{color}'/></svg>"
+            ),
+        )
+        .expect("write controlled nested quality SVG");
+        let checks = svg_source_checks("nested", &source_asset(&svg));
+        // usvg's nested-image API itself discards string hrefs before reads.
+        // The separate raster regression compares exact retained inline bytes.
+        assert!(checks.iter().any(|check| {
+            check.id == "visual.svg-structure.nested" && check.status == QualityStatus::Passed
+        }));
+        assert!(checks.iter().any(|check| {
+            check.id == "visual.svg-external-resources.nested"
+                && check.status == QualityStatus::Passed
+        }));
+    }
+}
