@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -677,6 +678,53 @@ def canonical_source_digest(repository_root: Path) -> str:
     return digest.hexdigest()
 
 
+MAX_JSON_DEPTH = 128
+
+
+def finite_json_float(value: str) -> float:
+    """Reject numeric overflow rather than accepting non-JSON infinities."""
+
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError("JSON numbers must be finite")
+    return parsed
+
+
+def finite_json_integer(value: str) -> int:
+    """Keep integers finite in the compiler's JSON number domain."""
+
+    parsed = int(value)
+    try:
+        finite = math.isfinite(float(parsed))
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise ValueError("JSON numbers must be finite")
+    return parsed
+
+
+def reject_json_constant(value: str) -> Any:
+    """Reject Python's optional NaN/Infinity spellings."""
+
+    raise ValueError(f"invalid JSON numeric constant: {value}")
+
+
+def require_json_depth(value: Any) -> None:
+    """Bound container depth without recursively walking hostile input."""
+
+    stack = [iter((value,))]
+    while stack:
+        try:
+            current = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if isinstance(current, (dict, list)):
+            if len(stack) > MAX_JSON_DEPTH:
+                raise ValueError(f"JSON nesting exceeds {MAX_JSON_DEPTH} containers")
+            stack.append(iter(current.values() if isinstance(current, dict) else current))
+
+
 def load_json(path: Path, pointer: str, diagnostics: list[Diagnostic]) -> dict[str, Any] | None:
     """Load a closed JSON object and normalize file failures into diagnostics."""
 
@@ -684,11 +732,15 @@ def load_json(path: Path, pointer: str, diagnostics: list[Diagnostic]) -> dict[s
         value = json.loads(
             read_source_bytes(path).decode("utf-8"),
             object_pairs_hook=object_without_duplicates,
+            parse_float=finite_json_float,
+            parse_int=finite_json_integer,
+            parse_constant=reject_json_constant,
         )
+        require_json_depth(value)
     except DuplicateKeyError as error:
         diagnostic(diagnostics, "IDN1102", pointer, str(error), "Remove the repeated key.")
         return None
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, ValueError, RecursionError) as error:
         diagnostic(
             diagnostics,
             "IDN1001",

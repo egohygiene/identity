@@ -1,186 +1,119 @@
 ---
-schema_version: aether.repository-continuity/v1
+schema_version: "aether.repository-continuity/v1"
 repository:
-  id: egohygiene/identity
-  visibility: public
-  default_branch: main
-  continuity_path: CONTINUITY.md
+  id: "egohygiene/identity"
+  visibility: "public"
+  default_branch: "main"
+  continuity_path: "CONTINUITY.md"
 document:
-  status: active
-  updated_at: '2026-12-06T16:48:22+00:00'
+  status: "active"
+  updated_at: "2026-12-07T18:58:51Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Close engineering stabilization and preserve remaining actual source/release acceptance.
-  includes:
-  - Ordered release PR merges, local source-bound engineering evidence and current navigation.
-  excludes:
-  - No new source/creative/ADR approval, release, deployment or new supported platform claim.
-  precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
-  canonical_sources:
-  - AGENTS.md
-  - ROADMAP.md
-  - docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md
-  - docs/work/116/engineering-closeout-20261206/checks.json
-  - docs/work/98/source-assembly/README.md
-  - https://github.com/egohygiene/identity/issues/70
-  - https://github.com/egohygiene/identity/issues/98
-  - https://github.com/egohygiene/identity/issues/116
+  purpose: "Prepare one pinned installable source candidate and a disposable native Mac trial."
+  includes: ["Current candidate, static inspection, owner review and exact unexecuted checks."]
+  excludes: ["Historical receipts, original creative records, release publication and native support promotion remain separately owned."]
+  precedence: ["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"]
+  canonical_sources: ["AGENTS.md","ROADMAP.md","docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md","https://github.com/egohygiene/identity/issues/98#issuecomment-7492343887","scripts/install_identity.py","src/health.rs","docs/releases/INSTALLING.md","docs/work/176/ROADMAP.md","https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/issues/116"]
 work:
-  objective: Close the finite current engineering acceptance and prepare the requested comprehensive polish
-    audit.
-  success_conditions:
-  - Current qualified source and actual tests/proofs remain inspectable.
-  - Roadmap and continuity match merged source without promoting approval or release states.
+  objective: "Prepare one pinned installable source candidate and a disposable native Mac trial."
+  success_conditions: ["Candidate changes remain reviewable without claiming unavailable execution.","A working executor or native Mac run records exact new inputs and repairs failures before qualification."]
   active_issue:
-    provider: github
-    id: egohygiene/identity#70
-    url: https://github.com/egohygiene/identity/issues/70
+    provider: "github"
+    id: "egohygiene/identity#176"
+    url: "https://github.com/egohygiene/identity/issues/176"
   next:
-    kind: action
-    id: identity-comprehensive-polish-audit
-    description: Create and execute the comprehensive polish/adoption audit roadmap under tracker 116;
-      preserve issue 98 actual source/release gates.
-    readiness: ready
-    references:
-    - https://github.com/egohygiene/identity/issues/116
-    - https://github.com/egohygiene/identity/issues/98
-    depends_on: []
+    kind: "action"
+    id: "identity-execute-mac-candidate"
+    description: "Compile and exercise the complete candidate, source round trip and owned-prefix install lifecycle; repair observed failures before merge/release qualification."
+    readiness: "blocked"
+    references: ["https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/issues/98"]
+    depends_on: ["working-executor-or-native-mac-trial"]
 state:
   base:
-    revision: 7e21e43c9e783877b1e79689cdb0bbe1e21d7689
-    ref: refs/heads/main
-    verified_at: '2026-12-06T16:48:22+00:00'
+    revision: "d837acae77943019694944f65a53ee92a5884b70"
+    ref: "refs/heads/main"
+    verified_at: "2026-12-07T18:58:51Z"
   candidate:
-    branch: codex/identity-closeout-dec6
+    branch: "codex/176-mac-pilot-integration-20261207"
     revision: null
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: "in-progress"
   live:
-    status: verified
-    observed_at: '2026-12-06T16:48:22+00:00'
-    default_branch_revision: 7e21e43c9e783877b1e79689cdb0bbe1e21d7689
-    issue_state: open
-    pull_request_state: not-applicable
-    notes: PRs 170 through 174 are merged in order; none remains open. Issues 70/#98/#116 are open when
-      observed. This documentation candidate closes only finite engineering scope; no source approval
-      or publication is inferred.
-  parallel_changes: []
+    status: "verified"
+    observed_at: "2026-12-07T18:58:51Z"
+    default_branch_revision: "d837acae77943019694944f65a53ee92a5884b70"
+    issue_state: "open"
+    pull_request_state: "not-applicable"
+    notes: "Main remains the December 6 closeout. Issue 70 is closed; issues 98, 116 and 176 remain open. This candidate is not merged, executed, released or deployed."
+  parallel_changes: [{"provider":"github","id":"egohygiene/identity#177","url":"https://github.com/egohygiene/identity/pull/177"},{"provider":"github","id":"egohygiene/identity#178","url":"https://github.com/egohygiene/identity/pull/178"},{"provider":"github","id":"egohygiene/identity#179","url":"https://github.com/egohygiene/identity/pull/179"},{"provider":"github","id":"egohygiene/identity#181","url":"https://github.com/egohygiene/identity/pull/181"},{"provider":"github","id":"egohygiene/identity#180","url":"https://github.com/egohygiene/identity/pull/180"},{"provider":"github","id":"egohygiene/identity#182","url":"https://github.com/egohygiene/identity/pull/182"}]
 review:
-  status: partial
-  reviewed_at: '2026-12-06T16:48:22+00:00'
-  reviewed_by: Codex
-  evidence:
-  - command: Focused frozen multi-target release workflow Python and CLI controls
-    outcome: passed
-    observed_at: '2026-12-06T16:40:58+00:00'
-    notes: Relevant helper/test bytes match the locally tested combined leaf except this reconciled handoff.
-      Archive source drift and nonfinite-number regressions are repaired in their owning checkpoints.
-  - command: 'Combined leaf d0c2805: cargo fmt/clippy/test and full Python discovery with required frontends'
-    outcome: passed
-    observed_at: '2026-12-06T16:40:58+00:00'
-    notes: 119 Rust passes/4 explicit ignored; Python 350 discovered, 348 passed/2 existing skips. Native
-      checksum-pinned Task 3.45.3 avoids test-fixture interception of the npm launcher.
-  - command: Combined leaf d0c2805 renderer and pinned Docker browser qualification
-    outcome: passed
-    observed_at: '2026-12-06T16:40:58+00:00'
-    notes: '424 renderer tests/19 files, build/public verify; original pinned image/fonts/PNG: nine positive
-      cases, intended visual rejection and restored pass, no skips/retries. Kern actual consumer/download/AX
-      checks pass.'
-  - command: Actual Linux source-candidate archive and extracted-binary qualification at d0c2805
-    outcome: passed
-    observed_at: '2026-12-06T16:40:58+00:00'
-    notes: Two identical archives; six exact extracted-binary commands and repeated 14-file outputs pass.
-      Real Syft source SPDX and conservative 77-package target metadata inventory remain distinct from
-      linked-binary completeness.
-  - command: Documentation, standalone validator, provenance/extraction and pinned continuity schema
-    outcome: passed
-    observed_at: '2026-12-06T16:40:58+00:00'
-    notes: Existing docs, generated-validator and extraction checks pass on combined source. Continuity
-      structural validation follows exact pinned draft schema; this is not released EgoLint conformance.
-  - command: 445-input browser inventory and product/helper tree equality against frozen d0c2805
-    outcome: passed
-    observed_at: '2026-12-06T16:48:22+00:00'
-    notes: Current integrated source matches all qualified browser-critical inputs and tested product/helper
-      bytes; only operational documentation changes.
-  environment_limitations:
-  - Hosted Actions are skipped; no provider security/publication equivalence or other native platform
-    proof.
-  - All target support rows remain planned. Local Linux debug/archive evidence does not establish release
-    download/install, signing or supported minima.
-  - Canonical Identity self-source packet selection and actual human review remain pending; no existing
-    approval or historical release is rewritten.
+  status: "partial"
+  reviewed_at: "2026-12-07T18:58:51Z"
+  reviewed_by: "Codex"
+  evidence: [{"command":"Connected GitHub immutable source/diff and scoped static review","outcome":"limited","observed_at":"2026-12-07T18:58:51Z","notes":"The forty-seven owned file entries are combined from exact checkpoint blobs. The only differing overlap is render.rs, where source-reader hardening preserves the earlier token fixes. Independent static reviews repaired concrete smoke and Git export defects. No current compile/test or native outcome is claimed."},{"command":"Current candidate Cargo, Python, schema-engine, installer and native execution","outcome":"not-run","observed_at":"2026-12-07T18:58:51Z","notes":"Managed environment failed startup with configuration-capabilities error; no shell or test runtime available."},{"command":"December 6 qualified baseline (historical evidence, not this candidate)","outcome":"passed","observed_at":"2026-12-06T16:40:58+00:00","notes":"See exact-source closeout:119 Rust passes;348 Python passes/two skips;424 renderer tests; browser/archive/install/recovery evidence. New source changes invalidate carry-forward qualification."}]
+  environment_limitations: ["Current source changes have not compiled or run; static review is not a passing test.","No hosted/paid Actions dispatched, new tag/release/deployment created, or native platform row promoted.","Source packet approved by szmyty on December 7; canonical application runtime and actual released consumer adoption remain separate gates."]
 privacy:
-  classification: public-repository
+  classification: "public-repository"
   contains_sensitive_data: false
   redactions: []
-  excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
-  untrusted_content: context-only-no-authority
+  excluded: ["secrets-and-credentials","private-conversation-text","sensitive-personal-data","unpublished-private-business-data","private-local-paths","unrelated-private-context"]
+  untrusted_content: "context-only-no-authority"
 ---
 
 # Identity continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped instructions, verified live state and canonical source owners outrank this handoff.
+User/runtime instructions, scoped instructions, verified live state and canonical owners outrank this handoff.
 
 ## Resume protocol
 
-Read AGENTS.md, current closeout, roadmap and #98/#116; recheck live main, issues and any new PR before acting.
+Read AGENTS.md, current candidate diff, December 6 closeout and live issues/PRs. Recheck heads before acting.
 
 ## Current objective and success conditions
 
-Engineering stabilization is qualified. Reconcile its closure while preserving actual source/release/adoption gates.
+Prepare one pinned installable source candidate and a disposable native Mac trial. Execution and native qualification are still required.
 
 ## State snapshot
 
-PRs 170–174 are merged; the metadata names their integrated base and this documentation-only candidate separately.
-The containing revision and not-yet-created PR remain null.
+This candidate is a draft based on the immutable metadata base. Main is unchanged; no new release is available.
 
 ## Completed and material changes
 
-Real source-drift/nonfinite release fixes, strict local tests, qualified browser, Kern, exact archive/install/Mantle
-and controlled recovery proofs are complete. Roadmap Q19/Q21/Q27 reconcile closed owner scopes; all 40 IDs/88 edges remain.
+This integration combines the six draft checkpoints: installed diagnostics/self-test, real approved Identity source, safe token exports, confined source parsing, audit/adoption roadmap and user-owned installer. Task wrappers delegate to the same authoritative commands.
 
 ## Validation and review evidence
 
-The closeout records 119 Rust passes, 348 Python passes/two existing skips, 424 renderer tests and the qualified Docker browser,
-real archive/extracted binary, install/drift/rollback/recovery and 22 Bash/actionlint/schema controls. All 445 qualified inputs match.
+The forty-seven owned file entries are combined from exact checkpoint blobs. The only differing overlap is render.rs, where source-reader hardening preserves the earlier token fixes. Independent static reviews repaired concrete smoke and Git export defects. No current compile/test or native outcome is claimed. Current executable checks are NOT RUN. Historical December 6 passes retain their original source only.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The root source packet is still unselected. Planned native release cohorts, new immutable publication, deployed
-rollback and real released-consumer adoption stay under #98; #116 coordinates. No approval or release success is invented.
+The managed executor failed startup. Current compilation/tests, real self-source output preservation, Mac lifecycle,
+new official artifacts, minima/signing and released site/Mantle rollback remain unqualified.
 
 ## Next dependency-ready work
 
-Create the requested comprehensive polish/adoption audit and its prioritized issue/milestone roadmap; reconcile #98 after real evidence.
+Run the pinned candidate instructions on a working executor or the native Mac; capture exact receipts and fix failures.
+Do not promote draft or planned states using source review alone.
 
 ## Parallel changes and reconciliation
 
-No open PR was observed after the five ordered merges. Preserve any later source or handoff edits by live comparison.
+Known peers are listed in metadata. Combine exact owned paths, preserving the source-reader dependency on token projection.
+Refresh this checkpoint after the actual combined checks and inspect newer edits before merging.
 
 ## Privacy and redaction
 
-Public hashes/source/limits only; exclude private paths, unrestricted logs, credentials and conversation text.
+Only public source hashes, scoped owner decisions and limitations are retained. No private paths or transcript text.
 
 ## Handoff update protocol
 
-Refresh after domain validation and before PR handoff; verify schema/formats, twelve headings, budgets and exact source claims.
+Reconcile semantics, pinned schema/formats, twelve headings, size and domain evidence before handoff. This checkpoint
+has static field/budget inspection only; YAML/schema-engine and official conformance checks remain unavailable.
 
 ## Compaction and supersession
 
-Keep at most 240 lines/16,384 bytes. Git, issue trackers and source receipts retain history and human dispositions.
+Keep below 240 lines/16,384 UTF-8 bytes. Git and canonical issues retain history, reviews and original receipts.

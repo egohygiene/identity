@@ -147,7 +147,18 @@ pub(super) fn approval_check(
 
 pub(super) fn svg_source_checks(role: &str, source: &BrandKitSourceAsset) -> Vec<QualityCheck> {
     let mut checks = Vec::new();
-    let external = contains_external_svg_resource(&source.text);
+    // usvg's default string resolver reads local files. Only embedded data
+    // may influence this source-bound check; record every blocked string href.
+    let blocked = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let observed = std::sync::Arc::clone(&blocked);
+    let mut options = usvg::Options::default();
+    options.image_href_resolver.resolve_string = Box::new(move |_, _| {
+        observed.store(true, std::sync::atomic::Ordering::Relaxed);
+        None
+    });
+    let parsed = usvg::Tree::from_data(source.text.as_bytes(), &options);
+    let external = contains_external_svg_resource(&source.text)
+        || blocked.load(std::sync::atomic::Ordering::Relaxed);
     checks.push(check(
         format!("visual.svg-external-resources.{role}"),
         QualityCategory::VisualIntegrity,
@@ -169,8 +180,7 @@ pub(super) fn svg_source_checks(role: &str, source: &BrandKitSourceAsset) -> Vec
         "Inline or vendor every approved SVG dependency before deterministic generation.",
     ));
 
-    let options = usvg::Options::default();
-    match usvg::Tree::from_data(source.text.as_bytes(), &options) {
+    match parsed {
         Ok(tree) => {
             let has_view_box = source.text.contains("viewBox=") || source.text.contains("viewbox=");
             checks.push(check(

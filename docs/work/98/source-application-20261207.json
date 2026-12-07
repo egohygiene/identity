@@ -1,0 +1,105 @@
+{
+  "recordKind": "approved source application and bounded static inspection; runtime qualification not run",
+  "sourcePacketRevision": "d837acae77943019694944f65a53ee92a5884b70",
+  "review": {
+    "reviewedBy": "szmyty",
+    "reviewedAt": "2026-12-07T18:35:28Z",
+    "evidence": "https://github.com/egohygiene/identity/issues/98#issuecomment-7492343887",
+    "meaning": "current explicit packet review; not reconstructed original artwork or November visual-selection time"
+  },
+  "observedAt": "2026-12-07 18:42:50 UTC",
+  "canonicalFiles": {
+    ".identity/candidates/masters/emblem.svg": {
+      "bytes": 2387,
+      "sha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c"
+    },
+    ".identity/sources/README.md": {
+      "bytes": 307,
+      "sha256": "1fd3e4c6084874af4f521044ba238870ebf13f32d31b62f610e4d9c0cd34d2c6"
+    },
+    ".identity/identity.json": {
+      "bytes": 1416,
+      "sha256": "f6b25ac4e5479a284a00fc2049a2e70cde348435f9d9fbf6569d16e4f910f8e7"
+    },
+    ".identity/defaults/organization-empty.tokens.json": {
+      "bytes": 626,
+      "sha256": "6b74d2954b0027185196dfa6641f1ae59bda593d0dd0d41d436b615f5d4dc9d1"
+    },
+    ".identity/governance/approvals.json": {
+      "bytes": 4362,
+      "sha256": "f82aa1c549b1c849c0497b05ae1331ff603804bde92262545be59b7ae7b75f01"
+    },
+    ".identity/governance/provenance.json": {
+      "bytes": 3723,
+      "sha256": "1b789568a92a7079c20369576e4dd54fa6be30993a9590c629b151077eac62a8"
+    },
+    ".identity/sources/lockup-horizontal.svg": {
+      "bytes": 2531,
+      "sha256": "5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed"
+    },
+    ".identity/targets/profiles.json": {
+      "bytes": 346,
+      "sha256": "6facc3f9d5d4bdea9909aeb4cec5ceeec3130b710090da00fb1088c0078257dd"
+    },
+    ".identity/overrides/identity-local-product.tokens.json": {
+      "bytes": 2431,
+      "sha256": "7146ea326b4278cd35d5a6bc85db766d5144aed584f5087a3d1a2fd359cdf851"
+    },
+    ".identity/candidates/masters/lockup-horizontal.svg": {
+      "bytes": 2531,
+      "sha256": "5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed"
+    },
+    ".identity/sources/emblem.svg": {
+      "bytes": 2387,
+      "sha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c"
+    },
+    ".identity/references/README.md": {
+      "bytes": 125,
+      "sha256": "ce0c6386c87a49e7a81f2e9ad016dffa275b15aa117f7b089b06f29ead20a9a0"
+    },
+    ".identity/brief.md": {
+      "bytes": 2073,
+      "sha256": "c7d0195c65636b184407a115e90c0cf4e14898f0e79c1950b2319315a06bf3ff"
+    },
+    ".identity/guidance/usage.json": {
+      "bytes": 6364,
+      "sha256": "9b5fd2e4314063e46cb336c5b45b6f430c3fbc5d0ec362136a3b1c078968c492"
+    }
+  },
+  "staticChecks": {
+    "packetMembersHashMatch": true,
+    "canonicalFileCount": 14,
+    "approvalCount": 5,
+    "approvalIdsUnique": true,
+    "approvalsSameCurrentReviewerAndInstant": true,
+    "publicGovernanceCount": 5,
+    "publicGovernanceSubjectLinks": true,
+    "provenanceOnlyApprovalLinksChange": true,
+    "usageOnlyGovernanceStateAndLinksChange": true,
+    "layerBytesAndDeclaredDigests": true,
+    "originalMastersPreserved": true,
+    "parsedJsonFiles": true
+  },
+  "staticMechanism": "JavaScript JSON parsing, exact field/subject comparison and UTF-8 SHA-256 implementation checked against the abc known vector and all thirteen retained packet-member digests; not Python/JSON Schema/native validation",
+  "runtime": {
+    "authoritativeSourceValidator": "not-run",
+    "registeredFormatSchemaValidation": "not-run",
+    "nativeConsumerLoad": "not-run",
+    "twoFreshGenerations": "not-run",
+    "readOnlyVerificationAndDriftRefusal": "not-run",
+    "advertisedDownloadBytes": "not-run",
+    "reason": "selected managed execution environment explicitly failed startup"
+  },
+  "preserved": {
+    "originalPacketAndHistory": true,
+    "originalMasterAndTokenBytes": true,
+    "unknownCreationHistory": true,
+    "kernGovernance": true,
+    "adrDispositions": true,
+    "historicalV100": true,
+    "packageVersions": true,
+    "publisherConfiguration": true,
+    "targetSupportRows": "planned"
+  },
+  "qualification": "not-qualified"
+}

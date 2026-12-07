@@ -30,3 +30,24 @@ tasks:
   preview:
     desc: Build and serve the reference renderer; forward arguments after --
     cmds: ['bash scripts/dev-env.sh preview {{.CLI_ARGS}}']
+
+  identity:install:
+    desc: Install this pinned source candidate into a user prefix; pass commit, tree and prefix after --
+    cmds:
+      - 'python3 -I scripts/install_identity.py source --repository-root . {{.CLI_ARGS}}'
+  identity:doctor:
+    desc: Inspect a managed install and run its doctor; pass --prefix after --
+    cmds:
+      - 'python3 -I scripts/install_identity.py doctor {{.CLI_ARGS}}'
+  identity:self-test:
+    desc: Exercise the installed binary; pass a new --output-directory after --
+    cmds:
+      - '"${IDENTITY_BINARY:-$HOME/.identity-pilot/bin/identity}" self-test {{.CLI_ARGS}}'
+  identity:rollback:
+    desc: Reactivate a retained installation; pass --prefix after --
+    cmds:
+      - 'python3 -I scripts/install_identity.py rollback {{.CLI_ARGS}}'
+  identity:uninstall:
+    desc: Remove only an unchanged owned install; pass --prefix after --
+    cmds:
+      - 'python3 -I scripts/install_identity.py uninstall {{.CLI_ARGS}}'

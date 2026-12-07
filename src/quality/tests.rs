@@ -425,3 +425,92 @@ fn approved_review(check_id: &str) -> HumanReviewEvidence {
         evidence: "Reviewed against source and generated context.".to_owned(),
     }
 }
+
+#[test]
+fn local_svg_image_paths_are_blocking_with_either_quote_style() {
+    let temporary = tempfile::TempDir::new().expect("create external resource fixture");
+    let external = temporary.path().join("controlled-external.svg");
+    std::fs::write(
+        &external,
+        "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='red'/></svg>",
+    )
+    .expect("write controlled external SVG");
+    let absolute = external
+        .to_string_lossy()
+        .replace('&', "&amp;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;");
+    for href in [
+        absolute.as_str(),
+        "controlled-relative.svg",
+        "../controlled-parent.svg",
+    ] {
+        for quote in ['\'', '"'] {
+            let svg = format!(
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><image href = {quote}{href}{quote} width='10' height='10'/></svg>"
+            );
+            let checks = svg_source_checks("local", &source_asset(&svg));
+            assert!(checks.iter().any(|check| {
+                check.id == "visual.svg-external-resources.local"
+                    && check.status == QualityStatus::Failed
+                    && check.blocking
+            }));
+        }
+    }
+}
+
+#[test]
+fn embedded_svg_data_is_not_an_external_resource() {
+    let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><image width='10' height='10' href='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2210%22%20height=%2210%22%3E%3Crect%20width=%2210%22%20height=%2210%22%20fill=%22red%22/%3E%3C/svg%3E'/></svg>";
+    let checks = svg_source_checks("embedded", &source_asset(svg));
+    assert!(checks.iter().any(|check| {
+        check.id == "visual.svg-external-resources.embedded"
+            && check.status == QualityStatus::Passed
+    }));
+}
+
+#[test]
+fn nested_svg_data_cannot_consult_a_local_vector_image() {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let temporary = tempfile::TempDir::new().expect("create nested quality fixture");
+    let external = temporary.path().join("controlled-nested.svg");
+    let escaped = external
+        .to_string_lossy()
+        .replace('&', "&amp;")
+        .replace('"', "&quot;");
+    let inner = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='green'/><image width='10' height='10' href=\"{escaped}\"/></svg>"
+    );
+    let encoded: String = inner
+        .bytes()
+        .flat_map(|byte| {
+            [
+                '%',
+                char::from(HEX[usize::from(byte >> 4)]),
+                char::from(HEX[usize::from(byte & 0x0f)]),
+            ]
+        })
+        .collect();
+    let svg = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><image width='10' height='10' href='data:image/svg+xml,{encoded}'/></svg>"
+    );
+    for color in ["red", "blue"] {
+        std::fs::write(
+            &external,
+            format!(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10' fill='{color}'/></svg>"
+            ),
+        )
+        .expect("write controlled nested quality SVG");
+        let checks = svg_source_checks("nested", &source_asset(&svg));
+        // usvg's nested-image API itself discards string hrefs before reads.
+        // The separate raster regression compares exact retained inline bytes.
+        assert!(checks.iter().any(|check| {
+            check.id == "visual.svg-structure.nested" && check.status == QualityStatus::Passed
+        }));
+        assert!(checks.iter().any(|check| {
+            check.id == "visual.svg-external-resources.nested"
+                && check.status == QualityStatus::Passed
+        }));
+    }
+}

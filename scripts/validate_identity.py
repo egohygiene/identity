@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -678,6 +679,53 @@ def canonical_source_digest(repository_root: Path) -> str:
     return digest.hexdigest()
 
 
+MAX_JSON_DEPTH = 128
+
+
+def finite_json_float(value: str) -> float:
+    """Reject numeric overflow rather than accepting non-JSON infinities."""
+
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError("JSON numbers must be finite")
+    return parsed
+
+
+def finite_json_integer(value: str) -> int:
+    """Keep integers finite in the compiler's JSON number domain."""
+
+    parsed = int(value)
+    try:
+        finite = math.isfinite(float(parsed))
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise ValueError("JSON numbers must be finite")
+    return parsed
+
+
+def reject_json_constant(value: str) -> Any:
+    """Reject Python's optional NaN/Infinity spellings."""
+
+    raise ValueError(f"invalid JSON numeric constant: {value}")
+
+
+def require_json_depth(value: Any) -> None:
+    """Bound container depth without recursively walking hostile input."""
+
+    stack = [iter((value,))]
+    while stack:
+        try:
+            current = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if isinstance(current, (dict, list)):
+            if len(stack) > MAX_JSON_DEPTH:
+                raise ValueError(f"JSON nesting exceeds {MAX_JSON_DEPTH} containers")
+            stack.append(iter(current.values() if isinstance(current, dict) else current))
+
+
 def load_json(path: Path, pointer: str, diagnostics: list[Diagnostic]) -> dict[str, Any] | None:
     """Load a closed JSON object and normalize file failures into diagnostics."""
 
@@ -685,11 +733,15 @@ def load_json(path: Path, pointer: str, diagnostics: list[Diagnostic]) -> dict[s
         value = json.loads(
             read_source_bytes(path).decode("utf-8"),
             object_pairs_hook=object_without_duplicates,
+            parse_float=finite_json_float,
+            parse_int=finite_json_integer,
+            parse_constant=reject_json_constant,
         )
+        require_json_depth(value)
     except DuplicateKeyError as error:
         diagnostic(diagnostics, "IDN1102", pointer, str(error), "Remove the repeated key.")
         return None
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, ValueError, RecursionError) as error:
         diagnostic(
             diagnostics,
             "IDN1001",
@@ -1190,6 +1242,29 @@ def validate_extensions(
     return {}
 
 
+def validate_token_metadata(
+    node: dict[str, Any], pointer: str, diagnostics: list[Diagnostic]
+) -> None:
+    """Match the curated schema's common token/group metadata types."""
+
+    if "$description" in node and not isinstance(node["$description"], str):
+        diagnostic(
+            diagnostics,
+            "IDN1202",
+            f"{pointer}/$description",
+            "$description must be a string",
+            "Use human-readable text for the token or group description.",
+        )
+    if "$deprecated" in node and not isinstance(node["$deprecated"], (bool, str)):
+        diagnostic(
+            diagnostics,
+            "IDN1202",
+            f"{pointer}/$deprecated",
+            "$deprecated must be a boolean or string",
+            "Use a boolean or a human-readable deprecation explanation.",
+        )
+
+
 def flatten_tokens(
     node: dict[str, Any],
     layer: str,
@@ -1202,8 +1277,11 @@ def flatten_tokens(
     """Flatten a supported DTCG tree and validate its closed structure."""
 
     records: list[TokenRecord] = []
+    validate_token_metadata(node, pointer, diagnostics)
     group_type = node.get("$type", inherited_type)
-    if group_type is not None and group_type not in TOKEN_TYPES:
+    if group_type is not None and (
+        not isinstance(group_type, str) or group_type not in TOKEN_TYPES
+    ):
         diagnostic(
             diagnostics,
             "IDN1204",
@@ -1245,6 +1323,7 @@ def flatten_tokens(
                 )
             )
             continue
+        validate_token_metadata(child, child_pointer, diagnostics)
         unknown = sorted(set(child) - TOKEN_METADATA)
         if unknown:
             diagnostic(
@@ -1263,7 +1342,7 @@ def flatten_tokens(
                 "token has no explicit or inherited $type",
                 "Declare a DTCG type on the token or its containing group.",
             )
-        elif token_type not in TOKEN_TYPES:
+        elif not isinstance(token_type, str) or token_type not in TOKEN_TYPES:
             diagnostic(
                 diagnostics,
                 "IDN1204",
@@ -1286,6 +1365,18 @@ def flatten_tokens(
                 layer=layer,
             )
         )
+    if not prefix:
+        seen: set[str] = set()
+        for record in records:
+            if record.path in seen:
+                diagnostic(
+                    diagnostics,
+                    "IDN1202",
+                    record.pointer,
+                    f"multiple token definitions resolve to {record.path}",
+                    "Rename dot-containing or nested keys so every flattened token path is unique.",
+                )
+            seen.add(record.path)
     return records
 
 
