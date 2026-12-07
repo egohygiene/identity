@@ -84,11 +84,105 @@ def version_string(value: object) -> str:
     return value
 
 
+CONFIG_SCHEMA = "identity.install-config/v1"
+MAX_CONFIG = 64 * 1024
+
+
+def nonempty_environment(environment: dict[str, str], name: str) -> str | None:
+    value = environment.get(name)
+    if value is None or value == "":
+        return None
+    if not isinstance(value, str):
+        raise InstallError(name + " must be a string")
+    return value
+
+
+def xdg_base(environment: dict[str, str], name: str, fallback: Path) -> Path:
+    value = nonempty_environment(environment, name)
+    # XDG requires absolute values; relative values never depend on cwd.
+    if value is not None and Path(value).is_absolute():
+        return Path(value)
+    return fallback
+
+
+def configured_path(value: Path | str, base: Path, home: Path) -> Path:
+    raw = os.fspath(value)
+    if not isinstance(raw, str) or not raw.strip() or any(character in raw for character in "\0\r\n"):
+        raise InstallError("installation paths must be nonempty single-line paths")
+    if raw == "~":
+        path = home
+    elif raw.startswith("~/"):
+        path = home / raw[2:]
+    else:
+        path = Path(raw).expanduser()
+    return path if path.is_absolute() else base / path
+
+
+def cli_path(value: str) -> Path:
+    if not value.strip() or any(character in value for character in "\0\r\n"):
+        raise argparse.ArgumentTypeError("path must be nonempty and single-line")
+    return Path(value)
+
+
+def read_install_config(path: Path) -> str:
+    try:
+        value = tomllib.loads(package.regular_bytes(path, MAX_CONFIG).decode("utf-8"))
+    except (package.PackageError, OSError, UnicodeError, tomllib.TOMLDecodeError) as error:
+        raise InstallError("selected installation config must be bounded regular UTF-8 TOML (links are refused)") from error
+    if (set(value) != {"schema", "install"} or value.get("schema") != CONFIG_SCHEMA
+            or not isinstance(value.get("install"), dict)
+            or set(value["install"]) != {"prefix"}):
+        raise InstallError("installation config requires only schema and [install].prefix")
+    prefix = value["install"]["prefix"]
+    if not isinstance(prefix, str) or not prefix.strip():
+        raise InstallError("installation config prefix must be a nonempty string")
+    return prefix
+
+
+def default_prefix(environment: dict[str, str] | None = None, home: Path | None = None) -> Path:
+    selected_environment = os.environ if environment is None else environment
+    selected_home = Path.home() if home is None else Path(home)
+    return xdg_base(selected_environment, "XDG_DATA_HOME", selected_home / ".local" / "share") / "identity"
+
+
+def resolve_install_prefix(prefix: Path | None = None, config: Path | None = None, *,
+                           environment: dict[str, str] | None = None,
+                           cwd: Path | None = None, home: Path | None = None) -> Path:
+    """Resolve one setting; never discover project/cwd config.
+
+    Higher-priority prefixes short-circuit unused lower layers. Config cannot
+    select executable code, source commits, versions, targets or publication.
+    """
+    selected_environment = os.environ if environment is None else environment
+    working_directory = Path.cwd() if cwd is None else Path(cwd)
+    selected_home = Path.home() if home is None else Path(home)
+    if prefix is not None:
+        return configured_path(prefix, working_directory, selected_home)
+    environment_prefix = nonempty_environment(selected_environment, "IDENTITY_INSTALL_PREFIX")
+    if environment_prefix is not None:
+        return configured_path(environment_prefix, working_directory, selected_home)
+    selected_config = config
+    if selected_config is None:
+        selected_config = nonempty_environment(selected_environment, "IDENTITY_INSTALL_CONFIG")
+    if selected_config is not None:
+        location = configured_path(selected_config, working_directory, selected_home)
+        try:
+            location = location.parent.resolve(strict=True) / location.name
+        except OSError as error:
+            raise InstallError("selected installation config directory is unavailable") from error
+        return configured_path(read_install_config(location), location.parent, selected_home)
+    location = xdg_base(selected_environment, "XDG_CONFIG_HOME", selected_home / ".config") / "identity" / "install.toml"
+    if os.path.lexists(location):
+        return configured_path(read_install_config(location), location.parent, selected_home)
+    return default_prefix(selected_environment, selected_home)
+
+
 def checked_path(value: Path) -> Path:
     path = Path(value).expanduser()
-    if ".." in path.parts or not path.name:
-        raise InstallError("prefix must have a named leaf without parent traversal")
-    return path.parent.resolve(strict=True) / path.name
+    if not path.name or path.name in {".", ".."}:
+        raise InstallError("prefix must have a named installation leaf")
+    # Resolve parents, not the leaf: links/unowned prefixes still fail ownership.
+    return path.parent.resolve(strict=False) / path.name
 
 
 def directory(path: Path) -> None:
@@ -260,6 +354,27 @@ def preflight_prefix(prefix: Path) -> Path:
     return prefix
 
 
+def create_install_parents(prefix: Path) -> None:
+    """Create missing containers only; existing ancestors remain unowned.
+
+    Existing permissions/ownership are untouched. No parent is removed on
+    rollback, uninstall or a failed installation.
+    """
+    missing = []
+    cursor = prefix.parent
+    while not os.path.lexists(cursor):
+        missing.append(cursor)
+        if cursor == cursor.parent:
+            raise InstallError("installation parent has no existing ancestor")
+        cursor = cursor.parent
+    if not stat.S_ISDIR(cursor.stat().st_mode):
+        raise InstallError("installation ancestor must be a directory")
+    for path in reversed(missing):
+        # Concurrent creation is a refusal/retry, never implicit adoption.
+        path.mkdir(mode=0o700)
+        path.chmod(0o700)
+
+
 def install_members(prefix: Path, members: dict[str, bytes], metadata: dict) -> dict:
     prefix = preflight_prefix(prefix)
     target, _ = selected_host()
@@ -268,6 +383,7 @@ def install_members(prefix: Path, members: dict[str, bytes], metadata: dict) -> 
     package.inspect_executable(members["identity"], target)
     fresh = not os.path.lexists(prefix)
     if fresh:
+        create_install_parents(prefix)
         prefix.mkdir(mode=0o700)
         try:
             write_file(prefix / "owner.json", package.json_bytes(OWNER))
@@ -652,17 +768,14 @@ def source_members(root: Path, commit: str, expected_tree: str, expected_sha: st
     }
 
 
-def default_prefix() -> Path:
-    return Path.home() / ".identity"
-
-
 def main(argv: list[str] | None = None) -> int:
     require_python()
     parser = argparse.ArgumentParser(description=__doc__)
     operations = parser.add_subparsers(dest="operation", required=True)
     for name in ("install", "source", "doctor", "rollback", "uninstall"):
         operation = operations.add_parser(name)
-        operation.add_argument("--prefix", type=Path, default=default_prefix())
+        operation.add_argument("--prefix", type=cli_path, help="Owned payload directory; overrides environment/configuration.")
+        operation.add_argument("--config", type=cli_path, help="Explicit installer TOML; never discovered from a project.")
         if name == "install":
             operation.add_argument("--version", required=True)
             operation.add_argument("--source-commit", required=True)
@@ -674,6 +787,7 @@ def main(argv: list[str] | None = None) -> int:
         elif name == "rollback":
             operation.add_argument("--installation")
     arguments = parser.parse_args(argv)
+    arguments.prefix = resolve_install_prefix(arguments.prefix, arguments.config)
     if arguments.operation in {"install", "source"}:
         preflight_prefix(arguments.prefix)
         if arguments.operation == "source":
