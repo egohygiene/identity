@@ -280,6 +280,14 @@ class ConsumerAuthoringProofTests(unittest.TestCase):
         self.assertEqual(execute.call_args.kwargs["timeout"], proof.COMMAND_TIMEOUT_SECONDS)
         self.assertNotIn("private/local/path", str(failure.exception))
 
+    def test_runtime_absence_probe_refuses_an_existing_runtime_path_before_execution(self) -> None:
+        path = self.binary.parent / "deliberately-absent-proof-python"
+        path.write_bytes(b"existing runtime must not qualify Python independence")
+        with patch.object(proof.subprocess, "run") as execute:
+            with self.assertRaisesRegex(proof.ProofError, "must actually be absent"):
+                proof.run_command(self.binary, ["v1-inspect"], missing_python=True)
+        execute.assert_not_called()
+
     def test_negative_probe_rejects_invocation_and_signal_statuses(self) -> None:
         for code in (2, -9):
             with self.subTest(status=code), patch.object(proof, "run_binary", return_value=subprocess.CompletedProcess([], code, "", "")):

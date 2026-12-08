@@ -134,7 +134,10 @@ def run_command(binary: Path, arguments: Sequence[str], *, missing_python: bool 
     environment = os.environ.copy()
     environment["IDENTITY_PYTHON"] = sys.executable
     if missing_python:
-        environment["IDENTITY_PYTHON"] = str(binary.parent / "deliberately-absent-proof-python")
+        unavailable = binary.parent / "deliberately-absent-proof-python"
+        if os.path.lexists(unavailable):
+            raise ProofError("unavailable-runtime probe path must actually be absent")
+        environment["IDENTITY_PYTHON"] = str(unavailable)
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
     # Consumer Python modules must not shadow the embedded authoritative validator.
     environment.pop("PYTHONPATH", None)
