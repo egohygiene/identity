@@ -128,18 +128,20 @@ def source_inventory(root: Path, snapshot: validator.SourceSnapshot) -> dict[str
     }
 
 
-def run_binary(binary: Path, operation: str, consumer: Path, output_root: str) -> subprocess.CompletedProcess[str]:
+def run_command(binary: Path, arguments: Sequence[str], *, missing_python: bool = False) -> subprocess.CompletedProcess[str]:
     """Run only the caller-selected binary, using the trusted Python interpreter."""
 
     environment = os.environ.copy()
     environment["IDENTITY_PYTHON"] = sys.executable
+    if missing_python:
+        environment["IDENTITY_PYTHON"] = str(binary.parent / "deliberately-absent-proof-python")
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
     # Consumer Python modules must not shadow the embedded authoritative validator.
     environment.pop("PYTHONPATH", None)
     environment["PYTHONSAFEPATH"] = "1"
     try:
         return subprocess.run(
-            [str(binary), operation, "--repository-root", str(consumer), "--output-root", output_root],
+            [str(binary), *arguments],
             cwd=IDENTITY_ROOT,
             env=environment,
             check=False,
@@ -151,6 +153,12 @@ def run_binary(binary: Path, operation: str, consumer: Path, output_root: str) -
         raise ProofError("the supplied Identity command exceeded the proof timeout") from error
     except OSError as error:
         raise ProofError("the supplied Identity binary could not be executed") from error
+
+
+def run_binary(binary: Path, operation: str, consumer: Path, output_root: str) -> subprocess.CompletedProcess[str]:
+    """Use the existing root-scoped compiler/inspection command interface."""
+
+    return run_command(binary, [operation, "--repository-root", str(consumer), "--output-root", output_root])
 
 
 def verify_read_only(binary: Path, consumer: Path, output_root: str, *, expect_success: bool) -> int:
@@ -291,6 +299,131 @@ def copy_consumer(original: Path, destination: Path, output_root: str) -> None:
         shutil.rmtree(output)
 
 
+def exercise_lifecycle(binary: Path, work: Path, first: Path, output_root: str,
+                       snapshot: validator.SourceSnapshot, source_before: dict[str, dict[str, Any]],
+                       source_digest: str, outputs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Extend the existing disposable rehearsal; source semantics stay native.
+
+    Recovery here is a clean no-op. It does not model an interrupted journal,
+    approve an edited artifact or test an upgrade between released binaries.
+    """
+
+    steps: list[dict[str, Any]] = []
+
+    def require_result(name: str, result: subprocess.CompletedProcess[str], expected: int) -> None:
+        if result.returncode != expected:
+            raise ProofError(f"{name} did not report expected exit {expected}")
+        steps.append({"case": name, "exitCode": result.returncode})
+
+    incomplete = work / "incomplete-onboarding"
+    incomplete.mkdir()
+    request = b'{"schema":"identity.initialization-request/v1"}\n'
+    note = b"Disposable unrelated consumer note; preserve exactly.\n"
+    (incomplete / "request.json").write_bytes(request)
+    (incomplete / "notes.txt").write_bytes(note)
+    require_result("incomplete-candidate-preparation", run_command(binary, [
+        "v1-init", "--repository-root", str(incomplete), "--request", "request.json",
+        "--output-directory", "review-candidate",
+    ]), 0)
+    candidate_report = json.loads((incomplete / "review-candidate/initialization-report.json").read_bytes())
+    approvals = json.loads((incomplete / "review-candidate/.identity/governance/approvals.json").read_bytes())
+    if (candidate_report.get("status") != "incomplete" or candidate_report.get("sourceValid") is not False
+            or approvals.get("decisions") != [] or (incomplete / ".identity").exists()
+            or (incomplete / "assets").exists() or (incomplete / "request.json").read_bytes() != request
+            or (incomplete / "notes.txt").read_bytes() != note):
+        raise ProofError("incomplete onboarding adopted source, invented approvals or changed supplied inputs")
+    incomplete_before = inventory(incomplete)
+    require_result("existing-candidate-refused", run_command(binary, [
+        "v1-init", "--repository-root", str(incomplete), "--request", "request.json",
+        "--output-directory", "review-candidate",
+    ]), 1)
+    if inventory(incomplete) != incomplete_before:
+        raise ProofError("repeat initialization changed an existing review candidate")
+
+    importing = work / "real-source-onboarding"
+    shutil.copytree(first, importing, symlinks=True)
+    import_request = b'{"schema":"identity.initialization-request/v1","sourceRoot":"."}\n'
+    (importing / "import-request.json").write_bytes(import_request)
+    (importing / "adoption-proof-note.txt").write_bytes(note)
+    before_import = inventory(importing)
+    require_result("real-source-candidate-import", run_command(binary, [
+        "v1-init", "--repository-root", str(importing), "--request", "import-request.json",
+        "--output-directory", "review-candidate",
+    ]), 0)
+    candidate = importing / "review-candidate"
+    imported_report = json.loads((candidate / "initialization-report.json").read_bytes())
+    if imported_report.get("status") != "ready-for-review" or imported_report.get("sourceValid") is not True:
+        raise ProofError("validated real source did not import as a separate review candidate")
+    if source_inventory(candidate, snapshot) != source_before:
+        raise ProofError("real source import changed canonical, approval or declared external input bytes")
+    imported_files = {path: value for path, value in inventory(candidate).items()
+                      if value["kind"] == "file" and path != "initialization-report.json"}
+    source_files = {path: value for path, value in source_before.items() if value["kind"] == "file"}
+    if imported_files != source_files or (candidate / output_root).exists():
+        raise ProofError("source import copied generated or unrelated consumer files")
+    remaining = {path: value for path, value in inventory(importing).items()
+                 if path != "review-candidate" and not path.startswith("review-candidate/")}
+    if remaining != before_import:
+        raise ProofError("source import changed its supplied consumer")
+    steps.append({"case": "candidate-source-and-approvals-byte-preserved", "passed": True})
+    require_result("imported-candidate-generation", run_binary(binary, "v1-generate", candidate, output_root), 0)
+    verify_read_only(binary, candidate, output_root, expect_success=True)
+    manifest_outputs(candidate, output_root, source_digest)
+    generated = candidate / output_root
+    expected_generated = inventory(first / output_root)
+    if inventory(generated) != expected_generated:
+        raise ProofError("fresh imported candidate output differs from the original fresh generation")
+
+    victim = candidate / outputs[0]["path"]
+    original_bytes = victim.read_bytes()
+    victim.write_bytes(original_bytes + b"\nDisposable real-consumer artifact drift probe.\n")
+    drifted = inventory(candidate)
+    require_result("drifted-artifact-verification-refused", run_binary(binary, "v1-verify", candidate, output_root), 1)
+    require_result("drifted-artifact-replacement-refused", run_binary(binary, "v1-generate", candidate, output_root), 1)
+    if inventory(candidate) != drifted:
+        raise ProofError("drift refusal changed edited output or retained state")
+    # This restores only this probe's captured bytes. It grants no permission
+    # to replace user edits and does not exercise interrupted-transaction repair.
+    victim.write_bytes(original_bytes)
+    verify_read_only(binary, candidate, output_root, expect_success=True)
+    if inventory(generated) != expected_generated:
+        raise ProofError("captured output restoration did not recover the exact generated tree")
+    steps.append({"case": "captured-artifact-restoration", "passed": True})
+
+    source_path = candidate / ".identity/identity.json"
+    source_bytes = source_path.read_bytes()
+    source_path.write_bytes(source_bytes + b"\n")
+    if validator.validate_snapshot(candidate)[0] or validator.canonical_source_digest(candidate) == source_digest:
+        raise ProofError("source-drift lifecycle probe did not create a distinct valid source")
+    verify_read_only(binary, candidate, output_root, expect_success=False)
+    source_path.write_bytes(source_bytes)
+    verify_read_only(binary, candidate, output_root, expect_success=True)
+    steps.append({"case": "captured-source-restoration", "passed": True})
+
+    inspected = inventory(candidate)
+    inspection = run_command(binary, ["v1-inspect", "--repository-root", str(candidate),
+                                      "--output-root", output_root], missing_python=True)
+    require_result("inspect-without-python", inspection, 0)
+    if "Pending transactions: 0" not in inspection.stdout or inventory(candidate) != inspected:
+        raise ProofError("clean inspection did not preserve the complete disposable consumer")
+    recovery = run_command(binary, ["v1-recover", "--repository-root", str(candidate),
+                                    "--output-root", output_root], missing_python=True)
+    require_result("clean-no-op-recovery-without-python", recovery, 0)
+    if "Recovered 0 v1 Identity transactions" not in recovery.stdout or inventory(candidate) != inspected:
+        raise ProofError("clean no-op recovery modified consumer state")
+    require_result("post-recovery-generation", run_binary(binary, "v1-generate", candidate, output_root), 0)
+    verify_read_only(binary, candidate, output_root, expect_success=True)
+    if inventory(generated) != expected_generated or source_inventory(candidate, snapshot) != source_before:
+        raise ProofError("lifecycle rehearsal changed source or deterministic generated output")
+
+    return {"steps": steps, "incompleteSourceAdopted": False, "approvalBytesChanged": False,
+            "externalInputsPreserved": True, "importedFreshOutputEqualsBaseline": True,
+            "driftReplacementWithoutApprovalRefused": True,
+            "restoration": "exact captured probe bytes, not approval of an edit",
+            "recoveryScope": "clean no-op; no interrupted transaction, power-loss, released upgrade or native-platform claim",
+            "inspectionAndRecoveryPythonIndependent": True}
+
+
 def prove(arguments: argparse.Namespace) -> dict[str, Any]:
     """Execute this bounded rehearsal without changing the supplied consumer."""
 
@@ -382,6 +515,8 @@ def _prove(arguments: argparse.Namespace, root: Path, binary: Path) -> dict[str,
                 raise ProofError("negative verification probe did not change the disposable state")
             code = verify_read_only(binary, consumer, output_root, expect_success=False)
             probes.append({"case": case, "verificationExit": code, "expectedFailureObserved": True, "verificationPreservedFiles": True})
+        lifecycle = exercise_lifecycle(binary, work, first, output_root, snapshot, source_before,
+                                       source_digest, first_outputs) if getattr(arguments, "exercise_lifecycle", False) else None
     if sha256(binary.read_bytes()) != binary_digest:
         raise ProofError("the supplied Identity binary changed during the proof")
     if source_inventory(root, snapshot) != source_before:
@@ -429,6 +564,7 @@ def _prove(arguments: argparse.Namespace, root: Path, binary: Path) -> dict[str,
             "outputs": first_outputs,
         },
         "probes": probes,
+        **({"lifecycle": lifecycle} if lifecycle is not None else {}),
         "limits": [
             "Only selected core outputs are verified; separately generated optional packages need their own checks.",
             "Public/review guidance selection and nullable omissions require their separately recorded probes.",
@@ -450,6 +586,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--identity-revision", required=True)
     parser.add_argument("--output-root", default="assets/identity")
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument("--exercise-lifecycle", action="store_true",
+                        help="Also rehearse separate candidate onboarding, drift restoration and clean no-op recovery in copies")
     return parser
 
 

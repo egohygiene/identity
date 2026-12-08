@@ -622,6 +622,16 @@ def source_inventory(data: bytes, oid_length: int) -> dict[str, dict[str, str]]:
     return result
 
 
+@contextmanager
+def source_archive(data: bytes):
+    """Translate tar parsing failures to the installer's bounded public error."""
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+            yield archive
+    except (tarfile.TarError, EOFError) as error:
+        raise InstallError("source archive is malformed or truncated") from error
+
+
 def verify_source_archive(data: bytes, expected: dict[str, dict[str, str]]) -> None:
     """Bind build file bytes/executable bits to the independently pinned Git tree.
 
@@ -637,7 +647,7 @@ def verify_source_archive(data: bytes, expected: dict[str, dict[str, str]]) -> N
     observed = set()
     directories = set()
     total = 0
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+    with source_archive(data) as archive:
         entries = archive.getmembers()
         if len(entries) > 20000:
             raise InstallError("source archive has too many members")
@@ -696,7 +706,7 @@ def export_source(root: Path, commit: str, expected_tree: str, expected_sha: str
 def unpack_source(data: bytes, destination: Path) -> None:
     total = 0
     names = set()
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+    with source_archive(data) as archive:
         entries = archive.getmembers()
         if len(entries) > 20000:
             raise InstallError("source archive has too many members")

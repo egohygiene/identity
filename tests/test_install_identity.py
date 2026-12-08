@@ -539,6 +539,23 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(install.InstallError):
             install.verify_source_archive(output.getvalue(), expected)
 
+    def test_malformed_or_truncated_source_tar_is_a_sanitized_install_error(self):
+        expected = {"file": {"mode": "100644", "objectId": hashlib.sha1(b"blob 6\0source").hexdigest()}}
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary)
+            for data in (b"", b"not a tar header", self.source_tar()[:514]):
+                with self.subTest(length=len(data)):
+                    with self.assertRaises(install.InstallError) as failure:
+                        install.verify_source_archive(data, expected)
+                    self.assertNotIn(str(destination), str(failure.exception))
+                    with self.assertRaises(install.InstallError):
+                        install.unpack_source(data, destination)
+                    self.assertEqual(list(destination.iterdir()), [])
+            # A valid empty tar has no payload to unpack, but cannot satisfy
+            # a nonempty pinned source tree.
+            with self.assertRaises(install.InstallError):
+                install.verify_source_archive(b"\0" * 10240, expected)
+
     def test_tracked_inventory_rejects_link_submodule_duplicate_and_unknown_object_shape(self):
         good = b"100644 blob " + b"a" * 40 + b"\tfile\0"
         self.assertEqual(install.source_inventory(good, 40)["file"]["objectId"], "a" * 40)
