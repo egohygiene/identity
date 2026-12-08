@@ -464,8 +464,10 @@ jobs:
 
       - name: Build validated Repository Intelligence from canonical ADRs
         id: intelligence
-        uses: egohygiene/relay/actions/repository-intelligence@5d27be5ce1599df883e31f14cd894eb18622c18c
+        uses: egohygiene/relay/actions/repository-intelligence@ae37eb55d30e26a6df590efc39a8edcfe579825a
         with:
+          identity-manifest: "assets/identity/.identity-manifest.json"
+          identity-model: "assets/identity/packages/renderer/brand-kit.view-model.json"
           collect-adrs: "true"
           collect-journey: "true"
           search-attribution: "true"

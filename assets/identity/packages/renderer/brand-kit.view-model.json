@@ -1,0 +1,476 @@
+{
+  "schema": "identity.brand-kit-view-model/v1",
+  "projectId": "identity",
+  "project": {
+    "displayName": "identity",
+    "repository": "https://github.com/egohygiene/identity",
+    "tagline": "project identity specification"
+  },
+  "release": {
+    "version": "1.0.0",
+    "profileVersion": "1.0.0",
+    "sourceDigest": "368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc",
+    "immutableId": "sha256:368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc",
+    "status": "generated"
+  },
+  "tokens": [
+    {
+      "path": "color.border",
+      "type": "color",
+      "value": {
+        "alpha": 0.42,
+        "colorSpace": "srgb",
+        "components": [
+          0.7373,
+          0.6627,
+          1
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.brand.primary",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.298,
+          1
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.brand.secondary",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.6588,
+          1
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.canvas",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.0392,
+          0.0392,
+          0.0549
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.surface",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.1059,
+          0.149
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.text.default",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.9373,
+          0.9137
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "color.text.muted",
+      "type": "color",
+      "value": {
+        "alpha": 1,
+        "colorSpace": "srgb",
+        "components": [
+          0.8039,
+          0.7294,
+          0.6039
+        ]
+      },
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "typography.body.family",
+      "type": "fontFamily",
+      "value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    },
+    {
+      "path": "typography.heading.family",
+      "type": "fontFamily",
+      "value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "sourceLayer": "identity-local",
+      "overrideReason": null,
+      "approval": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "horizontal-lockup",
+      "label": "Identity horizontal lockup",
+      "mediaType": "image/svg+xml",
+      "sha256": "5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed",
+      "altText": "identity wordmark with crystal-prism emblem and the tagline “brand kit generator”.",
+      "dimensions": "1200 × 400 SVG viewBox units",
+      "intendedUse": "Proposed explicit public selection of unchanged owner-selected source. The master retains its existing brand kit generator tagline; no new-tagline derivative is selected.",
+      "safeZone": null,
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 400\" role=\"img\" aria-labelledby=\"t\"><title id=\"t\">identity — brand kit generator</title><defs>\n<linearGradient id=\"crystal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f2efe9\"/><stop offset=\".32\" stop-color=\"#d4af6a\"/><stop offset=\".62\" stop-color=\"#bca9ff\"/><stop offset=\".82\" stop-color=\"#6a4cff\"/><stop offset=\"1\" stop-color=\"#6ea8ff\"/></linearGradient>\n<radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#f2efe9\" stop-opacity=\".9\"/><stop offset=\".25\" stop-color=\"#d4af6a\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#0a0a0e\" stop-opacity=\"0\"/></radialGradient>\n<filter id=\"blur\"><feGaussianBlur stdDeviation=\"8\"/></filter>\n</defs><circle cx=\"210\" cy=\"190\" r=\"105.4\" fill=\"url(#glow)\" opacity=\".55\"/><circle cx=\"210\" cy=\"190\" r=\"93.0\" fill=\"none\" stroke=\"#d4af6a\" stroke-width=\"0.992\" opacity=\".8\"/><circle cx=\"210\" cy=\"190\" r=\"77.5\" fill=\"none\" stroke=\"#cdbA9A\" stroke-width=\"0.62\" opacity=\".45\"/><line x1=\"101.5\" y1=\"190\" x2=\"318.5\" y2=\"190\" stroke=\"#d4af6a\" stroke-width=\"0.62\" opacity=\".55\"/><line x1=\"210\" y1=\"78.4\" x2=\"210\" y2=\"307.8\" stroke=\"#f2efe9\" stroke-width=\"0.9299999999999999\" opacity=\".75\"/><polygon points=\"210,131.1 231.7,159.0 231.7,221.0 210,248.9 188.3,221.0 188.3,159.0\" fill=\"url(#crystal)\" fill-opacity=\".72\" stroke=\"#f2efe9\" stroke-width=\"0.806\"/><polyline points=\"210,131.1 210,248.9\" fill=\"none\" stroke=\"#f2efe9\" stroke-width=\"1.302\" opacity=\".85\"/><polyline points=\"210,131.1 188.3,159.0 210,248.9\" fill=\"none\" stroke=\"#bca9ff\" stroke-width=\"0.496\" opacity=\".6\"/><polyline points=\"210,131.1 231.7,159.0 210,248.9\" fill=\"none\" stroke=\"#d4af6a\" stroke-width=\"0.496\" opacity=\".7\"/><circle cx=\"117.0\" cy=\"190\" r=\"2.48\" fill=\"#f2efe9\"/><circle cx=\"117.0\" cy=\"190\" r=\"6.2\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"303.0\" cy=\"190\" r=\"2.48\" fill=\"#f2efe9\"/><circle cx=\"303.0\" cy=\"190\" r=\"6.2\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"210\" cy=\"97.0\" r=\"2.48\" fill=\"#f2efe9\"/><circle cx=\"210\" cy=\"97.0\" r=\"6.2\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"210\" cy=\"283.0\" r=\"2.48\" fill=\"#f2efe9\"/><circle cx=\"210\" cy=\"283.0\" r=\"6.2\" fill=\"#d4af6a\" opacity=\".12\"/><ellipse cx=\"210\" cy=\"297.88\" rx=\"43.4\" ry=\"8.06\" fill=\"none\" stroke=\"#d4af6a\" opacity=\".45\"/><g fill=\"#f2efe9\" font-family=\"Inter,ui-sans-serif,system-ui,sans-serif\"><text x=\"425\" y=\"185\" font-size=\"96\" font-weight=\"300\" letter-spacing=\"18\">identity</text><text x=\"432\" y=\"245\" font-size=\"28\" fill=\"#d4af6a\" letter-spacing=\"10\">brand kit generator</text></g></svg>",
+      "availability": "generated-download",
+      "downloadPath": "brand/identity-horizontal-lockup.svg",
+      "license": {
+        "spdx": "LicenseRef-EgoHygiene-Identity-Logo-Use-1.0",
+        "status": "approved",
+        "attribution": "Ego Hygiene — Identity"
+      },
+      "origin": {
+        "creator": "ChatGPT under maintainer szmyty guidance",
+        "method": "generated",
+        "source": "https://github.com/egohygiene/identity/blob/ec8fce30c3c96c7781238eb0a8899d6f0cee0a40/docs/work/98/OWNER_ANSWERS_2026-11-22.md",
+        "capturedAt": "2026-11-22T06:37:28.122074+00:00"
+      },
+      "approval": "identity-horizontal-lockup-packet-20261207",
+      "usage": {
+        "safeZone": "Keep the complete SVG artboard uncropped. Leave clear space on every side equal to at least one eighth of the displayed artboard height (50 SVG units at the original 400-unit height).",
+        "minimumSize": "Recommended digital width: 600 CSS pixels for the complete lockup, retaining the existing tagline. At that width its 28-unit tagline is 14 CSS pixels high before font-specific metrics. Use the standalone emblem in narrower layouts; review smaller lockup instances in their actual context. This is not a legibility, contrast or WCAG guarantee and adds no condition to the logo-use permission.",
+        "restrictions": [
+          "Display/bundle to represent Identity, including icon-font use; do not imply endorsement or make the unchanged/confusingly similar mark another product's brand.",
+          "A genuinely distinct renamed derivative may represent another project under the selected logo-use policy."
+        ]
+      },
+      "kind": "wordmark",
+      "notes": "Proposed explicit public selection of unchanged owner-selected source. The master retains its existing brand kit generator tagline; no new-tagline derivative is selected."
+    },
+    {
+      "id": "mark",
+      "label": "Identity emblem",
+      "mediaType": "image/svg+xml",
+      "sha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "altText": "Identity emblem: a vertical crystal prism surrounded by gold orbital rings.",
+      "dimensions": "512 × 512 SVG viewBox units",
+      "intendedUse": "Proposed explicit public selection of unchanged owner-selected source. No small-icon redesign is introduced.",
+      "safeZone": null,
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" role=\"img\" aria-labelledby=\"t\"><title id=\"t\">identity crystal prism emblem</title><defs>\n<linearGradient id=\"crystal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f2efe9\"/><stop offset=\".32\" stop-color=\"#d4af6a\"/><stop offset=\".62\" stop-color=\"#bca9ff\"/><stop offset=\".82\" stop-color=\"#6a4cff\"/><stop offset=\"1\" stop-color=\"#6ea8ff\"/></linearGradient>\n<radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#f2efe9\" stop-opacity=\".9\"/><stop offset=\".25\" stop-color=\"#d4af6a\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#0a0a0e\" stop-opacity=\"0\"/></radialGradient>\n<filter id=\"blur\"><feGaussianBlur stdDeviation=\"8\"/></filter>\n</defs><circle cx=\"256\" cy=\"246\" r=\"156.4\" fill=\"url(#glow)\" opacity=\".55\"/><circle cx=\"256\" cy=\"246\" r=\"138.0\" fill=\"none\" stroke=\"#d4af6a\" stroke-width=\"1.4720000000000002\" opacity=\".8\"/><circle cx=\"256\" cy=\"246\" r=\"115.0\" fill=\"none\" stroke=\"#cdbA9A\" stroke-width=\"0.92\" opacity=\".45\"/><line x1=\"95.0\" y1=\"246\" x2=\"417.0\" y2=\"246\" stroke=\"#d4af6a\" stroke-width=\"0.92\" opacity=\".55\"/><line x1=\"256\" y1=\"80.4\" x2=\"256\" y2=\"420.8\" stroke=\"#f2efe9\" stroke-width=\"1.3800000000000001\" opacity=\".75\"/><polygon points=\"256,158.6 288.2,200.0 288.2,292.0 256,333.4 223.8,292.0 223.8,200.0\" fill=\"url(#crystal)\" fill-opacity=\".72\" stroke=\"#f2efe9\" stroke-width=\"1.1960000000000002\"/><polyline points=\"256,158.6 256,333.4\" fill=\"none\" stroke=\"#f2efe9\" stroke-width=\"1.9320000000000002\" opacity=\".85\"/><polyline points=\"256,158.6 223.8,200.0 256,333.4\" fill=\"none\" stroke=\"#bca9ff\" stroke-width=\"0.7360000000000001\" opacity=\".6\"/><polyline points=\"256,158.6 288.2,200.0 256,333.4\" fill=\"none\" stroke=\"#d4af6a\" stroke-width=\"0.7360000000000001\" opacity=\".7\"/><circle cx=\"118.0\" cy=\"246\" r=\"3.68\" fill=\"#f2efe9\"/><circle cx=\"118.0\" cy=\"246\" r=\"9.200000000000001\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"394.0\" cy=\"246\" r=\"3.68\" fill=\"#f2efe9\"/><circle cx=\"394.0\" cy=\"246\" r=\"9.200000000000001\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"256\" cy=\"108.0\" r=\"3.68\" fill=\"#f2efe9\"/><circle cx=\"256\" cy=\"108.0\" r=\"9.200000000000001\" fill=\"#d4af6a\" opacity=\".12\"/><circle cx=\"256\" cy=\"384.0\" r=\"3.68\" fill=\"#f2efe9\"/><circle cx=\"256\" cy=\"384.0\" r=\"9.200000000000001\" fill=\"#d4af6a\" opacity=\".12\"/><ellipse cx=\"256\" cy=\"406.08\" rx=\"64.4\" ry=\"11.96\" fill=\"none\" stroke=\"#d4af6a\" opacity=\".45\"/></svg>",
+      "availability": "generated-download",
+      "downloadPath": "brand/mark.svg",
+      "license": {
+        "spdx": "LicenseRef-EgoHygiene-Identity-Logo-Use-1.0",
+        "status": "approved",
+        "attribution": "Ego Hygiene — Identity"
+      },
+      "origin": {
+        "creator": "ChatGPT under maintainer szmyty guidance",
+        "method": "generated",
+        "source": "https://github.com/egohygiene/identity/blob/ec8fce30c3c96c7781238eb0a8899d6f0cee0a40/docs/work/98/OWNER_ANSWERS_2026-11-22.md",
+        "capturedAt": "2026-11-22T06:37:28.122074+00:00"
+      },
+      "approval": "identity-mark-packet-20261207",
+      "usage": {
+        "safeZone": "Keep the complete SVG artboard uncropped. Leave clear space on every side equal to at least one eighth of the displayed artboard height (64 SVG units at the original 512-unit height).",
+        "minimumSize": "Recommended digital width: 64 CSS pixels for the full-detail emblem. Review smaller instances in their actual context or select a separately reviewed small-icon variant. This display guidance adds no condition to the logo-use permission.",
+        "restrictions": [
+          "Display/bundle to represent Identity, including icon-font use; do not imply endorsement or make the unchanged/confusingly similar mark another product's brand.",
+          "A genuinely distinct renamed derivative may represent another project under the selected logo-use policy."
+        ]
+      },
+      "kind": "mark",
+      "notes": "Proposed explicit public selection of unchanged owner-selected source. No small-icon redesign is introduced."
+    }
+  ],
+  "guidance": {
+    "voice": {
+      "status": "not-declared",
+      "canonical": true,
+      "value": null
+    },
+    "usage": {
+      "status": "declared",
+      "canonical": true,
+      "value": {
+        "$schema": "https://egohygiene.github.io/identity/contracts/v1/usage.schema.json",
+        "accessibility": {
+          "governance": {
+            "approval": "identity-accessibility-packet-20261207",
+            "provenance": {
+              "capturedAt": "2026-11-22T18:16:38.809093+00:00",
+              "method": "handoff-candidate",
+              "source": "Assistant-authored source-assembly proposal based on unchanged Identity SVGs and existing logo-use policy at 75ca39f3fc7e5e9e0b5578af58c966cd2590a652"
+            },
+            "state": "approved",
+            "subject": "usage:identity-accessibility",
+            "visibility": "public"
+          },
+          "rules": [
+            "Use the exact reviewed descriptor for a standalone meaningful logo.",
+            "Avoid repeating a logo description when an adjacent accessible label already identifies the same link.",
+            "The supplied strings and recommended sizes do not establish contrast, legibility or WCAG conformance."
+          ],
+          "summary": "Use a contextual accessible name for meaningful Identity branding and preserve actual displayed text."
+        },
+        "assets": [
+          {
+            "availability": "public",
+            "downloadName": "identity-emblem.svg",
+            "governance": {
+              "approval": "identity-mark-packet-20261207",
+              "provenance": {
+                "capturedAt": "2026-11-22T18:16:38.809093+00:00",
+                "method": "handoff-candidate",
+                "source": "Assistant-authored source-assembly proposal based on unchanged Identity SVGs and existing logo-use policy at 75ca39f3fc7e5e9e0b5578af58c966cd2590a652"
+              },
+              "state": "approved",
+              "subject": "mark",
+              "visibility": "public"
+            },
+            "id": "mark",
+            "kind": "mark",
+            "label": "Identity emblem",
+            "notes": "Proposed explicit public selection of unchanged owner-selected source. No small-icon redesign is introduced.",
+            "path": ".identity/sources/emblem.svg",
+            "replacement": null,
+            "status": "active"
+          },
+          {
+            "availability": "public",
+            "downloadName": "identity-horizontal-lockup.svg",
+            "governance": {
+              "approval": "identity-horizontal-lockup-packet-20261207",
+              "provenance": {
+                "capturedAt": "2026-11-22T18:16:38.809093+00:00",
+                "method": "handoff-candidate",
+                "source": "Assistant-authored source-assembly proposal based on unchanged Identity SVGs and existing logo-use policy at 75ca39f3fc7e5e9e0b5578af58c966cd2590a652"
+              },
+              "state": "approved",
+              "subject": "horizontal-lockup",
+              "visibility": "public"
+            },
+            "id": "horizontal-lockup",
+            "kind": "wordmark",
+            "label": "Identity horizontal lockup",
+            "notes": "Proposed explicit public selection of unchanged owner-selected source. The master retains its existing brand kit generator tagline; no new-tagline derivative is selected.",
+            "path": ".identity/sources/lockup-horizontal.svg",
+            "replacement": null,
+            "status": "active"
+          }
+        ],
+        "legal": {
+          "attribution": "Ego Hygiene — Identity. Retain the scoped logo-use policy with redistributed covered artwork.",
+          "copyright": "The owner reports ChatGPT-assisted origin; exact reference/generation lineage remains unidentified. The scoped permission applies to rights Ego Hygiene can grant and asserts no exclusive copyright in all AI output.",
+          "governance": {
+            "approval": "identity-logo-permission-packet-20261207",
+            "provenance": {
+              "capturedAt": "2026-11-22T18:16:38.809093+00:00",
+              "method": "handoff-candidate",
+              "source": "Assistant-authored source-assembly proposal based on unchanged Identity SVGs and existing logo-use policy at 75ca39f3fc7e5e9e0b5578af58c966cd2590a652"
+            },
+            "state": "approved",
+            "subject": "usage:identity-logo-permission",
+            "visibility": "public"
+          },
+          "thirdPartyLicenses": [],
+          "trademark": "Use the covered artwork for truthful Identity identification and integration; do not imply an endorsement or use unchanged/confusingly similar marks as another product brand."
+        },
+        "schema": "identity.usage/v1",
+        "sections": [
+          {
+            "description": "Proposed guidance for the exact selected emblem and horizontal lockup.",
+            "id": "marks",
+            "rules": [
+              {
+                "category": "mark",
+                "contexts": [
+                  "documentation",
+                  "project-ui"
+                ],
+                "details": [
+                  "Keep the complete SVG artboard uncropped. Leave clear space on every side equal to at least one eighth of the displayed artboard height (64 SVG units at the original 512-unit height).",
+                  "Recommended digital width: 64 CSS pixels for the full-detail emblem. Review smaller instances in their actual context or select a separately reviewed small-icon variant. This display guidance adds no condition to the logo-use permission.",
+                  "Keep the complete SVG artboard uncropped. Leave clear space on every side equal to at least one eighth of the displayed artboard height (50 SVG units at the original 400-unit height).",
+                  "Recommended digital width: 600 CSS pixels for the complete lockup, retaining the existing tagline. At that width its 28-unit tagline is 14 CSS pixels high before font-specific metrics. Use the standalone emblem in narrower layouts; review smaller lockup instances in their actual context. This is not a legibility, contrast or WCAG guarantee and adds no condition to the logo-use permission."
+                ],
+                "governance": {
+                  "approval": "identity-usage-marks-packet-20261207",
+                  "provenance": {
+                    "capturedAt": "2026-11-22T18:16:38.809093+00:00",
+                    "method": "handoff-candidate",
+                    "source": "Assistant-authored source-assembly proposal based on unchanged Identity SVGs and existing logo-use policy at 75ca39f3fc7e5e9e0b5578af58c966cd2590a652"
+                  },
+                  "state": "approved",
+                  "subject": "usage:identity-marks",
+                  "visibility": "public"
+                },
+                "id": "preserve-selected-masters",
+                "instruction": "Keep the selected SVG artboards intact; use the proposed clear-space and digital-size guidance for the matching master.",
+                "kind": "do",
+                "rationale": "Preserve the reviewed artwork and make any new layout guidance explicit."
+              }
+            ],
+            "title": "Identity marks"
+          }
+        ]
+      }
+    }
+  },
+  "support": {
+    "motion": {
+      "status": "not-declared"
+    },
+    "imagery": {
+      "status": "not-declared"
+    },
+    "mascot": {
+      "status": "not-declared"
+    }
+  },
+  "packages": [
+    {
+      "id": "design-tokens",
+      "label": "Design tokens",
+      "path": "packages/tokens/tokens.json",
+      "mediaType": "application/json",
+      "intendedUse": "DTCG-compatible semantic token projection."
+    },
+    {
+      "id": "public-metadata",
+      "label": "Public metadata",
+      "path": "packages/metadata/metadata.json",
+      "mediaType": "application/json",
+      "intendedUse": "Project metadata for public integrations."
+    },
+    {
+      "id": "guidance",
+      "label": "Voice and usage guidance",
+      "path": "packages/guidance/README.md",
+      "mediaType": "text/markdown",
+      "intendedUse": "Human-readable projection of canonical guidance."
+    }
+  ],
+  "downloads": [
+    {
+      "id": "core-source-horizontal-lockup",
+      "label": "Core Source Horizontal Lockup",
+      "path": "brand/identity-horizontal-lockup.svg",
+      "mediaType": "image/svg+xml",
+      "profile": "core",
+      "sourceAssetId": "horizontal-lockup",
+      "sourceSha256": "5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed",
+      "dimensions": "1200 × 400 SVG viewBox units"
+    },
+    {
+      "id": "core-mark-svg",
+      "label": "Core Mark Svg",
+      "path": "brand/mark.svg",
+      "mediaType": "image/svg+xml",
+      "profile": "core",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "512 × 512 SVG viewBox units"
+    },
+    {
+      "id": "pwa-icon-192",
+      "label": "Pwa Icon 192",
+      "path": "pwa/icon-192.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "192 × 192 pixels"
+    },
+    {
+      "id": "pwa-icon-512",
+      "label": "Pwa Icon 512",
+      "path": "pwa/icon-512.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "512 × 512 pixels"
+    },
+    {
+      "id": "pwa-maskable-512",
+      "label": "Pwa Maskable 512",
+      "path": "pwa/icon-maskable-512.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "512 × 512 pixels"
+    },
+    {
+      "id": "web-favicon-32",
+      "label": "Web Favicon 32",
+      "path": "web/favicon-32.png",
+      "mediaType": "image/png",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "32 × 32 pixels"
+    },
+    {
+      "id": "web-favicon-64",
+      "label": "Web Favicon 64",
+      "path": "web/favicon-64.png",
+      "mediaType": "image/png",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "64 × 64 pixels"
+    },
+    {
+      "id": "web-favicon-svg",
+      "label": "Web Favicon Svg",
+      "path": "web/favicon.svg",
+      "mediaType": "image/svg+xml",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "dimensions": "512 × 512 SVG viewBox units"
+    }
+  ]
+}

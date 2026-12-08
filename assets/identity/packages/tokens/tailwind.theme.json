@@ -1,0 +1,28 @@
+{
+  "schema": "identity.tailwind-theme/v1",
+  "theme": {
+    "extend": {
+      "colors": {
+        "border": "rgba(188, 169, 255, 0.420)",
+        "brand-primary": "#6a4cff",
+        "brand-secondary": "#6ea8ff",
+        "canvas": "#0a0a0e",
+        "surface": "#1e1b26",
+        "text-default": "#f2efe9",
+        "text-muted": "#cdba9a"
+      },
+      "fontFamily": {
+        "body": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "heading": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+}

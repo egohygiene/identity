@@ -1,0 +1,478 @@
+{
+  "schema": "identity.compiler-manifest/v1",
+  "projectId": "identity",
+  "sourceDigest": "368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc",
+  "planDigest": "ef01230676df4d855388916bcc3465c07b6b921e5da9af0b76f488eadd1d7886",
+  "outputs": [
+    {
+      "targetId": "core-source-horizontal-lockup",
+      "profile": "core",
+      "path": "assets/identity/brand/identity-horizontal-lockup.svg",
+      "mediaType": "image/svg+xml",
+      "adapterId": "identity-source-svg",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "55727d653e550b50b77a55dd01b675551ea49d6e1601623e98e5463344fa7554",
+      "sha256": "5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed",
+      "bytes": 2531
+    },
+    {
+      "targetId": "core-mark-svg",
+      "profile": "core",
+      "path": "assets/identity/brand/mark.svg",
+      "mediaType": "image/svg+xml",
+      "adapterId": "identity-source-svg",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "5d0329271a43e3e0f0763ecfc9b0c4d530979ecde6e636d91c9edaffe438661e",
+      "sha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "bytes": 2387
+    },
+    {
+      "targetId": "guidance-markdown",
+      "profile": "metadata",
+      "path": "assets/identity/packages/guidance/README.md",
+      "mediaType": "text/markdown",
+      "adapterId": "identity-guidance",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "2b712fb6ea2380203f3462b99f0e24cbb566f009b3e0290c7e9969df3bd7488e",
+      "sha256": "d95c7dcfa39d99d526fde43cffe4412a5c0f5822a2059b64788d56fc3a20c99f",
+      "bytes": 6551
+    },
+    {
+      "targetId": "guidance-json",
+      "profile": "metadata",
+      "path": "assets/identity/packages/guidance/voice-and-usage.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-guidance",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "3917d14838d0b132b53ea31c6c845086c180c626308caf742ab6053457152752",
+      "sha256": "d87b9125d9f4c3e3d5aca31fa8f0a75efd7bbd26e0133409e5db3c1145e45df2",
+      "bytes": 6783
+    },
+    {
+      "targetId": "metadata-json",
+      "profile": "metadata",
+      "path": "assets/identity/packages/metadata/metadata.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-metadata",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "834a1f101bb8c66ccaa311ba962541a8414a1e02724c512dff6131465017c02b",
+      "sha256": "5bf7e6fa7ffd39e1e011aceaa31b6ad1362549e7dcebc96bde88a79c43e519a4",
+      "bytes": 223
+    },
+    {
+      "targetId": "metadata-open-graph",
+      "profile": "metadata",
+      "path": "assets/identity/packages/metadata/open-graph.html",
+      "mediaType": "text/html",
+      "adapterId": "identity-metadata",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "309fe926e093a1e8eb920b210126f6d787d35922311c4b062c0c1c895b7d44e3",
+      "sha256": "9e519ea83008be8ccd714b2315ff9759487ff11789574211f8639b43ce97079c",
+      "bytes": 226
+    },
+    {
+      "targetId": "metadata-package-json",
+      "profile": "metadata",
+      "path": "assets/identity/packages/metadata/package.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-metadata",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "803fb8572bdd73b6c713f4a8f2647add70ebe26d089e79642e3f6b2e0c9e5806",
+      "sha256": "5d1f5a5db300379fa7fafe7845311b1d5796f0bffb083ed6a44cd3cc51dd528f",
+      "bytes": 342
+    },
+    {
+      "targetId": "reference-renderer-view-model",
+      "profile": "renderer",
+      "path": "assets/identity/packages/renderer/brand-kit.view-model.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-reference-renderer-model",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "8bcbe12afe39a0a5763256109f6593da78197facfb7b8c09247e837020342d5c",
+      "sha256": "e94b3f9c469bc690d15f81bedad0a85a4ebc3d413b65c5afa8cb941aba5d226e",
+      "bytes": 24320
+    },
+    {
+      "targetId": "tokens-package-json",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/package.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "81095c105b16223ce43ff73a592e9005c937ee2201d10cd74014f7430e64c922",
+      "sha256": "d37c7947f8662c1c970b03d2bdfb05e5e4a629f2c9156edee0bf217d1ec27843",
+      "bytes": 414
+    },
+    {
+      "targetId": "tokens-tailwind-theme",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/tailwind.theme.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "df08be62a6855b95dc3f85c2668810472b79e883b90b348fe6d561e85d2e3522",
+      "sha256": "3cf85eafdb75b6616df368d9b8c80ed19e7366c13c222bb112cf02e6957ceba1",
+      "bytes": 580
+    },
+    {
+      "targetId": "tokens-css",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/tokens.css",
+      "mediaType": "text/css",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "2cc8af2bdc4929534c25be87bd6f0b793c77b2c732680ba5db1865a0da410608",
+      "sha256": "b8c2eef1c013f92f216ef9bc019f56ed594e090850269e12016fdf80705bd3f9",
+      "bytes": 498
+    },
+    {
+      "targetId": "tokens-typescript",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/tokens.d.ts",
+      "mediaType": "text/plain",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "b2a3f2392b85473c0a2b1953fbd2f53ea8a85eb8eda76b2559c83d8166c8deb7",
+      "sha256": "745b70a311d3d723bdbab760f66ec6dc00ecfc2a1298104bde7c28dbe24c9c6e",
+      "bytes": 382
+    },
+    {
+      "targetId": "tokens-javascript",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/tokens.js",
+      "mediaType": "text/javascript",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "e3cf43c6913e8b9f31203bbdb0f82b7dfc233e496945f759ad179d639f0cc154",
+      "sha256": "8e59afe0886cc6bf85d70f5d3683d838aa32f50eb4023f83ba8b9f4c58d61b01",
+      "bytes": 1231
+    },
+    {
+      "targetId": "tokens-dtcg-json",
+      "profile": "tokens",
+      "path": "assets/identity/packages/tokens/tokens.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-tokens",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "e76461639af925a2e4772044d79e643ada660a9962434b72c4448896f9448d15",
+      "sha256": "7a582e762572b02be90094164af2b20c00271231a0b07a69e6602b2012ac26e9",
+      "bytes": 4155
+    },
+    {
+      "targetId": "pwa-icon-192",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-192.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "d8f76d379b721700a332d34dd36cae6d3665d2e1b64c1c719a2f393a2ebfd560",
+      "sha256": "8cf087ef6f574c8df931a360c60e246b964c7243878e7934b4b77eb7e57dc1f7",
+      "bytes": 17202
+    },
+    {
+      "targetId": "pwa-icon-512",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-512.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "17bd093be1997bfec18b5e74e5dd15e443147771c8c6b9900310250c109685e7",
+      "sha256": "ff9d75358c584f02720a3f795e51c0e39d47ecca429211ad115ba00268b11acc",
+      "bytes": 54762
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-maskable-512.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "49df1c53d611d09e0a49f788f433dbc7c64a35990487fb882f00213818b899a1",
+      "sha256": "66ee6217a11d1fe8c1b0a4d08aba1f93402d94abe67145c95b3282ddb9c0e45f",
+      "bytes": 25719
+    },
+    {
+      "targetId": "pwa-manifest-icons",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/manifest-icons.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-metadata",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "8be24dcbf77690a7dadb7f472bef959b7c980915a93f7e5da8d9766615d1692b",
+      "sha256": "badc8d57c723fe34a0489bda0251b569739f06b7e7806b9584edbb606d0ff2a0",
+      "bytes": 446
+    },
+    {
+      "targetId": "web-favicon-32",
+      "profile": "web",
+      "path": "assets/identity/web/favicon-32.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "723828c5c1b1f6defb5a454dc08552875c0bd7cd297ea220cb07129c4c342895",
+      "sha256": "e18ce82581f215aec51cafeec0c23fe8ef391e4c8de9febfb78869f8f0b60bb3",
+      "bytes": 1068
+    },
+    {
+      "targetId": "web-favicon-64",
+      "profile": "web",
+      "path": "assets/identity/web/favicon-64.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "35aa0ea2a24b13e2742da2dfb5c92febdb75f3a2c73e3b78a3ba429f09dc8188",
+      "sha256": "913414fab92cee292e377e97f21ae93bfe6a8e379a7ec34cc139360fce257f12",
+      "bytes": 3356
+    },
+    {
+      "targetId": "web-favicon-svg",
+      "profile": "web",
+      "path": "assets/identity/web/favicon.svg",
+      "mediaType": "image/svg+xml",
+      "adapterId": "identity-source-svg",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "40f21ce43fad19a4d6896b49704f2656641551d5ba0a309e6eae5b1bb6b93e50",
+      "sha256": "20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c",
+      "bytes": 2387
+    }
+  ],
+  "adapters": [
+    {
+      "id": "identity-guidance",
+      "version": "1.0.0",
+      "kind": "token-transformer",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "markdown",
+        "usage",
+        "voice"
+      ]
+    },
+    {
+      "id": "identity-metadata",
+      "version": "1.0.0",
+      "kind": "metadata",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "open-graph",
+        "public-metadata",
+        "web-app-manifest"
+      ]
+    },
+    {
+      "id": "identity-raster",
+      "version": "1.0.0",
+      "kind": "raster-renderer",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "favicon",
+        "github-preview",
+        "maskable",
+        "png",
+        "social-card"
+      ]
+    },
+    {
+      "id": "identity-reference-renderer-model",
+      "version": "1.0.0",
+      "kind": "metadata",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "brand-kit-view-model",
+        "static-renderer-input"
+      ]
+    },
+    {
+      "id": "identity-source-svg",
+      "version": "1.0.0",
+      "kind": "vector-renderer",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "approved-svg",
+        "source-digest"
+      ]
+    },
+    {
+      "id": "identity-tokens",
+      "version": "1.0.0",
+      "kind": "token-transformer",
+      "compilerApiMajor": 1,
+      "deterministic": true,
+      "offline": true,
+      "capabilities": [
+        "css",
+        "document-css",
+        "dtcg",
+        "javascript",
+        "tailwind",
+        "typescript"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "targetId": "core-mark-svg",
+      "adapterId": "identity-source-svg",
+      "check": "source-digest",
+      "status": "verified",
+      "message": "generated SVG is byte-identical to the approved canonical source"
+    },
+    {
+      "targetId": "core-source-horizontal-lockup",
+      "adapterId": "identity-source-svg",
+      "check": "source-digest",
+      "status": "verified",
+      "message": "generated SVG is byte-identical to the approved canonical source"
+    },
+    {
+      "targetId": "guidance-json",
+      "adapterId": "identity-guidance",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-guidance projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "guidance-markdown",
+      "adapterId": "identity-guidance",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-guidance projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "metadata-json",
+      "adapterId": "identity-metadata",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "metadata-open-graph",
+      "adapterId": "identity-metadata",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "metadata-package-json",
+      "adapterId": "identity-metadata",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "pwa-icon-192",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 192x192"
+    },
+    {
+      "targetId": "pwa-icon-512",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 512x512"
+    },
+    {
+      "targetId": "pwa-manifest-icons",
+      "adapterId": "identity-metadata",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 512x512"
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "adapterId": "identity-raster",
+      "check": "maskable-safe-zone",
+      "status": "verified",
+      "message": "approved mark is constrained to 54% of the icon bounds so its bounding square remains inside the Web App Manifest central safe circle"
+    },
+    {
+      "targetId": "reference-renderer-view-model",
+      "adapterId": "identity-reference-renderer-model",
+      "check": "immutable-view-model",
+      "status": "verified",
+      "message": "renderer input conforms to identity.brand-kit-view-model/v1 and source digest 368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc"
+    },
+    {
+      "targetId": "tokens-css",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "tokens-dtcg-json",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "tokens-javascript",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "tokens-package-json",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "tokens-tailwind-theme",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "tokens-typescript",
+      "adapterId": "identity-tokens",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "web-favicon-32",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 32x32"
+    },
+    {
+      "targetId": "web-favicon-64",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 64x64"
+    },
+    {
+      "targetId": "web-favicon-svg",
+      "adapterId": "identity-source-svg",
+      "check": "source-digest",
+      "status": "verified",
+      "message": "generated SVG is byte-identical to the approved canonical source"
+    }
+  ]
+}
