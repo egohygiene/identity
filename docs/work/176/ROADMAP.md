@@ -5,8 +5,14 @@ It adds no new policy, source approval, platform promise or publication action.
 The baseline is `d837acae77943019694944f65a53ee92a5884b70`; #70 and its completed children stay closed.
 #176 owns the audit/repair roadmap, #98 owns actual self-source and release/adoption acceptance, and #116 reconciles last.
 
-The managed runtime failed startup. All new installer, doctor/self-test, source and token repairs are **draft source with unexecuted tests** until their exact integrated candidate is checked.
-December6's actual engineering evidence remains valid for its original source; it is not a pass for the new files.
+The original December7 audit preparation encountered a managed-runtime startup
+failure; its then-unexecuted observations remain historical. The
+[December8 UTC adoption rehearsal](ADOPTION_REHEARSAL_2026-12-08.md) now records
+actual current Linux execution: five real consumer lifecycle proofs, current
+doctor/self-test and focused installer controls. It also repairs one reproduced
+source-archive error boundary. This is a bounded M1/adoption continuation, not
+the full M2/M3/native Mac/release gate. December6's evidence remains bound to
+its original source; no old pass is transferred to these new files.
 
 ## One home for every finding
 

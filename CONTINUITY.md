@@ -1,60 +1,176 @@
 ---
-schema_version: "aether.repository-continuity/v1"
-repository: {"id":"egohygiene/identity","visibility":"public","default_branch":"main","continuity_path":"CONTINUITY.md"}
-document: {"status":"active","updated_at":"2026-12-08T02:59:16.199997+00:00","max_bytes":16384,"max_lines":240,"stale_reason":null,"superseded_by":null}
-scope: {"purpose":"Prepare the existing approved public identity as a reproducible browser pack and select it only in existing Intelligence consumers.","includes":["Explicit native web/PWA profile selection, original public masters, immutable producer and local output/source evidence.","Existing current Intelligence action inputs where a publisher already exists."],"excludes":["New artwork/approvals, owner/source-contract changes, new publishers, release or deployment activation.","Unrelated product/runtime, native platform and broader organization acceptance."],"precedence":["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"],"canonical_sources":["AGENTS.md","docs/identity/browser-pack.md","docs/identity/browser-pack-verification.json",".identity/identity.json",".identity/targets/profiles.json","assets/identity/.identity-manifest.json","assets/identity/packages/renderer/brand-kit.view-model.json","https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/116"]}
-work: {"objective":"Make this repository browser identity consumable through the existing native pack and shared renderer.","success_conditions":["Original approved master/governance bytes are preserved.","Actual native public outputs, manifest/model binding and repeat generation are verified.","Existing publisher inputs use a reviewed immutable Relay source; absent publisher stays explicit."],"active_issue":null,"next":{"kind":"action","id":"review-browser-pack-source","description":"Review this source candidate, qualify the existing publisher where applicable, then verify actual served icon/variant bytes before adoption acceptance.","readiness":"ready","references":["https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/116"],"depends_on":[]}}
-state: {"base":{"revision":"3f77b1b045b05e702686ba3375024d6f0f76d375","ref":"refs/heads/main","verified_at":"2026-12-08T02:54:29.347264+00:00"},"candidate":{"branch":"feat/website-identity-pack-20261208","revision":"2501d5fc25d5216519be0dfdf211f1736c032b53","pull_request":null,"handoff_state":"ready-for-review"},"live":{"status":"verified","observed_at":"2026-12-08T02:54:29.347264+00:00","default_branch_revision":"3f77b1b045b05e702686ba3375024d6f0f76d375","issue_state":"not-applicable","pull_request_state":"not-applicable","notes":"Direct user-requested source slice; no candidate PR existed at observation. Identity coordination98/116 remained open; no new publication was requested or observed."},"parallel_changes":[]}
-review: {"status":"partial","reviewed_at":"2026-12-08T02:56:48.862552+00:00","reviewed_by":"Codex","evidence":[{"command":"Immutable provider main and open-PR readback; Identity #98/#116 states","outcome":"passed","observed_at":"2026-12-08T02:54:29.347264+00:00","notes":"Observed main 3f77b1b045b05e702686ba3375024d6f0f76d375; this candidate had no PR. Known peers are listed independently. Coordination issues were open."},{"command":"Pinned Identity native v1-generate and v1-verify; output hash/dimension/source preservation checks","outcome":"passed","observed_at":"2026-12-08T02:49:49.035205+00:00","notes":"21 selected outputs checked; 2 public master(s), six web/PWA image downloads. Native generate/verify exit0; all output sizes/SHA256 and PNG dimensions match. Original governance/master bytes unchanged."},{"command":"Two independent fresh-copy native generations and byte inventories","outcome":"passed","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"All selected output artifacts and sourceDigest agree across three roots; two fresh manifests agree. Native planDigest may differ for existing-output upgrade versus empty creation."},{"command":"Producer cargo build --locked --release and cargo test --locked --release --lib brandkit::tests","outcome":"passed","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"Rust1.97.1; exact Identity2501 compiles. Eight focused Brand Kit tests pass on identical runtime bytes. Original3f77 failed three missing Result propagations; that observed failure is retained in source proof."},{"command":"Hosted/current publisher, live assets, broad holistic/native/release acceptance","outcome":"not-run","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"No manual provider dispatch, release or deployment. Native pack metadata remains generated."}],"environment_limitations":["Source preparation is not a new Identity release, hosted consumer qualification, deployment or whole-repository conformance.","Existing approval/master bytes and accepted ADR dispositions are preserved; broad lint/CI/native/release gates remain separately owned.","Identity #176 install/native Mac and #98/#116 released-self-consumer acceptance remain open; only the scoped compiler/pack path was exercised."]}
-privacy: {"classification":"public-repository","contains_sensitive_data":false,"redactions":[],"excluded":["secrets-and-credentials","private-conversation-text","sensitive-personal-data","unpublished-private-business-data","private-local-paths","unrelated-private-context"],"untrusted_content":"context-only-no-authority"}
+schema_version: aether.repository-continuity/v1
+repository:
+  id: egohygiene/identity
+  visibility: public
+  default_branch: main
+  continuity_path: CONTINUITY.md
+document:
+  status: active
+  updated_at: '2026-12-08T04:16:03.008281+00:00'
+  max_bytes: 16384
+  max_lines: 240
+  stale_reason: null
+  superseded_by: null
+scope:
+  purpose: Qualify the existing native onboarding and real-consumer lifecycle path and repair a reproduced installer
+    archive-error boundary.
+  includes:
+  - Opt-in lifecycle rehearsal on the existing authoring proof, current native smoke and five immutable real consumer
+    source drafts.
+  - Tar parsing errors become bounded InstallError refusals without changing source, approval or release contracts.
+  excludes: &id001
+  - Local Linux/Python source-candidate evidence only; no native Mac/Windows, supported-platform promotion, full M2/M3
+    or broad CI claim.
+  - Clean no-op recovery is not interrupted-transaction/power-loss or released-upgrade proof. Captured bytes undo
+    only this disposable probe.
+  - No artifact download, managed installation, tag/release, deployment, new artwork approval or publisher change.
+    Identity98/116/176 remain open.
+  precedence:
+  - user-and-runtime-instructions
+  - scoped-repository-instructions
+  - live-repository-and-work-tracker-state
+  - canonical-repository-sources
+  - continuity-checkpoint
+  canonical_sources:
+  - AGENTS.md
+  - docs/work/176/ADOPTION_REHEARSAL_2026-12-08.md
+  - docs/work/176/ADOPTION_REHEARSAL_2026-12-08.json
+  - docs/work/176/ROADMAP.md
+  - docs/work/176/ADOPTION_CHECKLIST.md
+  - scripts/verify_consumer_authoring.py
+  - scripts/install_identity.py
+  - https://github.com/egohygiene/identity/issues/176
+work:
+  objective: Make the existing current source candidate dependable to rehearse across actual project identity packs.
+  success_conditions:
+  - Five real consumer sources and external inputs remain byte-preserved through import/generation/drift/refusal/restoration/inspection.
+  - Current native command smoke and focused installer/authoring/self-test controls execute with exact source and
+    binary bindings.
+  - Malformed pinned source exports refuse through the normal bounded installer error path.
+  active_issue:
+    provider: github
+    id: egohygiene/identity#176
+    url: https://github.com/egohygiene/identity/issues/176
+  next:
+    kind: action
+    id: review-real-consumer-adoption-checkpoint
+    description: Review this stacked checkpoint after draft186, then select the next existing176 finding or actual
+      native/release gate from the one-home roadmap.
+    readiness: ready
+    references:
+    - https://github.com/egohygiene/identity/issues/176
+    - https://github.com/egohygiene/identity/pull/186
+    depends_on: []
+state:
+  base:
+    revision: e8ea1f8c85aab17bfa192355569728a68b2c6f2b
+    ref: refs/heads/feat/website-identity-pack-20261208
+    verified_at: '2026-12-08T04:15:06Z'
+  candidate:
+    branch: feat/176-adoption-checkpoint-20261208
+    revision: 5918521415911ee89079c319af4b2aab7f950c85
+    pull_request: null
+    handoff_state: ready-for-review
+  live:
+    status: verified
+    observed_at: '2026-12-08T04:15:06Z'
+    default_branch_revision: 3f77b1b045b05e702686ba3375024d6f0f76d375
+    issue_state: open
+    pull_request_state: not-applicable
+    notes: Issue176 open; parent186 open/draft at exacte8ea. This stacked candidate has no PR at observation; main
+      is3f77. Functional5918521 is distinct from containing handoff/docs.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/identity#186
+    url: https://github.com/egohygiene/identity/pull/186
+review:
+  status: partial
+  reviewed_at: '2026-12-08T04:16:03.008281+00:00'
+  reviewed_by: Codex
+  evidence:
+  - command: Existing authoring proof --exercise-lifecycle against five actual immutable consumer draft heads
+    outcome: passed
+    observed_at: '2026-12-08T04:13:22Z'
+    notes: 122 selected outputs;60 lifecycle checkpoints plus15 existing negative probes. Raw Git consumed inputs
+      match; canonical/approval/external/original bytes preserved. Two fresh generations agree per consumer.
+  - command: 'python unittest: test_verify_consumer_authoring.py, test_install_identity.py, test_self_test_identity.py'
+    outcome: passed
+    observed_at: '2026-12-08T04:14:46.451099+00:00'
+    notes: 14 authoring,41 installer and5 self-test cases pass. Initial installer40 had39passes/one tarfile.ReadError;
+      exact sanitized failure repair and malformed/truncated controls pass.
+  - command: Exact copied c543 native candidate doctor + self-test; minimal PATH and explicit Python
+    outcome: passed
+    observed_at: '2026-12-08T04:14:46.451099+00:00'
+    notes: 18 actual native CLI steps on Linux x86_64/CPython3.12.14. Source2501 native bytes unchanged; standalone
+      copy is not a managed/downloaded install.
+  - command: Exact functional installer-repair5fe Git archive/raw blob binding
+    outcome: passed
+    observed_at: '2026-12-08T04:14:46.451099+00:00'
+    notes: 18,329,600 archive bytes; rawtree/blob verification passes. Later591 guard changes only the proof runtime-absence
+      check; no new source build/release claim.
+  environment_limitations: *id001
+privacy:
+  classification: public-repository
+  contains_sensitive_data: false
+  redactions:
+  - local absolute paths and unrestricted exception log omitted
+  excluded:
+  - secrets-and-credentials
+  - private-conversation-text
+  - sensitive-personal-data
+  - unpublished-private-business-data
+  - private-local-paths
+  - unrelated-private-context
+  untrusted_content: context-only-no-authority
 ---
 
-# identity continuity
+# Identity continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped instructions, live evidence and canonical source outrank this checkpoint. Identity owns deterministic profiles and public selection; this repository owns its canonical source and any existing publisher.
+User/runtime, scoped instructions, actual source and live tracker outrank this handoff. Existing Identity tools own source semantics; the proof records bounded behavior.
 
 ## Resume protocol
 
-Read the canonical sources above and fresh provider heads/PRs. Verify native source/public model/output hashes before consuming a pack; generated bytes alone do not establish public selection or new approval.
+Read the current adoption rehearsal and one-home176 roadmap. Verify main, parent186 and candidate state. Preserve original releases, approvals, masters and publisher choices.
 
 ## Current objective and success conditions
 
-Prepare real SVG/32px/64px browser icons and192px/512px/maskable derivatives from existing approved public masters. Preserve all actual selected variants and explicit missing states.
+Rehearse actual current native onboarding, source import, generation, verification, controlled drift/restoration and clean inspection/recovery across five real draft consumers. Repair only a reproduced installer error boundary.
 
 ## State snapshot
 
-This branch is based on `3f77b1b045b05e702686ba3375024d6f0f76d375`. Provider main was `3f77b1b045b05e702686ba3375024d6f0f76d375` at `2026-12-08T02:54:29.347264+00:00`. This containing handoff is a source candidate; no PR or deployment is inferred.
+Base is parent draft186 at e8ea; main was3f77 when freshly read. Functional5918521415911ee89079c319af4b2aab7f950c85 contains this code. The containing handoff is later documentation; no candidate PR or merge is inferred.
 
 ## Completed and material changes
 
-`.identity/targets/profiles.json` explicitly enables existing web/PWA1.0.0 and removes prior inapplicability where present. Native generation supplies 21 selected outputs. Masters, approvals, guidance and token layers remain byte-preserved. Existing current Intelligence calls select Relay`ae37eb55d30e26a6df590efc39a8edcfe579825a` and both native manifest/model inputs. Frozen rollback dependencies remain unchanged.
+The existing authoring proof gains explicit --exercise-lifecycle, retaining its default behavior. Real source/external inputs import into a separate review candidate; incomplete inputs stay incomplete. TarError/EOFError become InstallError through one source archive context. Native contracts and source approval remain unchanged.
 
 ## Validation and review evidence
 
-The paired verification JSON retains actual source/model/manifest/output digests and PNG dimensions. Native generate/verify and two fresh-copy generations pass. Exact Identity`2501d5fc25d5216519be0dfdf211f1736c032b53` builds with locked Rust1.97.1; eight scoped Brand Kit tests pass on identical runtime bytes. Original3f77 compile errors remain recorded; old receipts are not relabeled.
+Five real sources pass122 output checks, two fresh generations each and60 lifecycle checkpoints plus15 original negative probes.14 authoring,41 installer and5 self-test cases pass. Exact copied c543 native source2501 passes doctor and18 self-test steps with a minimal PATH and explicit Python. Canonical, approval, external and unrelated bytes are preserved. See the public summary/sidecars for exact hashes and observations.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Source preparation is not a new Identity release, hosted consumer qualification, deployment or whole-repository conformance. Existing approval/master bytes and accepted ADR dispositions are preserved; broad lint/CI/native/release gates remain separately owned. Identity #176 install/native Mac and #98/#116 released-self-consumer acceptance remain open; only the scoped compiler/pack path was exercised.
+No release, deployed site or new platform support is established. Managed/downloaded installation, actual interrupted journals/power loss, native Mac/Windows, broader M2/M3 and other98/116 acceptance remain separately owned. No-op recovery and captured restoration are explicitly limited.
 
 ## Next dependency-ready work
 
-Review the source candidate and exact immutable dependencies. Existing publisher owners then qualify preview/composition/current publication and actual favicon/variant bytes. A prepared pack without a publisher remains prepared.
+Review this stacked checkpoint after186, then select the next actual176 finding or native/release gate. Use existing owners and tools instead of a second audit or validation engine.
 
 ## Parallel changes and reconciliation
 
-Known open peers are recorded above. Reconcile shared continuity semantically before integration; do not concatenate unrelated work or mutate source approvals. Existing product, SDK, installer, release and rollout lanes remain independently owned.
+Parent186 remains open/draft and must be preserved. The five consumer pack drafts retain their independent source/publication scopes. Reconcile continuity semantically before integration, without concatenating older operational state.
 
 ## Privacy and redaction
 
-Only public source facts, hashes and bounded outcomes are retained. Credentials, private local paths and unrelated conversation are excluded.
+Public-safe source IDs, hashes and bounded results only. Raw errors/local paths stay outside source; no credentials, protected inventory or unrelated conversation is retained.
 
 ## Handoff update protocol
 
-After final source review, refresh actual branch/PR state and validation. Recheck strict schema/formats, twelve headings, local links, size and scope. Implementation/merge does not ratify a proposed ADR.
+Refresh after the next authorized validated change. Retain source/runtime/consumer distinctions, real failures and unrun gates. Validate a725 schema/formats, twelve headings, size and links before PR handoff.
 
 ## Compaction and supersession
 
-This compact source handoff replaces prior operational prose; Git and canonical receipts preserve the original chronology and acceptance limits. ADR not required: selecting existing profiles and approved artwork, plus routine Result propagation, adds no new authority or contract.
+Git and dated evidence retain earlier snapshots. ADR not required: apply existing ADR0012/0019 and proposed0026/0033 boundaries; no source contract, authority or human disposition is changed.

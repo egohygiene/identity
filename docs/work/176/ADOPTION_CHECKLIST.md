@@ -4,6 +4,12 @@ Use this after the [audit roadmap](ROADMAP.md)'s current candidate work.
 A checklist completion is evidence for the named consumer/source/tool/host only.
 It does not approve creative source, activate policy or support every platform.
 
+The [five-consumer rehearsal](ADOPTION_REHEARSAL_2026-12-08.md) supplies current
+local evidence for explicit candidate import, generation, verification, controlled
+drift/refusal/restoration and clean no-op recovery. Its copied executable smoke
+is distinct from managed installation, remote acquisition and released upgrades;
+the corresponding remaining boxes below are not automatically checked.
+
 ## Select a real consumer and exact tool
 
 - [ ] Name the consumer revision, source contract/profile versions and selected outputs. Use EgoLint and Mantle as contrasting real canaries, preserving local overrides.

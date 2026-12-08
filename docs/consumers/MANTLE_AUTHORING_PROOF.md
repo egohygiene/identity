@@ -125,6 +125,14 @@ Its receipt destination must be outside the supplied consumer and source trees.
 Its file-tree digest follows the existing release-smoke framing; it is not the
 canonical Identity source digest.
 
+The optional `--exercise-lifecycle` flag extends this same disposable rehearsal
+with incomplete-candidate onboarding, an exact import of the real source and
+declared external inputs, refusal to overwrite drift, captured-byte restoration,
+and Python-free inspection/clean no-op recovery. The original source checkout
+is still read-only. It does not test an interrupted transaction or a released
+upgrade. See the current [five-consumer checkpoint](../work/176/ADOPTION_REHEARSAL_2026-12-08.md)
+for exact tool/source bindings and the bounded outcomes.
+
 For the separately adopted repository-presentation package, use the real
 consumer's evidence file with an absolute path. That argument resolves from the
 shell's working directory, while the source manifest's paths are consumer-relative:
