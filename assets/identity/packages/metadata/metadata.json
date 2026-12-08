@@ -1,0 +1,8 @@
+{
+  "displayName": "identity",
+  "projectId": "identity",
+  "repository": "https://github.com/egohygiene/identity",
+  "schema": "identity.public-metadata/v1",
+  "social": {},
+  "tagline": "project identity specification"
+}

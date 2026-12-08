@@ -547,12 +547,12 @@ fn archive_entries(model: &BrandKitModel) -> CompilerResult<Vec<(String, Vec<u8>
         ("tokens/tokens.json".to_owned(), render_dtcg_json(model)?),
         (
             "tokens/tokens.css".to_owned(),
-            render_css(model, false).into_bytes(),
+            render_css(model, false)?.into_bytes(),
         ),
         ("tokens/tokens.js".to_owned(), render_javascript(model)?),
         (
             "tokens/tokens.d.ts".to_owned(),
-            render_typescript(model).into_bytes(),
+            render_typescript(model)?.into_bytes(),
         ),
         (
             "tokens/tailwind.theme.json".to_owned(),
@@ -560,7 +560,7 @@ fn archive_entries(model: &BrandKitModel) -> CompilerResult<Vec<(String, Vec<u8>
         ),
         (
             "docs/document.css".to_owned(),
-            render_css(model, true).into_bytes(),
+            render_css(model, true)?.into_bytes(),
         ),
         (
             "metadata/metadata.json".to_owned(),
