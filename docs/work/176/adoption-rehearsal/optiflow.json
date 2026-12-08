@@ -1,0 +1,319 @@
+{
+  "baseline": {
+    "generatedInventoryMethod": "release_smoke.tree_digest; length-framed relative file names and raw bytes; includes hidden compiler manifest",
+    "independentGenerations": [
+      {
+        "files": 26,
+        "generationExit": 0,
+        "inventorySha256": "40965956e9dcfdedb4d9c170135f494573dfd0cb13608f424477ac4ea2893df2",
+        "verificationExit": 0
+      },
+      {
+        "files": 26,
+        "generationExit": 0,
+        "inventorySha256": "40965956e9dcfdedb4d9c170135f494573dfd0cb13608f424477ac4ea2893df2",
+        "verificationExit": 0
+      }
+    ],
+    "independentGenerationsEqual": true,
+    "manifestChecksumsMatch": true,
+    "manifestDigestMethod": "SHA-256 of actual compiler manifest file bytes",
+    "manifestOutputSetExact": true,
+    "manifestSha256": "435444780996ddcf7a4e94b247107e027d79d954bdbb14b1d829a103eecb42cf",
+    "outputs": [
+      {
+        "bytes": 323,
+        "path": "assets/identity/brand/mark.svg",
+        "sha256": "76e9c7811799800605d29d6fb22176427a79ef05568a8212aa983b9ace2f25b3"
+      },
+      {
+        "bytes": 655,
+        "path": "assets/identity/docs/document.css",
+        "sha256": "978ba40254ee01cf1eef48cfeeaeb0be2748c809a8d36c10d35debec4b3a2bbc"
+      },
+      {
+        "bytes": 8314,
+        "path": "assets/identity/github/social-preview.png",
+        "sha256": "acf873bf016133bb53e70e52c2fc1c99d4ef192dbf4e205e2824d2ff3658ff48"
+      },
+      {
+        "bytes": 48457,
+        "path": "assets/identity/packages/brand-kit/brand-kit.zip",
+        "sha256": "c3734f85fa0e9bc998d72c59f8cda695e81b6d5f96b0d69fdff49bde498cceef"
+      },
+      {
+        "bytes": 2195,
+        "path": "assets/identity/packages/brand-kit/checksums.json",
+        "sha256": "79d1ff0e786dc93810f795980ccbe453f4f3fa6c3ddbfd29981ed941dbb45980"
+      },
+      {
+        "bytes": 2427,
+        "path": "assets/identity/packages/brand-kit/index.json",
+        "sha256": "7a5990963d243570a8beef94f30be958b9ed26de67dd8ebd2f941fd305d82a47"
+      },
+      {
+        "bytes": 7517,
+        "path": "assets/identity/packages/guidance/README.md",
+        "sha256": "1961b1b89268926f9ce09acf7557ea869fe871d561a6f8b491660e6ce4dac619"
+      },
+      {
+        "bytes": 8007,
+        "path": "assets/identity/packages/guidance/voice-and-usage.json",
+        "sha256": "54c3a83da18c1dffbbff5c128c7298a190f0ce51343f7f7768aa2245736b4314"
+      },
+      {
+        "bytes": 306,
+        "path": "assets/identity/packages/metadata/metadata.json",
+        "sha256": "b6f5ed0d93e4df54eec4afe5e8b83866c7664c5469e72101602e406ccdcbf1dc"
+      },
+      {
+        "bytes": 257,
+        "path": "assets/identity/packages/metadata/open-graph.html",
+        "sha256": "748ec7c7f17e26f5604b4746ac3da83b3efe9ce48b614c54ff878b59a79520ce"
+      },
+      {
+        "bytes": 342,
+        "path": "assets/identity/packages/metadata/package.json",
+        "sha256": "5d1f5a5db300379fa7fafe7845311b1d5796f0bffb083ed6a44cd3cc51dd528f"
+      },
+      {
+        "bytes": 17236,
+        "path": "assets/identity/packages/renderer/brand-kit.view-model.json",
+        "sha256": "ec095bd97659b74b5fd97a36cdad1661eda0cb22e101cfd2a8f4c6ffb217e616"
+      },
+      {
+        "bytes": 414,
+        "path": "assets/identity/packages/tokens/package.json",
+        "sha256": "d37c7947f8662c1c970b03d2bdfb05e5e4a629f2c9156edee0bf217d1ec27843"
+      },
+      {
+        "bytes": 363,
+        "path": "assets/identity/packages/tokens/tailwind.theme.json",
+        "sha256": "962ef71e0ad24dae204d1e6da1defa39a741d373e21b8a14d201936ab3e9f5c5"
+      },
+      {
+        "bytes": 376,
+        "path": "assets/identity/packages/tokens/tokens.css",
+        "sha256": "a6e4a2491d193c8853d0bbd15e86cf64462a23979093584af3144e9f0f4be3d2"
+      },
+      {
+        "bytes": 344,
+        "path": "assets/identity/packages/tokens/tokens.d.ts",
+        "sha256": "3e8f23156481845d31e3964c302887c503da69041a2e5af3779ddd08a75290ea"
+      },
+      {
+        "bytes": 862,
+        "path": "assets/identity/packages/tokens/tokens.js",
+        "sha256": "75178738cd3ce1156de460d9b9dfcd906e3dce8c91677e9c9926feea641766f3"
+      },
+      {
+        "bytes": 3357,
+        "path": "assets/identity/packages/tokens/tokens.json",
+        "sha256": "92eb5a6a6806acfe21147154b4ea65c1669667b31d5c3a4c8f68b9b653e18571"
+      },
+      {
+        "bytes": 2815,
+        "path": "assets/identity/pwa/icon-192.png",
+        "sha256": "622c63ef74997c2157ca6cb8a1f705911a2afb1517d8ae8f93a47ff2b37daf1e"
+      },
+      {
+        "bytes": 7571,
+        "path": "assets/identity/pwa/icon-512.png",
+        "sha256": "fd58760d24f92900b51f813d09b56eebe0965c4e3d04b0b06d40212059a37028"
+      },
+      {
+        "bytes": 5599,
+        "path": "assets/identity/pwa/icon-maskable-512.png",
+        "sha256": "0692026be5f0bf2116231aea57083bbacd528360e7051049a57e16708333bc77"
+      },
+      {
+        "bytes": 446,
+        "path": "assets/identity/pwa/manifest-icons.json",
+        "sha256": "badc8d57c723fe34a0489bda0251b569739f06b7e7806b9584edbb606d0ff2a0"
+      },
+      {
+        "bytes": 537,
+        "path": "assets/identity/web/favicon-32.png",
+        "sha256": "2e756455f0e73ab0583ddd852e1b67e5c6fd9e09666c0339e984aaa91f5c860a"
+      },
+      {
+        "bytes": 1023,
+        "path": "assets/identity/web/favicon-64.png",
+        "sha256": "3d669643416d509f8515eb4037d835c59d5097e6d314554128a963b33f60d411"
+      },
+      {
+        "bytes": 323,
+        "path": "assets/identity/web/favicon.svg",
+        "sha256": "76e9c7811799800605d29d6fb22176427a79ef05568a8212aa983b9ace2f25b3"
+      }
+    ],
+    "validationDiagnostics": [],
+    "verificationPreservedFiles": true
+  },
+  "consumer": {
+    "consumedFilesCompared": 12,
+    "consumedFilesMatchRevision": true,
+    "contentComparison": "raw Git blobs; no consumer clean/smudge filters, diff drivers or textconv",
+    "originalConsumerUnchanged": true,
+    "originalInventoryExcludes": [
+      ".git"
+    ],
+    "repository": "egohygiene/optiflow",
+    "revision": "000fe991f2c847cda8a14bbec002fb47a5b32686",
+    "revisionEvidence": "checkout HEAD verified",
+    "selectedProfiles": [
+      {
+        "id": "core",
+        "version": "1.0.0"
+      },
+      {
+        "id": "web",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pwa",
+        "version": "1.0.0"
+      },
+      {
+        "id": "github",
+        "version": "1.0.0"
+      },
+      {
+        "id": "docs",
+        "version": "1.0.0"
+      },
+      {
+        "id": "tokens",
+        "version": "1.0.0"
+      },
+      {
+        "id": "metadata",
+        "version": "1.0.0"
+      },
+      {
+        "id": "archive",
+        "version": "1.0.0"
+      }
+    ],
+    "sourceDigest": "89d917314881964947b616bdd10bf822051341e9e36271c10392fc04c27e5781",
+    "sourceFiles": 12,
+    "sourceInventoryMethod": "SHA-256 of sorted JSON entry inventory; includes full .identity and declared external inputs; distinct from canonical sourceDigest",
+    "sourceInventorySha256": "d981408e5a0dae9a205b2b2e67ef85f708e94e789c3c7de4eb1aef3cd935bbcd",
+    "sourceRevisionBinding": "consumed bytes match raw revision blobs",
+    "sourceUnchanged": true
+  },
+  "implementation": {
+    "binaryBuildOrigin": "caller-selected binary; build-to-revision provenance is not verified by this harness",
+    "binarySha256": "c543e292cdf00bc543730f40ac92401d67529241176798da2df0b7b8269d3758",
+    "consumedFilesCompared": 2,
+    "consumedFilesMatchRevision": true,
+    "contentComparison": "raw Git blobs; no consumer clean/smudge filters, diff drivers or textconv",
+    "repository": "egohygiene/identity",
+    "revision": "5918521415911ee89079c319af4b2aab7f950c85",
+    "revisionEvidence": "checkout HEAD verified",
+    "scripts": [
+      {
+        "path": "scripts/validate_identity.py",
+        "sha256": "4c33025ba286b2aa168418b0a30d3986f242e72202668fd720859e9ddf78e181"
+      },
+      {
+        "path": "scripts/release_smoke.py",
+        "sha256": "4826b0023ec1bee34222a37b8ec8a55805ae0f5b3c101791e83445362ffb8c6e"
+      }
+    ]
+  },
+  "lifecycle": {
+    "approvalBytesChanged": false,
+    "driftReplacementWithoutApprovalRefused": true,
+    "externalInputsPreserved": true,
+    "importedFreshOutputEqualsBaseline": true,
+    "incompleteSourceAdopted": false,
+    "inspectionAndRecoveryPythonIndependent": true,
+    "recoveryScope": "clean no-op; no interrupted transaction, power-loss, released upgrade or native-platform claim",
+    "restoration": "exact captured probe bytes, not approval of an edit",
+    "steps": [
+      {
+        "case": "incomplete-candidate-preparation",
+        "exitCode": 0
+      },
+      {
+        "case": "existing-candidate-refused",
+        "exitCode": 1
+      },
+      {
+        "case": "real-source-candidate-import",
+        "exitCode": 0
+      },
+      {
+        "case": "candidate-source-and-approvals-byte-preserved",
+        "passed": true
+      },
+      {
+        "case": "imported-candidate-generation",
+        "exitCode": 0
+      },
+      {
+        "case": "drifted-artifact-verification-refused",
+        "exitCode": 1
+      },
+      {
+        "case": "drifted-artifact-replacement-refused",
+        "exitCode": 1
+      },
+      {
+        "case": "captured-artifact-restoration",
+        "passed": true
+      },
+      {
+        "case": "captured-source-restoration",
+        "passed": true
+      },
+      {
+        "case": "inspect-without-python",
+        "exitCode": 0
+      },
+      {
+        "case": "clean-no-op-recovery-without-python",
+        "exitCode": 0
+      },
+      {
+        "case": "post-recovery-generation",
+        "exitCode": 0
+      }
+    ]
+  },
+  "limits": [
+    "Only selected core outputs are verified; separately generated optional packages need their own checks.",
+    "Public/review guidance selection and nullable omissions require their separately recorded probes.",
+    "Generic internal asset selection G03 and advertised unselected archive G04 remain #101/#105.",
+    "Git metadata and consumed-file comparisons are reported explicitly; binary build origin requires separate review.",
+    "No network, consumer scripts, installation, source authoring, creative approval, release or deployed-site verification is performed."
+  ],
+  "observedAt": "2026-12-08T04:13:19Z",
+  "probes": [
+    {
+      "case": "selected-output-missing",
+      "expectedFailureObserved": true,
+      "verificationExit": 1,
+      "verificationPreservedFiles": true
+    },
+    {
+      "case": "selected-output-drift",
+      "expectedFailureObserved": true,
+      "verificationExit": 1,
+      "verificationPreservedFiles": true
+    },
+    {
+      "case": "canonical-source-changed",
+      "expectedFailureObserved": true,
+      "verificationExit": 1,
+      "verificationPreservedFiles": true
+    }
+  ],
+  "proofTool": {
+    "path": "scripts/verify_consumer_authoring.py",
+    "sha256": "afb79105ce3e308a97c2152cc18a3071093e31beb7a2951bdfdcaa0418412f55",
+    "source": "actual candidate checkout bytes; separate from the runtime implementation revision"
+  },
+  "scope": "Offline selected-output authoring rehearsal in disposable copies; no release, publication, approval or public-kit attestation."
+}

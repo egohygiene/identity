@@ -1,0 +1,153 @@
+{
+  "observed_at_utc": "2026-12-08T04:14:46.451099+00:00",
+  "scope": "Local owner-tool adoption rehearsal; no new validator, approval, release or live publication",
+  "functional_source": "5918521415911ee89079c319af4b2aab7f950c85",
+  "base_draft": "e8ea1f8c85aab17bfa192355569728a68b2c6f2b",
+  "native": {
+    "source_commit": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+    "binary_sha256": "c543e292cdf00bc543730f40ac92401d67529241176798da2df0b7b8269d3758",
+    "package_version": "1.0.0",
+    "runtime_native_source_unchanged": true,
+    "operating_system": "linux",
+    "architecture": "x86_64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "supported_platform_claim": false,
+    "standalone_smoke_steps": 18,
+    "managed_or_downloaded_release_installation": false
+  },
+  "consumers": [
+    {
+      "repository": "egohygiene/identity",
+      "revision": "e8ea1f8c85aab17bfa192355569728a68b2c6f2b",
+      "source_digest": "368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc",
+      "outputs": 21,
+      "raw_revision_inputs_match": true,
+      "two_fresh_generations_match": true,
+      "lifecycle_steps": 12,
+      "negative_verification_probes": 3,
+      "source_and_original_preserved": true,
+      "public_receipt": "adoption-rehearsal/identity.json",
+      "receipt_sha256": "7f5f40b0bd58105c85254d25080b064aedea5672bea324759bec92c8d15c4ef7"
+    },
+    {
+      "repository": "egohygiene/mantle",
+      "revision": "e526ea6586218493eec7e0709ec65dbf39e637cc",
+      "source_digest": "1c66805c5d7c9106e4f34c341ef50a82e448c3a5d3fb2427088a527b3fd73936",
+      "outputs": 25,
+      "raw_revision_inputs_match": true,
+      "two_fresh_generations_match": true,
+      "lifecycle_steps": 12,
+      "negative_verification_probes": 3,
+      "source_and_original_preserved": true,
+      "public_receipt": "adoption-rehearsal/mantle.json",
+      "receipt_sha256": "f77c8ef722e08879362b99f40e0b2cd5b78b9d9aa06255b15ecdc75f479534f5"
+    },
+    {
+      "repository": "egohygiene/egolint",
+      "revision": "1518a30ea6713aa2e0e077be37eb6010d1bae6b3",
+      "source_digest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
+      "outputs": 25,
+      "raw_revision_inputs_match": true,
+      "two_fresh_generations_match": true,
+      "lifecycle_steps": 12,
+      "negative_verification_probes": 3,
+      "source_and_original_preserved": true,
+      "public_receipt": "adoption-rehearsal/egolint.json",
+      "receipt_sha256": "780fd5285540d36a04eb74279f7bd3490ce5fc4df1d92f0cb00e8a6a7b784577"
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "revision": "165fa69e63e6542649d8b8667fe7caaf692235a1",
+      "source_digest": "296d915aa8b54b5e600089393205490bff0a0b343bbeaa252f774738a78c4fde",
+      "outputs": 26,
+      "raw_revision_inputs_match": true,
+      "two_fresh_generations_match": true,
+      "lifecycle_steps": 12,
+      "negative_verification_probes": 3,
+      "source_and_original_preserved": true,
+      "public_receipt": "adoption-rehearsal/empathy.json",
+      "receipt_sha256": "1b4ac21c66f6291eefc8681bb09f2b9ac26977494f38e7566633f46cffb1610b"
+    },
+    {
+      "repository": "egohygiene/optiflow",
+      "revision": "000fe991f2c847cda8a14bbec002fb47a5b32686",
+      "source_digest": "89d917314881964947b616bdd10bf822051341e9e36271c10392fc04c27e5781",
+      "outputs": 25,
+      "raw_revision_inputs_match": true,
+      "two_fresh_generations_match": true,
+      "lifecycle_steps": 12,
+      "negative_verification_probes": 3,
+      "source_and_original_preserved": true,
+      "public_receipt": "adoption-rehearsal/optiflow.json",
+      "receipt_sha256": "e452196e1269d2bdcaf1a33d0422cff2c93a28f523c08ee51f8d4f190f871aef"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -p test_verify_consumer_authoring.py -v",
+      "outcome": "passed",
+      "tests": 14
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_install_identity.py -v",
+      "outcome": "passed",
+      "tests": 41,
+      "before": {
+        "tests": 40,
+        "passed": 39,
+        "errors": 1,
+        "error_type": "tarfile.ReadError",
+        "control": "SourceTests.test_source_export_pins_commit_digest_and_ignores_untracked_configuration",
+        "log_sha256": "335efea1a356602450a78ea0edc40bb650dc63b11afffab39c2936b7d72db6e2"
+      }
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_self_test_identity.py -v",
+      "outcome": "passed",
+      "tests": 5
+    },
+    {
+      "command": "Copied native candidate: doctor --format json, then self-test with minimal PATH and explicit Python",
+      "outcome": "passed",
+      "steps": 18,
+      "binary_sha256": "c543e292cdf00bc543730f40ac92401d67529241176798da2df0b7b8269d3758",
+      "platform_claim": false,
+      "scope": "standalone copy, not managed/downloaded-release installation"
+    }
+  ],
+  "source_archive": {
+    "source_commit": "5fe7e1889546603e1aa4344a1ea30dd49cf90379",
+    "source_tree": "e34f6e9bfc46af85ccf1592e43b288a149f5e089",
+    "archive_sha256": "566a3b94def85fd5658786e14d9908dd9e32807bf22c90e3274cbad3d27c4034",
+    "archive_bytes": 18329600,
+    "raw_tree_blob_binding": "passed",
+    "scope": "Local exact tracked source archive; no source compilation, release or download claim"
+  },
+  "files": {
+    "scripts/verify_consumer_authoring.py": "afb79105ce3e308a97c2152cc18a3071093e31beb7a2951bdfdcaa0418412f55",
+    "scripts/install_identity.py": "030026f1ee130d268adad442b5df1f7c432d7724109690f7b51eeaf07529bfc9",
+    "tests/test_verify_consumer_authoring.py": "d76c68db639b48793afa48a5aa52ce63b73483d777df2eea82a9b32f1b53c34e",
+    "tests/test_install_identity.py": "e0cb073287f764ed04175fa9059cfcd08c33d91e49d2dda8bf85d2ae57befed1"
+  },
+  "limits": [
+    "Clean no-op recovery is not an interrupted transaction or power-loss proof.",
+    "Captured restoration undoes only the deliberately changed disposable probe bytes; it grants no edit approval.",
+    "No artifact download, managed installation, new release, native Mac/Windows, deployed site, new creative approval or full M2/M3 claim.",
+    "Historical releases, master/approval source, consumer outputs and existing publisher choices remain unchanged.",
+    "These local results do not close Identity98/116/176."
+  ],
+  "decision_impact": {
+    "disposition": "ADR not required",
+    "references": [
+      "ADR-0012",
+      "ADR-0019",
+      "ADR-0026",
+      "ADR-0033"
+    ],
+    "reason": "Apply existing onboarding/source/recovery contracts and normalize a reproduced local error without changing their owners or semantics."
+  }
+}

@@ -22,6 +22,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 import validate_identity as validator
 import verify_consumer_authoring as proof
+import initialize_identity as initializer
 
 
 class FakeCompiler:
@@ -110,6 +111,88 @@ class ConsumerAuthoringProofTests(unittest.TestCase):
         ):
             return proof.prove(self.arguments)
 
+    def run_lifecycle_proof(self, defect: str | None = None) -> dict[str, object]:
+        compiler = FakeCompiler()
+        self.arguments.exercise_lifecycle = True
+
+        def selected_binary(binary: Path, operation: str, consumer: Path, output_root: str) -> subprocess.CompletedProcess[str]:
+            generated = consumer / output_root
+            manifest = generated / proof.MANIFEST
+            artifact = generated / "packages/metadata/metadata.json"
+            if operation == "v1-generate" and manifest.exists() and artifact.exists():
+                record = json.loads(manifest.read_text())["outputs"][0]
+                if hashlib.sha256(artifact.read_bytes()).hexdigest() != record["sha256"] and defect != "drift-overwrite":
+                    return subprocess.CompletedProcess([], 1, "", "refused")
+            return compiler(binary, operation, consumer, output_root)
+
+        def selected_command(binary: Path, arguments: list[str], *, missing_python: bool = False) -> subprocess.CompletedProcess[str]:
+            del binary
+            consumer = Path(arguments[arguments.index("--repository-root") + 1])
+            operation = arguments[0]
+            if operation == "v1-init":
+                try:
+                    initializer.prepare(argparse.Namespace(
+                        repository_root=str(consumer), request=arguments[arguments.index("--request") + 1],
+                        output_directory=arguments[arguments.index("--output-directory") + 1],
+                    ))
+                except (ValueError, OSError):
+                    return subprocess.CompletedProcess([], 1, "", "refused")
+                candidate = consumer / "review-candidate"
+                imported = json.loads((consumer / arguments[arguments.index("--request") + 1]).read_bytes()).get("sourceRoot")
+                if defect == "incomplete-auto-adopt" and not imported:
+                    shutil.copytree(candidate / ".identity", consumer / ".identity")
+                if defect == "import-source-write" and imported:
+                    (candidate / ".identity/brief.md").write_bytes(b"changed in import")
+                if defect == "import-extra-output" and imported:
+                    extra = candidate / "assets/identity/foreign.svg"
+                    extra.parent.mkdir(parents=True)
+                    extra.write_bytes(b"unselected")
+                return subprocess.CompletedProcess([], 0, "", "")
+            self.assertTrue(missing_python)
+            if defect == "inspection-write" and operation == "v1-inspect":
+                (consumer / "changed-by-inspection.txt").write_bytes(b"unexpected mutation")
+            if defect == "recovery-write" and operation == "v1-recover":
+                (consumer / ".identity/brief.md").write_bytes(b"unexpected recovery mutation")
+            if defect == "inspection-needs-python" and operation == "v1-inspect":
+                return subprocess.CompletedProcess([], 1, "", "runtime unavailable")
+            if defect == "recovery-wrong-status" and operation == "v1-recover":
+                return subprocess.CompletedProcess([], 2, "", "invocation failed")
+            output = "Pending transactions: 0" if operation == "v1-inspect" else "Recovered 0 v1 Identity transactions"
+            return subprocess.CompletedProcess([], 0, output, "")
+
+        with (
+            patch.object(proof, "run_binary", side_effect=selected_binary),
+            patch.object(proof, "run_command", side_effect=selected_command),
+            patch.object(proof, "checkout_revision", side_effect=lambda root, revision, paths: {"revision": revision, "revisionEvidence": "test assertion"}),
+        ):
+            return proof.prove(self.arguments)
+
+    def test_optional_lifecycle_preserves_real_import_and_requires_refusal_before_restoration(self) -> None:
+        result = self.run_lifecycle_proof()
+        lifecycle = result["lifecycle"]
+        self.assertTrue(lifecycle["externalInputsPreserved"])
+        self.assertTrue(lifecycle["driftReplacementWithoutApprovalRefused"])
+        self.assertFalse(lifecycle["incompleteSourceAdopted"])
+        self.assertIn("clean no-op", lifecycle["recoveryScope"])
+        self.assertEqual(proof.inventory(self.consumer), self.source_before)
+        self.assertNotIn(str(self.work), json.dumps(result))
+
+    def test_optional_lifecycle_rejects_false_success_and_unsafe_side_effects(self) -> None:
+        for defect, reason in (
+            ("incomplete-auto-adopt", "incomplete onboarding"),
+            ("import-source-write", "real source import changed"),
+            ("import-extra-output", "source import copied"),
+            ("drift-overwrite", "replacement-refused"),
+            ("inspection-write", "inspection did not preserve"),
+            ("recovery-write", "no-op recovery modified"),
+            ("inspection-needs-python", "inspect-without-python"),
+            ("recovery-wrong-status", "clean-no-op-recovery-without-python"),
+        ):
+            with self.subTest(defect=defect):
+                with self.assertRaisesRegex(proof.ProofError, reason):
+                    self.run_lifecycle_proof(defect)
+                self.assertEqual(proof.inventory(self.consumer), self.source_before)
+
     def test_success_requires_two_fresh_generations_and_three_nonrepairing_failures(self) -> None:
         # Old committed/optional output must never contaminate the fresh proof.
         old = self.consumer / "assets/identity/optional/old.json"
@@ -196,6 +279,14 @@ class ConsumerAuthoringProofTests(unittest.TestCase):
                 proof.run_binary(self.binary, "v1-verify", self.consumer, "assets/identity")
         self.assertEqual(execute.call_args.kwargs["timeout"], proof.COMMAND_TIMEOUT_SECONDS)
         self.assertNotIn("private/local/path", str(failure.exception))
+
+    def test_runtime_absence_probe_refuses_an_existing_runtime_path_before_execution(self) -> None:
+        path = self.binary.parent / "deliberately-absent-proof-python"
+        path.write_bytes(b"existing runtime must not qualify Python independence")
+        with patch.object(proof.subprocess, "run") as execute:
+            with self.assertRaisesRegex(proof.ProofError, "must actually be absent"):
+                proof.run_command(self.binary, ["v1-inspect"], missing_python=True)
+        execute.assert_not_called()
 
     def test_negative_probe_rejects_invocation_and_signal_statuses(self) -> None:
         for code in (2, -9):
