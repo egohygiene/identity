@@ -402,6 +402,13 @@ jobs:
           github-token: ${{ github.token }}
           sources: work,health,releases
 
+      - name: Diagnose core quota after a failed source capture
+        if: ${{ failure() && !cancelled() && steps.public_sources.outcome == 'failure' }}
+        timeout-minutes: 1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/identity_github_quota_probe.py
+
       - name: Retain exact same-run source captures
         id: source_capture_upload
         if: steps.compare_selection.outputs.capture_enabled == 'true'

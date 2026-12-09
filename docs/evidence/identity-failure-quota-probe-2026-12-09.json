@@ -1,0 +1,113 @@
+{
+  "record_type": "identity-failure-only-core-quota-probe-source-review",
+  "observed_at": "2026-12-09T09:19:20.415932+00:00",
+  "scope": "Source-only bounded failure diagnostic; no quota request or actual bucket/reset observation performed locally",
+  "consumer_base": "a76769ada5694acd2afbfa448faa7594bd83995f",
+  "functional_source": "81ef1571574a364256e608605e4aa4d6c35df101",
+  "known_actual_capture": {
+    "run": 48265488688,
+    "attempt": 1,
+    "source": "a76769ada5694acd2afbfa448faa7594bd83995f",
+    "owner": "1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+    "closed_code": "rate_limited",
+    "recovery_step": "success at08:56:13.0916267Z",
+    "capture_message_at": "2026-12-09T08:56:13.3169565Z",
+    "whole_producer": "failure",
+    "artifacts": 0,
+    "deployment": "skipped",
+    "earlier_generic_failures": "not reclassified",
+    "endpoint_bucket_reset": "unknown"
+  },
+  "failure_step": {
+    "predicate": "failure() && !cancelled() && steps.public_sources.outcome == 'failure'",
+    "run": "python3 -I scripts/identity_github_quota_probe.py",
+    "timeout_minutes": 1,
+    "token": "existing github.token; step-scoped, memory-only, validated before header construction",
+    "outputs_artifacts_public_payload": "none",
+    "continue_on_error": false,
+    "original_capture_and_job_failure": "preserved",
+    "exact_step_removal_restores_all_base_workflow_bytes": true
+  },
+  "transport": {
+    "fixed_endpoint": "https://api.github.com/rate_limit",
+    "maximum_requests": 2,
+    "buckets": [
+      "anonymous",
+      "authenticated"
+    ],
+    "per_bucket_maximum_requests": 1,
+    "retry": false,
+    "redirects": false,
+    "TLS": "default verified context and hostname; no bypass",
+    "cache_control": "no-cache",
+    "maximum_body_bytes_read": 65536,
+    "cap_policy": "refuse at cap without an extra byte",
+    "request_worker_deadline_seconds": 10,
+    "bounded_cleanup_seconds": 0.2,
+    "DNS_and_slow_body_stall": "request worker killed by parent deadline",
+    "worker_stdout_stderr": "file descriptors1/2 silenced immediately to devnull; no child stderr/stdout forwarded",
+    "maximum_process_pipe_bytes": 512
+  },
+  "closed_output": {
+    "state": [
+      "available",
+      "exhausted",
+      "unavailable"
+    ],
+    "allowed_core_fields": [
+      "limit",
+      "remaining",
+      "reset",
+      "reset_utc"
+    ],
+    "numeric_admission": "type is builtin int; finite bounded limit/remaining/reset and UTC conversion; booleans, floats, strings and token-shaped numbers refuse",
+    "redaction": "No token, raw header/body/exception, user/login or other resource is logged or retained",
+    "invalid_or_error": "generic unavailable per bucket",
+    "interpretation": "Positive remaining core is only quota observation, not source admission/permission/secondary-limit clearance"
+  },
+  "checks": {
+    "quota_boundary_tests": 13,
+    "existing_publication_guard_tests": 47,
+    "quota_tests_in_isolated_python": true,
+    "real_network_calls_from_tests": 0,
+    "covered": [
+      "fixed-origin/no-redirect/default-TLS",
+      "anonymous request never gets authorization",
+      "invalid/control/oversized/subclass token refused before headers",
+      "strict numeric/JSON/duplicate/nonfinite/size admission",
+      "two closed buckets; arbitrary errors and fields never leak",
+      "hard worker deadline and bounded pipe",
+      "actual child print/os.write/rawexception suppression",
+      "cleanup failures cannot escape",
+      "failure-only workflow restoration; all13owner roles exact"
+    ]
+  },
+  "preservation": {
+    "current_owner": "all13roles remain1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+    "publisher": "same jobs/events/permissions/concurrency/source/output maps; one failure-only diagnostic step",
+    "existing_capture_normalizer_recovery_scripts_and47tests": "byte-identical",
+    "original69bootstrap_and_8ba_a488_three_native_inputs_epochs_profiles": "byte-identical",
+    "all_historical_proofs_ADRs_assets_release_selections": "byte-identical",
+    "new_source_acquirer_normalizer_deployer_artifact": "none"
+  },
+  "decision_impact": "ADR not required: bounded failure-only operational quota observation within existing publisher; no new source-admission, schema, permission, release or human lifecycle authority.",
+  "remaining": "Root-reviewed new-ID publisher either succeeds normally or prints validated same-run core metrics. No local result authorizes a retry or makes any failed producer eligible.",
+  "strict_continuity": {
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "registered_formats": [
+      "date-time",
+      "uri"
+    ],
+    "actual_negative_controls": [
+      "invalid Gregorian date rejected",
+      "invalid URI rejected",
+      "unknown reference key rejected"
+    ],
+    "headings": 12,
+    "lines": 227,
+    "bytes": 13825,
+    "edited_markdown_local_link_targets": 13,
+    "candidate_self_revision": null,
+    "provider_PR": null
+  }
+}

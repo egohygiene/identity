@@ -7,27 +7,27 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T08:52:18.258042+00:00'
+  updated_at: '2026-12-09T09:19:20.415932+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Expose only an allowlisted closed source-capture denial code through a coherent immutable owner after
-    two actual generic failures, preserving all recovery and eligibility boundaries.
+  purpose: Observe only safe core-quota facts after a failed source capture so cooldown decisions use actual
+    same-run data without changing admission or failed-producer eligibility.
   includes:
-  - Exactly 13 current owner scalar substitutions from 736 to actual merged 1bc; no workflow structure or source
-    behavior change.
-  - Existing native success-path interfaces/104 runtime resources unchanged; capture-script self SHA reflects
-    the diagnostics-only code.
-  - Original 69 bootstrap and exact 8ba/a488 reviewed inputs/epochs remain historical; failed seeds stay quarantined.
+  - One failure-only, noncancelled existing-publisher step invokes an isolated stdlib helper.
+  - At most two fixed-origin quota requests with ordinary TLS, no redirects/retry and a ten-second request deadline
+    plus bounded cleanup.
+  - Only closed bucket/state and validated core integers/UTC are printed; all 13 owner roles/native 47 guards
+    and historical inputs remain exact.
   excludes:
-  - Source-only diagnostic owner adoption. Hosted capture subcause remains unknown; the next new-ID actual run
-    is not yet performed.
-  - Both actual eae runs passed recovery but failed later capture with no artifacts/deployment; no independently
-    rehashed new recovery archive is claimed.
-  - Broader native release/platform/creative/restore/fleet gates and inherited formatter/browser CI gaps remain
-    separate.
+  - Source-only quota diagnostic. No actual bucket/reset observation has run; positive remaining does not establish
+    source admission or secondary-limit clearance.
+  - Current controlled a767 capture reported rate_limited, but scope/reset remain unknown; earlier generic failures
+    stay unclassified. No successful new artifact or deployment is inferred.
+  - The diagnostic preserves failed capture/job status and produces no artifact, snapshot or public site data.
+    Wider baseline/native-release/restore and inherited CI gaps remain open.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -48,49 +48,52 @@ scope:
   - docs/evidence/identity-publication-recovery-2026-12-09.json
   - docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json
   - docs/evidence/identity-capture-diagnostic-adoption-2026-12-09.json
+  - docs/evidence/identity-failure-quota-probe-2026-12-09.json
 work:
-  objective: Adopt the reviewed safe denial-code owner coherently, then diagnose or finish one new-ID actual
-    producer without changing capture, privacy, recovery or baseline semantics.
+  objective: Add one failure-only bounded quota observation, then let the existing new-ID publisher produce
+    either actual success or safe same-run core/reset facts without retries or admission changes.
   success_conditions:
-  - All 13 current bindings select exact 1bc; reversing only scalars restores the entire eae workflow.
-  - Source/public admission, capture behavior/limits/status, native contract/runtime/pack paths and historical
-    recovery inputs remain exact.
-  - A new actual producer reveals only a safe closed code or succeeds; whole-producer success remains mandatory
-    for any baseline.
+  - No quota traffic unless existing public_sources failed and job is not cancelled; at most one anonymous and
+    one validated-token request.
+  - Only validated builtin core integers/UTC or generic unavailable cross the closed projection; raw data and
+    child stdout/stderr never escape.
+  - Removing one step restores entire a767 workflow; all 13 owner roles/current 47 guard sources and historical
+    recovery inputs retain exact bytes.
+  - Actual whole-producer success remains mandatory for seed/Compare eligibility; quota availability alone authorizes
+    nothing.
   active_issue:
     provider: github
     id: egohygiene/identity#98
     url: https://github.com/egohygiene/identity/issues/98
   next:
     kind: action
-    id: publish-closed-diagnostic-owner-once
-    description: Root reviews and merges the coherent owner adoption, then observes the automatic new-ID publisher
-      outcome. No rerun or additional diagnostic acquirer. Qualify a later seed only after its whole producer
-      succeeds.
+    id: observe-failure-only-quota-in-new-publisher
+    description: 'Root reviews and merges this source. Observe the automatic new-ID publisher: if capture fails,
+      read only validated same-run bucket/reset facts; if it succeeds, the probe stays skipped. No extra dispatch
+      or retry is inferred.'
     readiness: ready
     references:
     - https://github.com/egohygiene/identity/issues/98
-    - https://github.com/egohygiene/relay/pull/206
     depends_on: []
 state:
   base:
-    revision: eae5198252479ef951e848c0d59b3b373781af6c
+    revision: a76769ada5694acd2afbfa448faa7594bd83995f
     ref: refs/heads/main
-    verified_at: '2026-12-09T08:52:18.258042+00:00'
+    verified_at: '2026-12-09T08:55:12Z'
   candidate:
-    branch: feat/98-capture-diagnostic-adoption-20261209
+    branch: feat/98-failure-quota-probe-20261209
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-09T08:52:18.258042+00:00'
-    default_branch_revision: eae5198252479ef951e848c0d59b3b373781af6c
+    observed_at: '2026-12-09T08:56:13.3169565Z'
+    default_branch_revision: a76769ada5694acd2afbfa448faa7594bd83995f
     issue_state: open
     pull_request_state: not-applicable
-    notes: PR189 merged to actual main eae. Automatic 48262040314/1 and fresh seed 48262775757/1 passed reviewed
-      recovery then failed generic capture; no artifacts/deployment. Last published point remains 8ba/a488 from
-      failed seed1. Hosted cause unknown.
+    notes: Last controlled publisher 48265488688/1 at actual a767 passed recovery then failed source capture
+      with safe rate_limited. No artifacts/deployment. Bucket/reset unknown; published point remains old 8ba/a488
+      and failed seeds remain ineligible.
   parallel_changes:
   - provider: github
     id: egohygiene/identity#98
@@ -106,7 +109,7 @@ state:
     url: https://github.com/egohygiene/relay/issues/151
 review:
   status: partial
-  reviewed_at: '2026-12-09T08:52:18.258042+00:00'
+  reviewed_at: '2026-12-09T09:19:20.415932+00:00'
   reviewed_by: Codex
   evidence:
   - command: Actual first publisher and canonical browser journey
@@ -115,12 +118,12 @@ review:
     notes: "Run48255990095/1 succeeded at8ba/736. Native current85/prior62 bytes and all normal-TLS hashes qualified;\
       \ separately observed real org\u2192Identity\u2192Work\u2192org journey kept context and five exact head\
       \ assets."
-  - command: Preserved actual generic capture failures after successful reviewed recovery
+  - command: Actual current closed source-capture category
     outcome: failed
-    observed_at: '2026-12-09T08:39:48Z'
-    notes: Automatic 48262040314/1 denied at 116 ms; NEW seed 48262775757/1 denied at 5814 ms. Both recovery
-      steps passed but no artifacts/deployment exist; no new archive SHA or seed eligibility is inferred. Separate
-      local eae/736 capture passed; hosted cause remains unknown.
+    observed_at: '2026-12-09T08:56:13.3169565Z'
+    notes: 'Controlled 48265488688/1 a767/1bc: recovery step succeeded, capture printed only safe rate_limited,
+      deployment skipped and artifacts absent. This classifies no earlier generic failure and identifies no
+      bucket or reset.'
   - command: Frozen reviewed refresh and finite poll source checks
     outcome: passed
     observed_at: '2026-12-09T08:31:00.185290+00:00'
@@ -144,19 +147,19 @@ review:
     observed_at: '2026-12-09T08:31:00.185290+00:00'
     notes: Pinned a725 schema, actual date-time/URI formats, three real negative controls, twelve headings and
       budgets required before handoff.
-  - command: Exact current owner inversion, closure and 47 guard tests
+  - command: Failure-only quota boundary and source preservation checks
     outcome: passed
-    observed_at: '2026-12-09T08:52:18.258042+00:00'
-    notes: Functional d8f changes 13 scalars only; exact inverse restores eae workflow. Merged 1bc tree matches
-      reviewed a8;178 resources differ only safe capture main and README. All 104 runtime resources/metadata/collection
-      functions unchanged;47 tests pass. New capture self SHA5630 is expected.
+    observed_at: '2026-12-09T09:19:20.415932+00:00'
+    notes: Functional 81ef:13 isolated quota controls and 47 existing guards pass without real network. Exact
+      seven-line step removal restores a767 workflow;13 owner roles/native scripts/legacy inputs unchanged.
+      Ten-second worker deadline+0.2-second cleanup, file-descriptor silence and bounded closed projection validated.
   environment_limitations:
-  - Source-only diagnostic owner adoption. Hosted capture subcause remains unknown; the next new-ID actual run
-    is not yet performed.
-  - Both actual eae runs passed recovery but failed later capture with no artifacts/deployment; no independently
-    rehashed new recovery archive is claimed.
-  - Broader native release/platform/creative/restore/fleet gates and inherited formatter/browser CI gaps remain
-    separate.
+  - Source-only quota diagnostic. No actual bucket/reset observation has run; positive remaining does not establish
+    source admission or secondary-limit clearance.
+  - Current controlled a767 capture reported rate_limited, but scope/reset remain unknown; earlier generic failures
+    stay unclassified. No successful new artifact or deployment is inferred.
+  - The diagnostic preserves failed capture/job status and produces no artifact, snapshot or public site data.
+    Wider baseline/native-release/restore and inherited CI gaps remain open.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -171,7 +174,7 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Identity closed capture diagnostic adoption
+# Identity failure-only core quota diagnostic
 
 ## Purpose and precedence
 
@@ -179,41 +182,37 @@ User/runtime, scoped instructions, actual provider/source facts and canonical ow
 
 ## Resume protocol
 
-Read the helper, publisher, current guides and reviewed native-input README. Verify mutable main and the source review before merge: matching main changes automatically publish. Use a new manual dispatch after publication; avoid rerunning the failed producer.
+Read the quota helper, publisher and current source proof. Verify main and source review before merge; matching workflow changes automatically publish. No extra dispatch, retry or source-admission workaround is authorized by quota observations.
 
 ## Current objective and success conditions
 
-Adopt only the reviewed safe CaptureError-code owner, then observe a new-ID actual producer. Preserve capture success/refusal behavior, source/public admission, privacy, recovery clocks and whole-producer baseline eligibility.
+Observe safe actual core quotas after an existing capture failure, retaining the failed job and every native source/recovery/eligibility guard. No token, header, body, raw exception or other resource enters logs or artifacts.
 
 ## State snapshot
 
-Actual main `eae5198252479ef951e848c0d59b3b373781af6c` is verified. Its automatic run `48262040314/1` and NEW manual seed `48262775757/1` passed reviewed recovery, then failed generic capture with no artifacts or deployment. Hosted subcause remains unknown; a distinct local eae/736 capture passed once. Functional source `d8f30d15102e1c913c093caf7db2fcaca89ccf6f` retargets 13 roles coherently. Containing revision and PR remain null.
+Actual main `a76769ada5694acd2afbfa448faa7594bd83995f` produced controlled run `48265488688/1`: reviewed recovery passed, capture returned safe `rate_limited`, deployment skipped and no artifacts retained. Endpoint/quota scope/reset remain unknown; earlier generic failures stay unclassified. Functional source `81ef1571574a364256e608605e4aa4d6c35df101` adds the failure-only probe; containing revision/PR remain null.
 
 ## Completed and material changes
 
-All 13 current roles select merged Relay `1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715`. Only eleven existing allowlisted CaptureError codes may join the same generic refusal. Unknown/raw exceptions stay generic; success behavior, status 3/0, all 104 native runtime resources and action interfaces remain exact. Existing capture self SHA becomes 5630 as code provenance; no receipt fields change. Historical 736 evidence is preserved.
+A single noncancelled source-failure step invokes `python3 -I scripts/identity_github_quota_probe.py` with the existing step-scoped job token. It requests only fixed `/rate_limit`, once anonymously and at most once with a validated token, no redirects/retry, ordinary TLS and no-cache headers. Each child request stops at ten seconds plus bounded 0.2-second cleanup; reads never exceed 64 KiB and cap-reaching data refuses. Child file descriptors 1/2 are silenced immediately; only 512 bytes of closed projected data can return.
 
-Exact reviewed input hashes admit only run 48257465223/1,source 8ba/a488 with successful Deploy and exact artifact 16260649496 HTTP404. Original baseline/binding/native receipt are verbatim 5fac bytes. Original verified epoch 1796803627, immutable ancestry/source epoch, release binding, native 85-file inventory and Brand Kit 40guard remain mandatory. The receipt labels deleted origin/no current ZIP download; no ID or eligible snapshot is minted. Original 69bootstrap and ordinary later handoffs remain unchanged.
-
-The separate poll change uses 36 finite five-second passes within the same 180-second absolute budget. Every pass still admits the expected manifest before the full inventory; first failure rows/digests/timestamp survive later success. It adds no freshness, hash, source, TLS or control-file exception.
+Output contains only anonymous/authenticated bucket, closed state and validated builtin core.limit/remaining/reset with UTC conversion, or generic unavailable. Positive remaining is only core observation, not source admission, permission or secondary-limit clearance. Source-capture/job failure persists; no source bundle, snapshot, artifact or public bytes are produced. All 13 current 1bc roles, native 47 guard scripts and original 69/8ba/a488 native inputs/epochs/profiles remain exact.
 
 ## Validation and review evidence
 
-The [current owner proof](docs/evidence/identity-capture-diagnostic-adoption-2026-12-09.json) records exact 13 scalar inversion, unchanged 178 resource membership and 47 guard tests. The earlier [dated review](docs/evidence/identity-prior-refresh-2026-12-09.json) preserves 47 focused tests, exact workflow/protected-byte/AST checks and verbatim native inputs. Exact 44ac native replay with actual retained 85 bytes reproduces the original native receipt, site f1e18 and Brand Kit 40. Four negative IO/clock/source cases commit no recovery output. This local replay explicitly mocks IO; actual 08:15 TLS 85-file proof and original failed provider outcomes remain separately dated.
-
-The [reviewed record](publication/recovery/prior-native-48257465223-1/README.md) explains provider404 versus prior January8expiration and keeps the failed seed's original selection candidate ineligible. Poll fake-clock tests retain stale digest evidence, eventual exact acceptance and unchanged absolute bounds. No full test suite or unrelated CI repair is claimed.
+The [quota source proof](docs/evidence/identity-failure-quota-probe-2026-12-09.json) records13 isolated boundary tests and 47 existing guards. Fixed origin, ordinary TLS/no redirects, anonymous no-token headers, malformed token/numeric/JSON/size/error refusal, two buckets, worker hard deadline/closed pipe and actual print/os.write/rawexception suppression pass without network. Guarded cleanup cannot render secrets. Removing the seven-line step restores the entire preceding workflow. Historical source/native proofs remain separately dated and unchanged.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The next new-ID actual publisher must reveal a closed code or succeed. No hosted subcause is inferred from local success. Root must preserve whole-producer eligibility; successful Deploy alone permits site recovery, not Compare baseline admission. Source-reviewed refresh applies only to the exact current point; later missing objects require another explicit review. The broader source/native-release/platform/creative/restore gates and inherited formatter/browser CI gaps remain open.
+Actual same-run quota metrics remain pending. Core remaining/reset observations do not prove source admission or identify secondary limits, and cannot reclassify earlier generic failures. A failed producer never becomes an eligible seed. Actual whole-producer, compatible Compare/fleet, native release/platform/creative and restore gates remain separate; inherited CI gaps are unchanged.
 
 ## Next dependency-ready work
 
-Root reviews this frozen source and triggers only the existing publisher through merge. Qualify its retained prior 85/native proof and all current live bytes, then create a NEW current-main seed dispatch with empty baseline/review selection. Select its actual six-string baseline only after its entire attempt succeeds. A later genuine snapshot supplies real Compare.
+Root reviews this source and observes one automatic new-ID publisher. The probe stays skipped on success/cancellation; after actual capture failure it may report only validated bucket/reset facts or unavailable. Any timing/next-run decision belongs to root after those facts; no retry or bypass occurs in this helper. Baseline selection still requires a wholly successful producer.
 
 ## Parallel changes and reconciliation
 
-Identity #98 owns this adoption. Relay PR 206 provides the reviewed diagnostics-only owner. Relay #152 owns seed/Compare eligibility; the Compare agent supplied separate finite-poll commit f8abd. Peer and child independently clear functional/native records while root owns pushes, PRs, merges, dispatch and deployment. Existing dated F/recovery/comparison proofs retain exact bytes and clocks.
+Identity #98 owns this failure-only operational probe. Relay PR 206 remains the exact current owner; no new owner selection is introduced. Relay #152 owns seed/Compare eligibility; the Compare agent supplied separate finite-poll commit f8abd. Peer and child independently clear functional/native records while root owns pushes, PRs, merges, dispatch and deployment. Existing dated F/recovery/comparison proofs retain exact bytes and clocks.
 
 ## Privacy and redaction
 
@@ -225,4 +224,4 @@ Refresh after actual new evidence, preserving original source/provider clocks an
 
 ## Compaction and supersession
 
-Git and dated records preserve earlier phases. ADR not required: exact reviewed diagnostics-only owner selection inside existing native consumer/publisher contracts; no new schema, durable owner, release, approval or lifecycle authority. Neither failed seed nor merged source closes broader parent acceptance.
+Git and dated records preserve earlier phases. ADR not required: bounded failure-only operational quota observation inside the existing publisher; no new schema, durable owner, release, approval or lifecycle authority. Neither failed seed nor merged source closes broader parent acceptance.

@@ -21,6 +21,36 @@ public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
 
+## Failure-only core quota observation — 2026-12-09
+
+Controlled publisher `48265488688/1` at actual main `a76769ad` reported the
+safe capture category `rate_limited`. Its recovery step passed; no artifact or
+deployment followed. Earlier generic failures remain unclassified. The failed
+request's endpoint, quota scope and reset are still unknown.
+
+After a source-capture failure only, the existing publisher now invokes one
+isolated stdlib diagnostic with `python3 -I`. It reads only fixed
+`https://api.github.com/rate_limit`, at most once anonymously and once with
+the existing validated job token, with ordinary TLS, no redirects, no-cache
+headers and no retry. Each request worker stops at ten seconds, followed by
+at most 0.2 seconds of cleanup. At most 64 KiB of body is read; reaching that
+cap refuses. Child stdout/stderr are silenced; only a closed bounded
+projection can cross the process pipe.
+
+The two stdout lines contain only the bucket, state and validated builtin
+integer `core.limit`, `core.remaining`, `core.reset` plus its UTC conversion.
+Invalid, missing or failed data emits `unavailable`. Token, headers, body,
+raw exceptions, identities and other resources are never printed or retained.
+Positive remaining core quota is only an observation: it does not establish
+source admission, permissions or secondary-limit clearance. The capture and
+job stay failed, and no snapshot, artifact or public site data is produced.
+
+Removing the one failure/cancellation-gated step restores the preceding
+workflow exactly. All 13 owner roles, native capture/recovery guards and
+historical inputs remain unchanged. Thirteen quota controls and 47 existing
+guards pass; actual same-run bucket/reset observation remains pending. See
+the [source-only quota review](../evidence/identity-failure-quota-probe-2026-12-09.json).
+
 ## Current closed-diagnostic owner — 2026-12-09
 
 Actual main `eae5198252479ef951e848c0d59b3b373781af6c` ran automatic
