@@ -21,6 +21,32 @@ public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
 
+## Current closed-diagnostic owner — 2026-12-09
+
+Actual main `eae5198252479ef951e848c0d59b3b373781af6c` ran automatic
+publisher `48262040314/1` and new manual seed `48262775757/1`. Both passed
+the exact reviewed recovery step, then failed source capture with the
+generic closed message. Neither deployed or retained a usable artifact.
+The hosted subcause remains unknown. A separate one-shot local `eae`/`736`
+capture passed; its egress and observation clock do not diagnose those runs.
+
+All 13 current owner roles now select merged Relay
+`1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715` from
+[PR #206](https://github.com/egohygiene/relay/pull/206). Only eleven existing
+allowlisted `CaptureError` codes can be added to the same refusal message;
+unknown or arbitrary exceptions stay generic. Collection, source/public
+admission, budgets, privacy, outcomes, native interfaces and all 104 runtime
+normalization/pack/provenance/contract resources remain unchanged.
+
+The existing successful producer receipt's capture-script SHA naturally
+becomes `5630dc00a57c439940dd0fb49885af93c1c8109421883bfb5a957ca11ce80741`.
+No receipt fields or artifact eligibility change. Original `736` historical
+evidence, the three exact reviewed native inputs and original clocks remain
+unchanged. Forty-seven guard tests and exact pin inversion pass. See the
+[dated source proof](../evidence/identity-capture-diagnostic-adoption-2026-12-09.json).
+A new-ID actual publisher must reveal the closed outcome or finish normally;
+no further retry or deployment acceptance is inferred from this source pin.
+
 ## Actual publisher and remaining seed acceptance — 2026-12-09
 
 Actual main publisher `48255990095/1` succeeded at source `8ba5f5a7`, with
@@ -74,7 +100,7 @@ canonical browser navigation and restore remain separate acceptance.
 | --- | --- |
 | Consumer base for this alignment | Identity `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` |
 | Candidate branch | `feat/98-live-intelligence-adoption-20261209` |
-| Current Relay producer, review feed, builder, Compare, provenance and prior recovery helper | `7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
+| Current Relay producer, review feed, builder, Compare, provenance and prior recovery helper | `1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
 | Prior mixed current selection | Native builder `652711b0eae7f01dffad6ddc12df67bab6cd93c6`; current Compare/provenance/source helpers `5d27be5ce1599df883e31f14cd894eb18622c18c` |
 | Intelligence source | Exact publisher revision, or the existing explicitly selected ancestor when Compare is off |
 | Stable Brand Kit source | Existing annotated stable tag/revision and release-owned configuration |
@@ -89,7 +115,7 @@ without extending the core graph schema or inventing a human-review result.
 The advisory decision-validation workflow retains its separate
 `ac2600f4619f64c75a0e499e0540d8f48d516f9c` selection.
 
-## Final merged owner selection — 2026-12-09
+## Earlier merged owner selection — 2026-12-09
 
 Relay [PR #205](https://github.com/egohygiene/relay/pull/205) merged as
 `7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17`, with exact Git tree

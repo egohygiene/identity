@@ -1,0 +1,87 @@
+{
+  "record_type": "identity-closed-capture-diagnostic-owner-adoption",
+  "observed_at": "2026-12-09T08:52:18.258042+00:00",
+  "scope": "Source-only exact immutable owner adoption; hosted capture subcause and next actual producer outcome remain unknown",
+  "consumer_base": "eae5198252479ef951e848c0d59b3b373781af6c",
+  "functional_source": "d8f30d15102e1c913c093caf7db2fcaca89ccf6f",
+  "selected_owner": "1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+  "selected_owner_tree": "3b84eda8859e8b6b7537ac2fb207a0a48e0ac3cd",
+  "reviewed_tree_source": "a8b14719abb380cb445ea66e2a364265cbb5d76b",
+  "current_roles": {
+    "action_calls": 8,
+    "explicit_expected_revisions": 3,
+    "source_binding": 1,
+    "recovery_checkout": 1,
+    "total": 13,
+    "exact_inverse_restores_all_base_workflow_bytes": true
+  },
+  "native_resource_closure": {
+    "files": 178,
+    "only_changed_files": [
+      "actions/repository-intelligence-github-sources/README.md",
+      "actions/repository-intelligence-github-sources/scripts/capture_github_sources.py"
+    ],
+    "all_104_normalization_provenance_pack_runtime_and_contract_resources": "byte-identical",
+    "all_action_metadata_and_inputs": "byte-identical",
+    "all_collection_functions_except_safe_main_refusal_rendering": "exact AST",
+    "new_capture_script_sha256": "5630dc00a57c439940dd0fb49885af93c1c8109421883bfb5a957ca11ce80741",
+    "receipt_provenance_delta": "Existing capture_sha256 reflects the new code bytes; fields and outcome/eligibility semantics do not change"
+  },
+  "diagnostic": {
+    "allowlisted_existing_CaptureError_codes": 11,
+    "unknown_subclass_or_arbitrary_exception": "same generic refusal; no raw message, token, URL or provider body",
+    "refusal_status": 3,
+    "capture_success_status": 0,
+    "budget_privacy_public_admission_source_behavior": "unchanged"
+  },
+  "actual_failed_runs": [
+    {
+      "id": 48262040314,
+      "attempt": 1,
+      "event": "push",
+      "reviewed_recovery_step": "success",
+      "later_capture": "generic denial116ms",
+      "retained_artifacts": 0,
+      "deployment": "skipped"
+    },
+    {
+      "id": 48262775757,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "reviewed_recovery_step": "success",
+      "later_capture": "generic denial5814ms",
+      "retained_artifacts": 0,
+      "deployment": "skipped"
+    }
+  ],
+  "actual_recovery_evidence_limit": "Provider successful step/log only: no retained new archive is independently rehashed. Prior source/native proof is distinct.",
+  "local_capture_observation": {
+    "source": "eae5198252479ef951e848c0d59b3b373781af6c",
+    "owner": "7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17",
+    "observed_at": "2026-12-09T08:37:47.484564+00:00",
+    "outcome": "passed once",
+    "hosted_subcause": "unknown; distinct local egress/clock does not establish hosted transient cause"
+  },
+  "guard_tests_passed": 47,
+  "historical_preservation": "Every original69 bootstrap/8ba-a488 native input and epoch/profile, native helper, existing dated proof, canonical ADR, asset and release selection retains exact bytes. Historical generator remains736.",
+  "remaining": "Root new-ID actual publisher after review; no rerun, new normalizer/deployer, broader CI claim or eligible failed baseline.",
+  "decision_impact": "ADR not required: consume an exact reviewed diagnostics-only owner change through current native contracts and unchanged publisher; no new policy, authority, release or human lifecycle state.",
+  "strict_continuity": {
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "registered_formats": [
+      "date-time",
+      "uri"
+    ],
+    "actual_negative_controls": [
+      "invalid Gregorian date rejected",
+      "invalid URI rejected",
+      "unknown reference key rejected"
+    ],
+    "headings": 12,
+    "lines": 228,
+    "bytes": 14228,
+    "edited_markdown_local_link_targets": 14,
+    "candidate_self_revision": null,
+    "provider_PR": null
+  }
+}
