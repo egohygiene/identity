@@ -1,0 +1,181 @@
+{
+  "status": "actual-first-baseline-qualified-explicit-source-selection",
+  "record": "publication/intelligence-baselines/48288249182-1.json",
+  "record_sha256": "a3baacac5de6b3d640975cd34927261468424882294bd1a959a16895706e8d57",
+  "qualified_at": "2026-12-09T11:13:24.291421+00:00",
+  "source_revision": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+  "relay_revision": "f186bc170b6858a26f8542a0afd246d18aad9414",
+  "workflow_id": 344619491,
+  "workflow_source_sha256": "be4c3aa1054b9a181ceb435eca75c41b29eabb410e4ab00fe8d9196d02136d15",
+  "current_owner_roles": 14,
+  "producer": {
+    "run_id": 48288249182,
+    "run_attempt": 1,
+    "event": "push",
+    "run_url": "https://github.com/egohygiene/identity/actions/runs/48288249182/attempts/1",
+    "whole_conclusion": "success",
+    "required_jobs": "build and deploy success",
+    "completed_at": "2026-12-09T11:11:41Z",
+    "live_step_completed_at": "2026-12-09T11:11:34Z"
+  },
+  "snapshot": {
+    "artifact_id": 16275711832,
+    "archive_sha256": "0801ea544b129bfbd64f86f17fadd8a188eb62817efbba524a79366e10fe12c7",
+    "archive_size_bytes": 62092,
+    "expires_at": "2027-01-08T11:10:36Z",
+    "exact_files": [
+      "projection.json",
+      "snapshot.json",
+      "snapshot-bundle.json"
+    ],
+    "original_observed_at": "2026-12-09T11:09:16Z",
+    "normalization_profile": "search-attribution-v1",
+    "runtime_lock_sha256": "d5c915f16d3ca6cbe8ab5899f586aeb2ffc3f11ec9b91cd57935f0b8015e4830",
+    "boundary": {
+      "repository": "egohygiene/identity",
+      "represented_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+      "snapshot_id": "egohygiene/identity@f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+      "observed_at": "2026-12-09T11:09:16Z",
+      "contract_version": "1.0.0-alpha.2",
+      "snapshot_sha256": "f0c07e89dabe941ab94aaa8b048d0a4b5edff748a510d77af3857ad6f4fd0eb2",
+      "input_sha256": "f0c07e89dabe941ab94aaa8b048d0a4b5edff748a510d77af3857ad6f4fd0eb2",
+      "projection_sha256": "2c6446191d65b674406bd236f9a8562cd66bdf6038acc949d8a4165dcc06da1c",
+      "projection_input_sha256": "2c6446191d65b674406bd236f9a8562cd66bdf6038acc949d8a4165dcc06da1c",
+      "upstream_digest": "sha256:be0383ab67f5b0417463954aa179ceda5ac560eecfd1fcb371355350a88896ac",
+      "collection_coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:15Z",
+          "reason": "filtered"
+        },
+        "decisions": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "complete"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:13Z",
+          "reason": "complete"
+        },
+        "pull_requests": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-09T11:09:14Z",
+          "reason": "incomplete"
+        },
+        "releases": {
+          "collection": "unavailable",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "provider_unavailable"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      }
+    },
+    "native_renormalization": "passed at original source/clock; no input rewrite"
+  },
+  "operational_receipt": {
+    "artifact_id": 16275527222,
+    "archive_sha256": "56f7ccdb111d54d3d97f3e698054f6d24d6c5fe3faffe4759a69f90fc9626042",
+    "retention": "uploaded",
+    "upload_outcome": "success",
+    "status": "unavailable",
+    "baseline_state": "missing",
+    "meaning": "First trusted push/off snapshot, not an available historical comparison."
+  },
+  "publication": {
+    "handoff_artifact_id": 16274712734,
+    "handoff_archive_sha256": "f7b34a218e062343975c330d350e3d98dfaa9188ed30015883ba7a47a8ac0c85",
+    "compare_binding": "absent under reviewed off path; selection is derived from actual native pair",
+    "manifest_sha256": "73469b70ea921d2580c6d192a3b0c1dcb5164bbf9d80d7ec68e17dcda8b2aec6",
+    "site_digest": "sha256:6a5c962c68ed1d8d29525a59a5a5658aa4d975a90494ba2c99ce710fc4825b34",
+    "native_current_and_prior_composition": "exact",
+    "current_live_files": 85,
+    "prior_retained_files": 85,
+    "preserved_Brand_Kit_files": 40,
+    "original_prior_verified_epoch_preserved": true,
+    "source_reviewed_deleted_prior_handoff": "Original 8ba/48257465223/1 handoff is deleted; exact reviewed native inputs and current served85 bytes were verified. No original ZIP re-download or failed-seed eligibility is claimed.",
+    "normal_TLS_observed_at": "2026-12-09T11:13:03.781651+00:00",
+    "independent_live_observed_at": "2026-12-09T11:13:14.177870+00:00",
+    "independent_all85_match": true,
+    "independent_manifest_stable": true
+  },
+  "browser": {
+    "observed_at": "2026-12-09T11:14:09.069Z",
+    "normal_TLS": true,
+    "journey": "organization dashboard \u2192 Identity overview \u2192 Work \u2192 organization",
+    "repository_and_view_context_preserved": true,
+    "five_native_head_assets_exact": true,
+    "failed_requests": 0,
+    "page_errors": 0,
+    "scope": "Actual navigation and head assets; no deterministic screenshot baseline or exercised restore claim."
+  },
+  "coverage": {
+    "original_domain_claims_preserved": true,
+    "unavailable_Releases": "provider_unavailable; no observation manufactured",
+    "partial_domains": [
+      "checks",
+      "pull_requests",
+      "git",
+      "history"
+    ],
+    "uncollected_domains": [
+      "roadmap",
+      "deployments"
+    ],
+    "Journey_window": 8,
+    "historical_256_window_failure": "Unresolved; no history or ADR disposition changed."
+  },
+  "selection_validation": {
+    "exact_six_string_fields": true,
+    "bytes_equal_independently_qualified_record": true,
+    "existing_native_selected_parser": "passed",
+    "source_and_capture_clocks_preserved": true,
+    "requires_artifact_expiry_recheck_at_use": true
+  },
+  "next_and_limits": {
+    "source_only_adoption": true,
+    "new_workflow_helper_trigger_or_schema": false,
+    "manual_inputs": {
+      "release_tag": "v1.0.0",
+      "intelligence_revision": "",
+      "intelligence_compare": "compare",
+      "intelligence_compare_baseline": "Exact JSON from the named committed record",
+      "intelligence_review_plan": ""
+    },
+    "merge_scheduling": "Root freezes first fleet projection/dispatch before merging this watched publication source; root then qualifies the resulting automatic publisher and existing manual Compare.",
+    "actual_later_Compare_delta": "Pending; inspect genuine B/current native difference without inventing progress or weakening coverage.",
+    "manual_dispatch_authorization": "A separate root-reviewed Identity Compare dispatch remains; no trigger or authorization path is added.",
+    "failed_prior_seeds": "Remain ineligible despite intrinsic pair or successful deployment substeps.",
+    "parent_milestones": "Release/platform/creative/full CI, wider fleet, exercised restore and human decision acceptance remain separate.",
+    "ADR": "ADR not required: exact consumer-owned baseline selection and evidence within the existing manual publisher/retention contract; existing human states remain unchanged.",
+    "requires_new_main_successor_before_manual_Compare": true
+  }
+}

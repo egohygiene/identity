@@ -7,26 +7,28 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T11:03:39.242274+00:00'
+  updated_at: '2026-12-09T11:18:49.127103+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Retain an exact standalone native snapshot on trusted current main pushes using the existing publisher
-    and merged public-admission owner; preserve manual modes and whole-producer eligibility.
+  purpose: Adopt the exact first wholly successful Identity native baseline as a reviewed six-string source record
+    for a later genuine manual Compare.
   includes:
-  - One push/off artifact step after actual source upload and native build success; optional Intelligence directory
-    and baseline fields omitted.
-  - All fourteen current owner roles select merged Relay f186bc170b6858a26f8542a0afd246d18aad9414; original pair,
-    site and private receipts remain unchanged.
+  - Actual main-push48288249182/1 at sourceI with fourteen coherent RelayR2 roles; genuine ordinary pair, mandatory
+    receipt and exact native site/source joins.
+  - Exact qualified six-string baseline record, original capture/expiry, separate actual whole/native/current/prior/live/browser
+    evidence and truthful partial coverage.
+  - Focused source-only adoption through the existing publisher; workflow, helper, triggers, source guards, protected
+    files and untracked generated caches remain exact.
   excludes: &id001
-  - 'Source/local replay only: no new hosted capture, upload, successful producer, seed eligibility, live deployment
-    or Compare claimed.'
-  - Prior manual dispatch returned401; later authenticated read succeeded but dispatch is unverified. No trigger,
-    retry, proxy or authorization workaround added.
-  - Native release/platform/creative, full CI, historical Journey repair, fleet/Compare and exercised restore remain
-    separate gates.
+  - Actual later manual Compare and its genuine delta, native comparison receipt, served Compare bytes and subsequent
+    recovery remain pending.
+  - This baseline is one qualified historical point with January8artifact expiry; no mutable latest-pointer, permanent
+    availability or source/clock rewrite is implied.
+  - Historical failed seeds remain ineligible; the 256-commit Journey failure, broader CI, release/platform/creative,
+    exercised restore and human ADR acceptance remain separate.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -38,119 +40,107 @@ scope:
   - ARCHITECTURE.md
   - ROADMAP.md
   - docs/decisions/policy-reference.json
+  - docs/decisions/ADR-0022-decisions-publication-composition.md
   - .github/workflows/publish-brand-kit.yml
   - scripts/identity_decisions_publication.py
-  - docs/publication/IDENTITY_PAGES.md
+  - publication/intelligence-baselines/48288249182-1.json
+  - docs/evidence/identity-intelligence-baseline-48288249182-1.json
   - docs/publication/INTELLIGENCE_CANDIDATE.md
-  - publication/recovery/prior-native-48257465223-1/README.md
-  - docs/evidence/identity-prior-refresh-2026-12-09.json
-  - docs/evidence/identity-publication-recovery-2026-12-09.json
-  - docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json
-  - docs/evidence/identity-capture-diagnostic-adoption-2026-12-09.json
-  - docs/evidence/identity-failure-quota-probe-2026-12-09.json
   - docs/evidence/identity-trusted-push-snapshot-2026-12-09.json
+  - publication/recovery/prior-native-48257465223-1/README.md
 work:
-  objective: Deliver trusted-push standalone native retention with fourteen coherent merged-owner bindings, then
-    qualify the existing automatic publisher's actual ordinary artifact and whole outcome.
+  objective: Review and merge one explicit actual baseline selection, then qualify a genuine successor through the
+    existing current-main manual Compare path.
   success_conditions:
-  - Only noncancelled successful push/off with current main publisher/source/event equality, real source upload
-    ID/digest and native build success selects retention.
-  - No Intelligence directory or baseline selection is supplied; public site, manual Compare and native recovery
-    guards retain their bytes and semantics.
-  - Exact source inversions, 22 caller predicates, six source cases and original-time intrinsic native retention
-    pass with failed historical producer still quarantined.
-  - Only a later exact provider artifact plus whole-producer success can satisfy baseline or fleet admission.
+  - The record is byte-exact to the independently qualified six-string selection from actual whole-success48288249182/1;
+    native parser accepts its real lease/artifact/source/run/attempt.
+  - Original sourceI/11:09:16Z, exact ZIP/native/runtime/profile, complete native85current/85prior, BrandKit40 and
+    all85normal-TLS/browser evidence retain distinct clocks.
+  - All fourteen R2 pins, workflow/helper/guards and protected inputs are byte-exact; all399untracked cache/staging
+    entries remain unchanged.
+  - Later actual manual Compare must be available/refreshed and match its actual native/current/comparison artifacts
+    and served bytes; no progress or comparison is fabricated.
   active_issue:
     provider: github
     id: egohygiene/identity#98
     url: https://github.com/egohygiene/identity/issues/98
   next:
     kind: action
-    id: qualify-trusted-push-native-snapshot
-    description: Root reviews the coherent source and observes its existing automatic main-push publisher. Qualify
-      actual capture, ordinary three-file snapshot, handoff and whole outcome before any baseline admission; no
-      manual dispatch or retry is added.
+    id: review-baseline-source-and-run-genuine-current-Compare
+    description: Root reviews this bounded baseline source after the first fleet freeze, merges to a genuine successor,
+      qualifies its automatic publisher, then uses existing manual Compare with the exact B record and inspects
+      the actual native/live delta.
     readiness: ready
     references:
-    - https://github.com/egohygiene/identity/pull/192
     - https://github.com/egohygiene/identity/issues/98
+    - https://github.com/egohygiene/relay/issues/152
+    - https://github.com/egohygiene/identity/actions/runs/48288249182/attempts/1
     depends_on: []
 state:
   base:
-    revision: 67b57306a9e4b7db792132f45f5ca5786df61152
+    revision: f153c2ad5d96d50fd7219def8c55ce03a83110ee
     ref: refs/heads/main
-    verified_at: '2026-12-09T11:00:46.158046+00:00'
+    verified_at: '2026-12-09T11:13:24.291421+00:00'
   candidate:
-    branch: feat/98-trusted-push-snapshot-20261209
+    branch: feat/152-identity-baseline-adoption-20261209
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/identity#192
-      url: https://github.com/egohygiene/identity/pull/192
+    pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-09T11:00:46.158046+00:00'
-    default_branch_revision: 67b57306a9e4b7db792132f45f5ca5786df61152
+    observed_at: '2026-12-09T11:14:09.069Z'
+    default_branch_revision: f153c2ad5d96d50fd7219def8c55ce03a83110ee
     issue_state: open
-    pull_request_state: draft
-    notes: Public feature C0=07da/C1=f17f are distinct from unchanged main67. R2 is merged upstream; current caller
-      is still draft. Last actual publisher48270228303/2 failed rate_limited after recovery, deploy skipped/artifacts0.
-      No new native/current pair or live observation is inferred.
+    pull_request_state: not-applicable
+    notes: PR192 is merged as actualI. Producer48288249182/1 succeeded through both jobs; native pair/current/prior/live/browser
+      proof is complete. This source candidate has no new provider write, PR, self revision or later Compare result.
   parallel_changes:
-  - provider: github
-    id: egohygiene/relay#208
-    url: https://github.com/egohygiene/relay/pull/208
   - provider: github
     id: egohygiene/relay#152
     url: https://github.com/egohygiene/relay/issues/152
+  - provider: github
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
   - provider: github
     id: egohygiene/pace#13
     url: https://github.com/egohygiene/pace/issues/13
 review:
   status: partial
-  reviewed_at: '2026-12-09T11:03:39.242274+00:00'
+  reviewed_at: '2026-12-09T11:18:49.127103+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Actual first publisher completion
+  - command: Actual provider, mandatory snapshot/receipt and native pair/site qualification
     outcome: passed
-    observed_at: '2026-12-09T07:57:04Z'
-    notes: Historical48255990095/1 at8ba/736 completed; native85current/62prior were qualified separately.
-      Normal-TLS org-to-Identity-to-Work-to-org browser proof was observed at2026-12-09T08:06:28.430Z,
-      distinct from producer completion and current candidate.
-  - command: Actual current failed publisher and closed core observations
-    outcome: failed
-    observed_at: '2026-12-09T09:59:46Z'
-    notes: '48270228303/2 source67/1bc: recovery log success, capture rate_limited, deploy skipped/artifacts0. Anonymous
-      core60/0 reset10:26:02Z; auth5000/4955 reset10:58:52Z. Core-only telemetry is not secondary/source-admission
-      clearance.'
-  - command: Public C0/C1 source readback and merged R2 owner
+    observed_at: '2026-12-09T11:13:24.291421+00:00'
+    notes: Whole mainpush48288249182/1 completed11:11:41Z. Exact seed16275711832 ZIP0801ea54, receipt16275527222
+      and d5/search pair re-normalize and join native source/site. Off handoff has no compare field.
+  - command: Actual complete current/prior native and normal-TLS live proof
     outcome: passed
-    observed_at: '2026-12-09T11:00:46.158046+00:00'
-    notes: Actual07da trusted-push component and f17f coherent workflow trees match frozen review; all14roles select
-      actual merged R2. Fourteen inverse scalars restore C0; removing19lines restores main67-equivalent tree.
-  - command: Authored caller predicate and unchanged source-binding guard
+    observed_at: '2026-12-09T11:13:03.781651+00:00'
+    notes: Native current/prior85 each and BrandKit40 match; manifest73469b70/site6a5c962c exact. Prior original
+      epoch1796803627 and deleted-handoff lineage preserved; failed old seed is not eligible.
+  - command: Independent all85 live and actual organization navigation browser proof
     outcome: passed
-    observed_at: '2026-12-09T10:40:45.300357+00:00'
-    notes: 22 caller predicates and six exact source/main/publisher cases pass. Five in-memory coverage controls
-      admit initial unavailable Releases but deny failed domain, absent observations and coverage regression; these
-      are not invented captures.
-  - command: Exact native historical pair retention and no-composition path
+    observed_at: '2026-12-09T11:14:09.069Z'
+    notes: "Independent all85 bytes and stable manifest pass at11:13:14Z; normalTLS org\u2192Identity\u2192Work\u2192\
+      org preserves repository/view context, five exact head assets, no failed requests/page errors. No restore/screenshot\
+      \ baseline claim."
+  - command: Exact source record, existing native six-string selector and bounded source preservation
     outcome: passed
-    observed_at: '2026-12-09T10:40:45.300357+00:00'
-    notes: Original failed8ba pair remains at08:05:37Z/source8ba under exactd5 runtime. Intrinsic retention passes
-      with missing baseline/noComparison; empty directory loads no composer. All85site/95handoff/original pair and
-      receipt bytes exact. Failed whole producer remains ineligible.
-  - command: Prior47 native publication and13 quota guards
-    outcome: limited
-    observed_at: '2026-12-09T09:19:20.415932+00:00'
-    notes: Previous passing source evidence carried forward by exact protected helper/test/input bytes; not rerun
-      for isolated caller/ref changes. Original reviewed recovery inputs and69bootstrap unchanged.
-  - command: Strict continuity formats, budgets and source checks
+    observed_at: '2026-12-09T11:18:49.127103+00:00'
+    notes: Record equals actual qualified B bytes; existing native selector accepts exact IDs/digests/lease. Only
+      record, dated evidence, focused guide and continuity change; workflow/helper/fourteen pins and all399untracked
+      entries stay exact.
+  - command: Strict a725 schema/real formats, three negatives, twelve headings, budgets, links and whitespace
     outcome: passed
-    observed_at: '2026-12-09T11:03:39.242274+00:00'
-    notes: Pinned a725 schema, real date-time/URI formats and three negatives, twelve headings and budgets checked
-      before handoff. Duplicate-free YAML and Bash/structural checks; actionlint unavailable.
+    observed_at: '2026-12-09T11:18:49.127103+00:00'
+    notes: Required before handoff; invalid Gregorian date-time, invalid URI and closed reference unknown-key controls
+      must reject. Containing self revision/PR remain null.
+  - command: Later genuine current-main manual Compare/native delta/live qualification
+    outcome: not-run
+    observed_at: '2026-12-09T11:18:49.127103+00:00'
+    notes: Root owns review, source merge and dispatch. First fleet map/clock is already frozen separately; this
+      source supplies no later current pair, available comparison, native comparison upload or served Compare proof.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -166,7 +156,7 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Identity trusted-push native snapshot retention
+# Identity first actual baseline adoption
 
 ## Purpose and precedence
 
@@ -174,46 +164,46 @@ User/runtime, scoped instructions, actual provider/source facts and canonical ow
 
 ## Resume protocol
 
-Read the publisher, current retention proof and publication guide. Distinguish actual main67, public feature07da/f17f and merged RelayR2. Matching main workflow changes already select the existing automatic publisher; no dispatch or new trigger is added.
+Read the exact baseline record, dated actual proof and existing manual guide. Verify mutable main, artifact access/expiry and root source review before merge or dispatch. Treat older generated caches and failed seed artifacts as separate immutable evidence.
 
 ## Current objective and success conditions
 
-Retain the exact native current pair as an ordinary artifact on trusted main push/off after source upload and native build succeed. Preserve public HTML, manual modes, prior recovery and all whole-producer baseline/fleet gates.
+Select the genuine first whole-success native baseline in source, then compare a genuine successor through the existing publisher. Preserve original clocks, closed six-string selection, exact fourteen owner bindings, private/public separation and all native/whole-producer guards.
 
 ## State snapshot
 
-PR192 is a draft at public coherent workflow `f17f2fe393963f1415aa9636f23cc72578a9060e`, preceded by actual trusted-push component `07da06bcd1e15115c8640eb33031adf1d0207758`. Main remains `67b57306a9e4b7db792132f45f5ca5786df61152`. Last actual push48270228303/2 failed rate_limited after successful recovery; deployment skipped and artifacts absent. No newer capture or live-byte proof exists here.
+PR192 merged as actual main `f153c2ad5d96d50fd7219def8c55ce03a83110ee`; automatic48288249182/1 completed both jobs successfully. Native/current/prior/live and normal-TLS browser proof are complete. This source branch has no provider write, PR, containing self revision or later Compare result.
 
 ## Completed and material changes
 
-The new push_snapshot step requires success, noncancellation, push/off, unchanged default-main publisher=intelligence=event binding, source upload success/nonempty ID+digest and native build success. Existing action ports supply exact source-directory, producer as-of, search-attribution-v1, expected-baseline none and30days. There is no mode port, Intelligence directory or selected baseline; the standalone path exits before loading any HTML composer. Manual/off/release behavior and current compare.selection_candidate remain unchanged.
+[Baseline48288249182/1](publication/intelligence-baselines/48288249182-1.json) is copied byte-exact from the independently qualified actual native artifact. It contains only six strings and names seed16275711832, exact ZIP0801ea54, original sourceI/run/attempt and native digest lease. Its original11:09:16Z capture and January8expiry remain unchanged. This is an explicit reviewed selection, not a new registry or latest pointer.
 
-All14current roles select actual merged `f186bc170b6858a26f8542a0afd246d18aad9414` from Relay208. Anonymous Git fences surround capture; optional token is used only for already-public repository metadata/Work/Health. Releases/refs/assets remain anonymous, with original scope, public/identity checks and shared budgets. Producer selfSHA changes naturally; historical receipts/generators/clocks remain exact. Requested unavailable Releases may seed alongside observed domains; any failed domain/stale/invalid snapshot still refuses, as does later coverage regression.
+The [actual proof](docs/evidence/identity-intelligence-baseline-48288249182-1.json) separates whole producer, mandatory operational receipt, native pair/site join, complete current/prior85, BrandKit40, all85TLS bytes and browser navigation. Push/off correctly has no compare binding and an unavailable/missing-baseline operational receipt. All failed previous seeds remain quarantined.
 
 ## Validation and review evidence
 
-The [current source proof](docs/evidence/identity-trusted-push-snapshot-2026-12-09.json) binds actual public07da/f17f and mergedR2. Exact14-scalar inverse restores C0; exact19-line removal restores preceding workflow.22 caller predicates/six source cases/five policy controls pass. Original failed8ba/08:05:37Z pair passes intrinsic native d5 retention with missing baseline/no comparison, without changing85site/95handoff files or original pair/receipt. This is no new current67 snapshot or eligible producer. Protected47/13 guard source evidence is carried forward, not rerun. Strict continuity checks preserve real formats, negative controls, twelve headings and budgets; actionlint is unavailable.
+The existing native selection parser accepts the exact six fields/lease. Snapshot/projection and d5/search profile re-normalization, complete native site replay and source joins are independently qualified at original clocks. Actual browser11:14:09Z preserves organization→Identity→Work→organization context and five exact head assets with no failed requests/page errors. Only four source/documentation files change; fourteen R2 pins, workflow/helper/protected files and399untracked entries are preserved. Strict continuity formats/negative controls, twelve headings, budgets, links and whitespace are required before handoff.
 
 ## Blockers, risks, unknowns, and deferred work
 
-An earlier manual dispatch returned401; a later authenticated read succeeded, but dispatch remains unverified. No retry, trigger or authorization workaround is added. Existing automatic push publication may still fail capture or later guards. Core quota observations identify no failed endpoint or secondary limits. Whole-producer success and exact artifact/native/source identity remain necessary; failed8ba seed stays quarantined. Historical256Journey errors, broader CI/platform/release/creative and exercised restore gates remain open.
+Actual later manual Compare remains pending. Artifact access/expiry must be rechecked at use. Releases are unavailable/provider_unavailable; checks/PRs/Git/history are partial and Roadmap/Deployments uncollected. The eight-commit Journey canary does not resolve historical256errors. Broader CI/native release/platform/creative, wider fleet, exercised restore and human acceptance remain separate.
 
 ## Next dependency-ready work
 
-Root reviews/merges the coherent source, then qualifies the existing automatic new main-push run: actual capture, standalone three-file snapshot/ZIP identity, private handoff, prior recovery and whole producer/live outcome. No manual dispatch, retry or eligibility claim follows from source review alone. Later Compare requires a genuine second compatible successful producer and explicit selection.
+Root reviews this source; the first fleet map/as-of is already frozen. Merge produces a genuine successor and selects the existing automatic publisher through watched publication paths. Qualify that complete outcome, then dispatch existing current-main Compare with v1.0.0, empty revision/review plan and exact baseline JSON. Require available/refreshed native comparison, separate two-file receipt artifact, actual delta inspection and served Compare proof; no trigger/helper/schema or coverage waiver is introduced.
 
 ## Parallel changes and reconciliation
 
-Relay208/R2 is merged with source/protocol/resource review; it is not a current Identity runtime result. Relay152 and Pace13 retain Compare/fleet acceptance. Root owns public source writes, PR192, merge and any authorized provider actions. Existing separate two-file comparison retention, declared external ADR refs, eight-commit Journey canary and unresolved256failure are preserved. All earlier dated source/recovery/comparison/quota proofs remain byte exact.
+Fleet uses the same qualified firstB pair with its independently frozen clock; this source does not replace it. Relay152/Pace13 retain genuine Compare/fleet gates. Root owns provider operations and source ordering; peers retain independent actual artifact/current/prior/live/browser proof. Existing recovery records, canonical ADRs/assets and historical receipts are unchanged.
 
 ## Privacy and redaction
 
-Only public IDs, digests, bounded provider facts and source review enter this checkpoint. Original captures, private handoffs, operational JSON, tokens, signed URLs and ancestral archives do not enter public site output. No private conversation or machine path is retained.
+Only public source/run/artifact IDs, digests, bounded outcomes and clocks enter source. Raw captures, private handoffs, operational payloads, tokens, signed URLs, private paths and conversation text stay absent. Older untracked caches are preserved and uncommitted.
 
 ## Handoff update protocol
 
-Refresh after actual provider evidence, keeping original capture/source/verified epochs, failure and deleted-artifact lineage distinct. Validate strict a725 formats/negative controls, twelve headings, budgets and links. Containing self revision remains null; known draft PR is linked without claiming its new candidate merged.
+Refresh after actual evidence changes, keeping source/capture/provider/live/browser clocks distinct and failed outcomes intact. Use reachable source links, exact artifact/attempt and bounded claims. Validate a725 formats/three negatives, twelve headings, budgets and links; containing self revision stays null.
 
 ## Compaction and supersession
 
-Git and immutable dated records preserve prior phases. ADR not required: routine caller adoption of the existing ordinary-artifact interface and merged owner within the same publisher. No new durable registry, release, deployer, scheduler, source scope or human lifecycle authority is introduced. Parent acceptance remains open.
+Git and dated evidence preserve earlier phases. ADR not required: exact consumer-owned baseline selection and actual evidence inside the existing manual publisher/retention contract. No normalized Work is authored, policy or lifecycle state changed, new durable owner/schema/deployer introduced, or parent milestone inferred complete.
