@@ -173,12 +173,13 @@ def check_live(item, deadline):
     return checked
 
 
-def verify_live(site, evidence, attempts=6, delay=5):
+def verify_live(site, evidence, attempts=36, delay=5):
+    """Poll the exact inventory within the existing 180-second absolute budget."""
     report_path = safe_path(evidence, "live-verification.json")
     if site.resolve() == evidence.resolve() or site.resolve() in evidence.resolve().parents:
         raise ValueError("verification evidence must remain outside the public site")
     report = {"schema": "identity.decisions-live-verification/v1", "canonical_url": CANONICAL_URL,
-              "result": "failed", "attempts": 0, "checked_files": []}
+              "result": "failed", "attempts": 0, "checked_files": [], "first_failure": None}
     deadline = time.monotonic() + 180
     try:
         consumer, manifest_digest, records = expectations(site, evidence)
@@ -193,6 +194,12 @@ def verify_live(site, evidence, attempts=6, delay=5):
             if len(checked) == len(records) and all(r["result"] in ("passed", "unavailable") for r in checked):
                 report["result"] = "passed"
                 break
+            if report["first_failure"] is None:
+                report["first_failure"] = {
+                    "attempt": attempt + 1,
+                    "observed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                    "checked_files": [dict(item) for item in checked if item["result"] == "failed"],
+                }
             if time.monotonic() + delay >= deadline:
                 break
             if attempt + 1 < attempts and time.monotonic() + delay < deadline:
