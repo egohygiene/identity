@@ -1,0 +1,114 @@
+{
+  "record_type": "identity-current-publication-recovery-review",
+  "observed_at": "2026-12-09T06:49:25.127045+00:00",
+  "scope": "Local source/recovery qualification only; root owns provider writes and coherent integration",
+  "base_revision": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+  "functional_commits": [
+    "3514394504a194c458742e3ff3c6fe628982629d",
+    "aa5dbc06bd671b841f6a4a76f964376530a16c16",
+    "80ec8a63c630d8970779d0bbe1ecd60d60b83b8e"
+  ],
+  "issues": [
+    "https://github.com/egohygiene/identity/issues/98",
+    "https://github.com/egohygiene/identity/issues/176",
+    "https://github.com/egohygiene/relay/issues/101"
+  ],
+  "failed_provider": {
+    "run": 48054618762,
+    "attempt": 1,
+    "source": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+    "job": 147436794971,
+    "step": "Retain verified bytes from the prior public deployment",
+    "error": "HTTP404",
+    "local_base_reproduced": true,
+    "cause": "Stale October 10 recovery selection: obsolete assets/index-qjB4MXXo.js is404 and index.html digest changed. CNAME serves and matches.",
+    "original_record_preserved_sha256": "ff0ba18053b09e1a53ed8345c5d2947a737d670ff0bc92b342f90a15d53ec2a9"
+  },
+  "prior_actual_publication": {
+    "run": 39126442617,
+    "attempt": 1,
+    "source": "69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc",
+    "generator": "f19b65b3f8bd8466884dee5529fa77f2430440b6",
+    "original_pages_artifact": 12136720208,
+    "original_pages_zip_digest_from_log": "fb62bcde35b68d828acd599e5e33749d3203c779a0526d325c41726966e13785",
+    "original_archive_available": false,
+    "original_archive_rehashed": false,
+    "original_upload_paths": 62,
+    "original_upload_log_sha256": "b76142c997782bfccb4786c6fdf0e6c01219eb53fd0509ba7c2f455b3949dd17"
+  },
+  "actual_current_byte_capture": {
+    "observed_at": "2026-12-09T06:29:58.622423Z",
+    "brand_kit_files": 40,
+    "native_intelligence_files": 21,
+    "decisions_alias_files": 1,
+    "total_files": 62,
+    "site_digest": "sha256:e603f6ab09f4ad25e786d66b31c5ffaf8b3412e6834c24650b6dc58076ba1fb3",
+    "archive_sha256": "sha256:850d6a2a662bc84586f6617537a12884b231c20fed67ff83895c116acfee6dce",
+    "manifest_sha256": "sha256:e5fd09fce2015dca9ee917de12afa12743cd600d19cca60eb5350219c8a1d01e",
+    "brand_kit_site_digest": "sha256:90f678ed3263cb7ec5e3c013b4f9d44cc8531ae2a6d07eb34a155bf71825c87d",
+    "brand_kit_archive_sha256": "sha256:0ad10ea97b893eb45920580cfda771bc2a18c8773e4909b19bea7e141aa84dea",
+    "native_helper_sha256": "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2cd077",
+    "native_verification_epoch": 1792325759,
+    "epoch_role": "New native historical replay at the original provider completed bound; not the expired private receipt epoch",
+    "maximum_source_age_seconds": 604800,
+    "new_deployment_eligibility": "not established; historical source refuses at current deployment epoch"
+  },
+  "repeatable_handoff_replay": {
+    "scope": "Two explicitly synthetic predecessor handoffs; exact real Relay44ac native verification and actual captured RI bytes; no provider/deployment claim",
+    "positive_cases": 2,
+    "negative_cases": 10,
+    "positive_result": "Two synthetic provider handoffs with actual captured RI/native 44ac validation select changed Brand Kit script filenames;63-file complete archives retain empty authenticated control without HTTP claim and exclude ancestral archives.",
+    "negative_results": [
+      "binding",
+      "epoch",
+      "extra",
+      "control",
+      "manifest",
+      "changing",
+      "archive",
+      "ancestry",
+      "expiry",
+      "generator"
+    ],
+    "partial_committed_outputs": false,
+    "real_new_provider_handoff_acquisition": "not yet run; requires the first root-owned actual publication"
+  },
+  "provider_limits": {
+    "complete_run_history_maximum": 100,
+    "per_run_attempt_maximum": 10,
+    "observed_runs": 27,
+    "observed_maximum_attempt": 1,
+    "on_overflow": "refuse; reviewed profile or recovery refresh required",
+    "archive_bytes_maximum": 67108864,
+    "expanded_bytes_maximum": 134217728,
+    "members_maximum": 512,
+    "api_body_bytes_maximum": 2097152
+  },
+  "source_preservation": {
+    "original_rollback_record": "byte-identical at original path",
+    "existing_Brand_Kit_capture_guard": "unchanged",
+    "approved_native_pack_masters_and_human_dispositions": "unchanged",
+    "events_jobs_permissions_concurrency_and_output_maps": "unchanged",
+    "new_execution": "Bounded read-only acquisition plus existing native verification; no prior site code executed",
+    "credentials": "Fixed API origin only; bounded printable token; fresh anonymous signed-storage requests; fixed safe error text"
+  },
+  "checks": {
+    "existing_publication_methods": 17,
+    "new_acquisition_methods": 20,
+    "focused_total": 37,
+    "native_current_bootstrap": "passed with actual canonical HTTPS/provider reads",
+    "native_handoff_fixture_positive": 2,
+    "native_high_level_negative": 10,
+    "duplicate_free_YAML": "passed",
+    "all_original_and_new_Bash_blocks": "passed",
+    "actionlint": "not found in agent PATH; no pass claimed",
+    "new_hosted_publication": "not yet run",
+    "restore_exercised": false
+  },
+  "decision_impact": "ADR not required: implement existing consumer-owned predecessor retention with native contracts and unchanged publication authority. ADR0019 is accepted; ADR0022 and other proposals keep their existing human disposition.",
+  "remaining": [
+    "Integrate the separately reviewed uniform F caller pins, verified external ADR references and explicit 8-commit canary before any auto-triggering main merge.",
+    "Qualify the actual root-owned publication and subsequent real handoff/seed path, then canonical native-brand/navigation and complete retained recovery.",
+    "No new stable release, creative approval, native Mac/Windows support, whole-fleet acceptance or parent issue closure is inferred."
+  ]
+}
