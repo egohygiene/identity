@@ -130,7 +130,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          recovery="publication/decisions-rollback.json"
+          recovery="publication/recovery/decisions-rollback-2026-12-09.json"
           revision="$(jq --exit-status --raw-output '.consumerRevision' "${recovery}")"
           site_digest="$(jq --exit-status --raw-output '.siteDigest' "${recovery}")"
           deployment_url="$(jq --exit-status --raw-output '.deploymentUrl' "${recovery}")"
@@ -312,7 +312,7 @@ jobs:
         run: >-
           python3 scripts/identity_decisions_publication.py
           --operation capture-rollback
-          --rollback-record publication/decisions-rollback.json
+          --rollback-record publication/recovery/decisions-rollback-2026-12-09.json
           --canonical-url "${CANONICAL_URL}"
           --evidence-directory .relay/repository-intelligence-deployment
 

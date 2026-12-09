@@ -1,0 +1,267 @@
+{
+  "schema": "identity.decisions-publication-rollback/v1",
+  "consumerRevision": "69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc",
+  "deploymentUrl": "https://identity.egohygiene.io/",
+  "observedAt": "2026-12-09T05:44:26.800320+00:00",
+  "captureMethod": "Fresh canonical HTTPS bytes for the exact Brand Kit subset of the original successful composed Pages upload inventory",
+  "capturedFiles": 40,
+  "files": [
+    {
+      "path": "CNAME",
+      "bytes": 23,
+      "sha256": "sha256:e1caced0d54a7a591d54d7d7f5cf6df8daecbe23299fa99c5bff3a03933752f7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1727,
+      "sha256": "sha256:73b7ebf4fef7eaa6866efa88c1879cfecf0202279172c4ce5ea21eeafb22bf82"
+    },
+    {
+      "path": "assets/index-BNOKh7NO.css",
+      "bytes": 12884,
+      "sha256": "sha256:74e02b7fc5dc415224837eff002f6fe6c062eafec72e661977f2cbd70d6cd73e"
+    },
+    {
+      "path": "assets/index-C6ako_I6.js",
+      "bytes": 225228,
+      "sha256": "sha256:4be70d53372b4024f8941d6af2184237e8d0868d9bb49efbe77397f0d5fe9a69"
+    },
+    {
+      "path": "brand/avatar-square.svg",
+      "bytes": 2364,
+      "sha256": "sha256:093aa646fc0a720d118c8b932068bc11b90db1fcc159abf63a97a3580f69c10d"
+    },
+    {
+      "path": "brand/banner-hires.webp",
+      "bytes": 12898,
+      "sha256": "sha256:48b5c8f91538362856f21dfca16b274bbf2dddad23a228905a8d95074f32c60f"
+    },
+    {
+      "path": "brand/banner-readme.svg",
+      "bytes": 3406,
+      "sha256": "sha256:0507b9f8ff011642097032c35baf3fab996654db3ff074f10c16077f957b062e"
+    },
+    {
+      "path": "brand/banner-readme.webp",
+      "bytes": 11962,
+      "sha256": "sha256:a6171b1b38c1ac1023d2b102fda89060d82081b4be81041ad5360df347b560d2"
+    },
+    {
+      "path": "brand/emblem.svg",
+      "bytes": 2387,
+      "sha256": "sha256:20e5cd2edaac53f81343ec5c8e6557ab049339e0c907d9641a822eab7554d97c"
+    },
+    {
+      "path": "brand/lockup-horizontal.svg",
+      "bytes": 2531,
+      "sha256": "sha256:5cece16fe478fdd42a1a91f47546db3fe860ec7af07682e68397977a28e41eed"
+    },
+    {
+      "path": "brand/open-graph.svg",
+      "bytes": 2707,
+      "sha256": "sha256:50fab81e6ba7d90e27d99a7ef9798927d0f9a9fc2b2e07de8252290293176ab5"
+    },
+    {
+      "path": "brand/social-preview.svg",
+      "bytes": 3338,
+      "sha256": "sha256:619714e55ee1c8b39236838e429e80cacaf9480612052850d730ebe62e3f15db"
+    },
+    {
+      "path": "brand-kit/index.html",
+      "bytes": 596,
+      "sha256": "sha256:2d89abc3df0c1cc48d5405c7381a6351381656ac65ad81a9c289a633a635bd4d"
+    },
+    {
+      "path": "guidelines/color-palette.svg",
+      "bytes": 4876,
+      "sha256": "sha256:6a6683766f9ed077624cb85ae3af605619e3b3497c282bd96e77f379922f1a0e"
+    },
+    {
+      "path": "guidelines/design-system.svg",
+      "bytes": 3764,
+      "sha256": "sha256:7250bf2e61728c6bef5a9ef02b71cebbc63aab982486d2ae69dd0cd1d5c09f1a"
+    },
+    {
+      "path": "guidelines/usage-guidelines.svg",
+      "bytes": 3683,
+      "sha256": "sha256:95dec8fc5cc80758082e2f5aad8b409928d4436f3382ba99ad6bef957dca76c5"
+    },
+    {
+      "path": "index.html",
+      "bytes": 49672,
+      "sha256": "sha256:63b7d7fc843d9b7cec7b36f5811dcbb1350a29902f4bc578df8a35c91c912ed8"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 3031,
+      "sha256": "sha256:5d0c175222b859c221b767407d6ec7bafca99094d55dce34b8faa9e496cbaf10"
+    },
+    {
+      "path": "packages/identity-brand-kit-v1.0.0.SHA256SUMS",
+      "bytes": 202,
+      "sha256": "sha256:6dd9b1c2f8739c74eea221da6c8e41b22c5da7159cdd41e8ff43abe428046bd1"
+    },
+    {
+      "path": "packages/identity-brand-kit-v1.0.0.manifest.json",
+      "bytes": 5569,
+      "sha256": "sha256:728e6030fd8c981b00fc31f6aec5c736e33c820432d56e12b73ffb348809fbaa"
+    },
+    {
+      "path": "packages/identity-brand-kit-v1.0.0.zip",
+      "bytes": 74949,
+      "sha256": "sha256:fc98043b6629fa6b87f12613eeec80e6434c0cac10f7c75c91eeb2189db9f1e4"
+    },
+    {
+      "path": "reference/avatar-square.webp",
+      "bytes": 6984,
+      "sha256": "sha256:047b2c8810815d46e7391a033e2b601c8129e4a8a5459c860138ada8ce67f3b3"
+    },
+    {
+      "path": "reference/color-palette.webp",
+      "bytes": 2486,
+      "sha256": "sha256:2a073d229a67bb7a97edf5bb83c4fd4547d6f3eaaeb53659fa7aafb148a1ee8c"
+    },
+    {
+      "path": "reference/design-system.webp",
+      "bytes": 2398,
+      "sha256": "sha256:a2b160ad9221bb0566c4c07ef9d575c1739f963ecfbb79a0ace0a50910c735e5"
+    },
+    {
+      "path": "reference/lockup.webp",
+      "bytes": 1582,
+      "sha256": "sha256:5238fa31ff0f973ec773ca6561ca1ffb9f4bf226e0c3e0da56c521033106c001"
+    },
+    {
+      "path": "reference/master-emblem.webp",
+      "bytes": 2178,
+      "sha256": "sha256:e0f1e74df580991aaeb8d97f780d6358e7200cd7466c3bd6b79ea952b599a8f3"
+    },
+    {
+      "path": "reference/social-preview.webp",
+      "bytes": 6954,
+      "sha256": "sha256:f3a57194b262e355bcbea3b3b5f06db6e241428463c4d7308c4bd5528a1c0185"
+    },
+    {
+      "path": "reference/usage-guidelines.webp",
+      "bytes": 2902,
+      "sha256": "sha256:1794238b039440b94ebd5bea5aa77412d7b5d1e18b6dfc980c59b0801ea8fe04"
+    },
+    {
+      "path": "site.json",
+      "bytes": 636,
+      "sha256": "sha256:b9911ddb23650849d562940902c283744f29a5ac51e0a7e88f38968ed989f19e"
+    },
+    {
+      "path": "web/apple-touch-icon.png",
+      "bytes": 2176,
+      "sha256": "sha256:89ead769af2f301b6646cf01a7de05bca8ce1cfefa5b4bc3d0b4da37c17319dd"
+    },
+    {
+      "path": "web/favicon-16x16.png",
+      "bytes": 666,
+      "sha256": "sha256:dc7e2b8228b102dacace90989b1df312c5d517d42104be723d06346bec2f85e7"
+    },
+    {
+      "path": "web/favicon-32x32.png",
+      "bytes": 819,
+      "sha256": "sha256:972b4c9f212cd4f3b3ecc50fbf21598f88b64447c862717e11bec7f69e24974a"
+    },
+    {
+      "path": "web/favicon-48x48.png",
+      "bytes": 1039,
+      "sha256": "sha256:3311f76384910764fb54ca5df0e13877eff211fb340d077aa05a317c9d1397a8"
+    },
+    {
+      "path": "web/favicon-64x64.png",
+      "bytes": 1274,
+      "sha256": "sha256:fc84ad701d137901894528747a2350ba6fab0bba176167a7065daaad40b6df8b"
+    },
+    {
+      "path": "web/favicon.png",
+      "bytes": 1274,
+      "sha256": "sha256:fc84ad701d137901894528747a2350ba6fab0bba176167a7065daaad40b6df8b"
+    },
+    {
+      "path": "web/icon-192x192.png",
+      "bytes": 2676,
+      "sha256": "sha256:fb88187bc42fb0a8b8264d1af55359a8e3efcafa84daba26c5273574206f0c59"
+    },
+    {
+      "path": "web/icon.svg",
+      "bytes": 2364,
+      "sha256": "sha256:093aa646fc0a720d118c8b932068bc11b90db1fcc159abf63a97a3580f69c10d"
+    },
+    {
+      "path": "web/identity-palette.css",
+      "bytes": 419,
+      "sha256": "sha256:8577b7dea2260441827412bd206d86c7213ed75f8973a8b71aae6b0401ade1e8"
+    },
+    {
+      "path": "web/maskable-icon.svg",
+      "bytes": 2505,
+      "sha256": "sha256:7f32b9d17085f8340feca98d809c27bafecbe84c811ea62fe62abb4420b83d1c"
+    },
+    {
+      "path": "web/site.webmanifest",
+      "bytes": 454,
+      "sha256": "sha256:845a186ea096903dafe3def746d47c3673360762c44e799811556e4ac6a3a58a"
+    }
+  ],
+  "inventoryAlgorithm": "sha256-canonical-file-inventory-v1",
+  "siteDigest": "sha256:90f678ed3263cb7ec5e3c013b4f9d44cc8531ae2a6d07eb34a155bf71825c87d",
+  "brandSourceDigest": "b757ea1a341638098b9b0ef28bb3be035838f33cc996820e133f9551a18f4d79",
+  "release": {
+    "commit": "aaad8839104704cf57bfa846539b3b875421e03d",
+    "repository": "https://github.com/egohygiene/identity",
+    "tag": "v1.0.0",
+    "url": "https://github.com/egohygiene/identity/releases/tag/v1.0.0"
+  },
+  "publicationManifestSha256": "728e6030fd8c981b00fc31f6aec5c736e33c820432d56e12b73ffb348809fbaa",
+  "releaseManifestAndArchiveChecksumsVerified": true,
+  "noRebuildPerformed": true,
+  "inventoryHelper": {
+    "repository": "egohygiene/relay",
+    "revision": "f19b65b3f8bd8466884dee5529fa77f2430440b6",
+    "path": "actions/repository-intelligence-deployment-provenance/scripts/repository_intelligence_deployment_provenance.py",
+    "sha256": "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2cd077",
+    "functions": [
+      "file_inventory",
+      "inventory_digest"
+    ]
+  },
+  "sourceDeployment": {
+    "workflow": ".github/workflows/publish-brand-kit.yml",
+    "runId": 39126442617,
+    "runAttempt": 1,
+    "runUrl": "https://github.com/egohygiene/identity/actions/runs/39126442617",
+    "buildJobId": 117672465450,
+    "deployJobId": 117672740071,
+    "buildConclusion": "success",
+    "deploymentConclusion": "success",
+    "liveVerificationConclusion": "success",
+    "originalArtifactId": 12136720208,
+    "originalArtifactZipSha256": "fb62bcde35b68d828acd599e5e33749d3203c779a0526d325c41726966e13785",
+    "originalArtifactVerifiedNow": false,
+    "originalArtifactAvailability": "expired-or-deleted; current artifact listing is empty",
+    "originalHandoffArtifactId": 12135709918,
+    "originalHandoffArtifactZipSha256": "73dd582a9063c92dcc70163b6cacd2b5a6e02de6b6c0beb377f9fe1d86fffec5"
+  },
+  "originalUploadInventory": {
+    "logSha256": "b76142c997782bfccb4786c6fdf0e6c01219eb53fd0509ba7c2f455b3949dd17",
+    "completeComposedFiles": 62,
+    "selectedBrandKitFiles": 40,
+    "separateIntelligenceFiles": 21,
+    "separateDecisionsAliasFiles": 1
+  },
+  "previousSelection": {
+    "path": "publication/decisions-rollback.json",
+    "sha256": "ff0ba18053b09e1a53ed8345c5d2947a737d670ff0bc92b342f90a15d53ec2a9",
+    "observedAt": "2026-10-10T16:02:47Z"
+  },
+  "limits": [
+    "This is a new current-byte capture of the historical successful deployment, not the expired original Actions ZIP. Historical ZIP IDs/digests come only from original successful upload logs and are not rehashed now.",
+    "This selected recovery record retains only the forty Brand Kit files. The existing intelligence/decisions namespace guard remains enforced; the separate prior native manifest/payload and Decisions alias must be retained before publication.",
+    "The original October 10 recovery record, release metadata, earlier receipts and human dispositions remain unchanged. A new capture does not reset original source, model, release or publication clocks.",
+    "No rebuild, release, publication, restoration or platform-support claim is supplied by this source selection."
+  ]
+}
