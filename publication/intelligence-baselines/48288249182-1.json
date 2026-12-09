@@ -1,0 +1,8 @@
+{
+  "lease": "f0c07e89dabe941ab94aaa8b048d0a4b5edff748a510d77af3857ad6f4fd0eb2:2c6446191d65b674406bd236f9a8562cd66bdf6038acc949d8a4165dcc06da1c",
+  "artifact_id": "16275711832",
+  "artifact_digest": "0801ea544b129bfbd64f86f17fadd8a188eb62817efbba524a79366e10fe12c7",
+  "source_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+  "run_id": "48288249182",
+  "run_attempt": "1"
+}

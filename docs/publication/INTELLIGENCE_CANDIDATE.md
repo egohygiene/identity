@@ -22,6 +22,51 @@ public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
 
+## First actual retained baseline — 2026-12-09
+
+Automatic [publisher 48288249182/1](https://github.com/egohygiene/identity/actions/runs/48288249182/attempts/1)
+completed successfully at Identity source
+`f153c2ad5d96d50fd7219def8c55ce03a83110ee` with all fourteen owner roles on
+Relay `f186bc170b6858a26f8542a0afd246d18aad9414`. Its actual ordinary snapshot
+and mandatory operational receipt pass provider, original-clock, native pair,
+profile/runtime and complete site-provenance checks. The
+[dated actual evidence](../evidence/identity-intelligence-baseline-48288249182-1.json)
+binds the exact ZIPs, lease, original `11:09:16Z` capture and January 8 expiry.
+
+The [reviewed six-string record](../../publication/intelligence-baselines/48288249182-1.json)
+selects only this first qualified pair. Both required jobs succeeded; native
+current and prior compositions retain 85 files each, including the 40-file Brand
+Kit guard. Independent normal-TLS checks match all 85 current files, and actual
+organization → Identity → Work → organization navigation preserves context and
+five exact native head assets. Failed earlier seeds remain ineligible.
+
+This producer used trusted push/off: its handoff has no `compare` field and its
+operational receipt correctly reports a missing baseline. No historical
+comparison is claimed. Releases remain unavailable with `provider_unavailable`;
+checks, PRs, Git and history are partial, while Roadmap/Deployments are uncollected.
+The eight-commit Journey canary and unresolved wider-window failure remain explicit.
+
+After review, copy the complete record JSON into the existing publisher inputs:
+
+| Input | Value |
+| --- | --- |
+| `release_tag` | `v1.0.0` |
+| `intelligence_revision` | Empty, selecting the current publisher source |
+| `intelligence_compare` | `compare` |
+| `intelligence_compare_baseline` | Exact JSON from the linked six-string record |
+| `intelligence_review_plan` | Empty |
+
+Root freezes the first fleet projection/dispatch before merging this watched
+publication source. Its merge creates a genuine successor revision and already
+selects the existing automatic publisher; qualify that whole outcome before
+the manual current-main Compare. Recheck baseline access/expiry at use time.
+The later actual comparison must be available, refresh native composition,
+retain its separate two native files and match served Compare bytes. Inspect its
+real delta and coverage without manufacturing progress. The reviewed Identity
+Compare dispatch remains a separate action; no trigger or authorization path is
+changed. Full native release/platform, parent acceptance and exercised restore
+remain separate.
+
 ## Trusted-push standalone retention — 2026-12-09
 
 The [public functional source](https://github.com/egohygiene/identity/commit/07da06bcd1e15115c8640eb33031adf1d0207758)
