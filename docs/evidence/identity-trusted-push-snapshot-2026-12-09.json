@@ -1,0 +1,158 @@
+{
+  "record_type": "identity-trusted-push-standalone-snapshot-source-review",
+  "observed_at": "2026-12-09T11:03:39.242274+00:00",
+  "scope": "Source-only trusted-main-push ordinary retention and coherent merged native owner; local intrinsic historical native replay remains distinct from hosted capture, upload and whole-producer eligibility",
+  "consumer_base": "67b57306a9e4b7db792132f45f5ca5786df61152",
+  "public_functional_component": {
+    "revision": "07da06bcd1e15115c8640eb33031adf1d0207758",
+    "url": "https://github.com/egohygiene/identity/commit/07da06bcd1e15115c8640eb33031adf1d0207758",
+    "tree": "447aa6e46d8b5d2793fe9dd83da7e9c9f60e30e3",
+    "only_change": "one nineteen-line standalone native artifact step"
+  },
+  "public_coherent_owner_source": {
+    "revision": "f17f2fe393963f1415aa9636f23cc72578a9060e",
+    "url": "https://github.com/egohygiene/identity/commit/f17f2fe393963f1415aa9636f23cc72578a9060e",
+    "parent": "07da06bcd1e15115c8640eb33031adf1d0207758",
+    "tree": "f47f43bc35dcf1864d2835c36e239bbf9687c98e",
+    "workflow_sha256": "be4c3aa1054b9a181ceb435eca75c41b29eabb410e4ab00fe8d9196d02136d15",
+    "inverse_fourteen_scalar_substitutions_restores_public_component": true
+  },
+  "selected_relay": {
+    "revision": "f186bc170b6858a26f8542a0afd246d18aad9414",
+    "url": "https://github.com/egohygiene/relay/commit/f186bc170b6858a26f8542a0afd246d18aad9414",
+    "pull_request": "https://github.com/egohygiene/relay/pull/208",
+    "tree": "3ee25e8f3ec0ec699a108ec723ea43e9a68be926",
+    "merge_observed_at": "2026-12-09T10:58:28.300806+00:00",
+    "current_role_count": 14,
+    "all_current_producer_review_builder_retention_compare_provenance_binding_recovery_roles_coherent": true,
+    "source_delta": "Anonymous Git public fences before/after capture plus optional authenticated repository metadata; release/ref/asset inventories remain anonymous and all existing public identity/source/visibility, inventory, budget and output guards remain selected",
+    "capture_script_sha256": "82382276b54873af61f4e44c93eb8bb6d3ca1435caf8a9f9283df3ed56620ca0",
+    "upstream_review": "40 focused privacy/protocol/golden controls and 178-resource closure; 602 other preexisting functional blobs exact. Native ABI, normalization, retention, pack and provenance code unchanged",
+    "hosted_acceptance": false
+  },
+  "standalone_caller": {
+    "step": "push_snapshot",
+    "position": "after intelligence, before unchanged manual compare",
+    "predicate": "success() && !cancelled() && github.event_name == 'push' && capture_enabled == 'true' && mode == 'off' && source_capture_upload.outcome == 'success' && artifact-id != '' && artifact-digest != '' && intelligence.outcome == 'success'",
+    "source_gate": "unchanged capture_enabled requires current configured default branch and publisher=intelligence=event source",
+    "with": {
+      "source-directory": "${{ github.workspace }}/.cache/repository-intelligence/sources",
+      "as-of": "${{ steps.public_sources.outputs.as-of }}",
+      "normalization-profile": "search-attribution-v1",
+      "expected-baseline": "none",
+      "retention-days": "30"
+    },
+    "mode_input": "none; unsupported port not invented",
+    "intelligence_directory_and_selected_baseline_fields": "omitted",
+    "ordinary_artifact": "existing exact projection.json, snapshot.json and snapshot-bundle.json; separate native operational receipt",
+    "retention_days": 30,
+    "name_collision": "push/off and manually enabled Compare conditions exclude each other",
+    "source_binding_pointer": "no new registry, pointer or automatic compare.selection_candidate",
+    "public_html_or_manifest_mutation": false
+  },
+  "local_checks": {
+    "raw_and_parsed_step_inversion": "passed; restores complete prior workflow",
+    "authored_predicate_cases": 22,
+    "exact_preexisting_source_gate_cases": 6,
+    "coverage_policy_controls": [
+      {
+        "case": "genuine original native coverage",
+        "retainable": true,
+        "scope": "in-memory policy control, not a normalized provider capture"
+      },
+      {
+        "case": "initial typed unavailable Releases with other observed domains",
+        "retainable": true,
+        "scope": "in-memory policy control, not a normalized provider capture"
+      },
+      {
+        "case": "failed requested Releases denies retention",
+        "retainable": false,
+        "scope": "in-memory policy control, not a normalized provider capture"
+      },
+      {
+        "case": "no observed domains denies retention",
+        "retainable": false,
+        "scope": "in-memory policy control, not a normalized provider capture"
+      },
+      {
+        "case": "observed Releases to unavailable regression denies refresh",
+        "retainable": false,
+        "scope": "in-memory policy control, not a normalized provider capture"
+      }
+    ],
+    "stale_invalid_source_and_runtime_admission": "unchanged exact native code; caller supplies no waiver",
+    "native_replay": {
+      "source_commit": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+      "observed_at": "2026-12-09T08:05:37Z",
+      "run_id": 48257465223,
+      "run_attempt": 1,
+      "whole_producer_conclusion": "failure",
+      "intrinsic_pair_valid": true,
+      "eligible_as_provider_baseline": false,
+      "eligible_as_fleet_current": false,
+      "snapshot_sha256": "3b34407043074cc4a22b0eaee2dab2d4ab3238f2edfc37ac24e9e6230e45d42f",
+      "projection_sha256": "e3f1cd1fc353688c2258209e034ad8ed1e894e92f95d0b23c20563a47da03e21"
+    },
+    "native_retention": {
+      "retention": "retained",
+      "baseline_state": "missing",
+      "comparison_status": "unavailable",
+      "comparison": null,
+      "runtime_lock_sha256": "d5c915f16d3ca6cbe8ab5899f586aeb2ffc3f11ec9b91cd57935f0b8015e4830",
+      "receipt_sha256": "fd9a07a43c14efa817accd6a235cc5df7ef246915c7337aaacfed6704165c450"
+    },
+    "no_composer_load_for_omitted_directory": true,
+    "original_unchanged_files": {
+      "public_site": 85,
+      "private_handoff_including_site": 95,
+      "native_pair_artifact": 3,
+      "original_operational_receipt": 1
+    },
+    "fields_clocks_run_attempt_or_source_rewritten": false,
+    "47_publication_and_13_quota_guard_sources": "byte-exact; previous passing evidence carried forward, not rerun for the isolated caller/ref change",
+    "actionlint": "unavailable; duplicate-free YAML, existing Bash syntax and structural source checks used",
+    "local_receipt_sha256": "5cc76a0d3151dbb445a3c4f222710ce5062ad2dc7a580d909b0d21074ba103e6"
+  },
+  "known_actual_provider": {
+    "source": "67b57306a9e4b7db792132f45f5ca5786df61152",
+    "owner": "1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+    "run": 48270228303,
+    "attempt": 2,
+    "event": "push",
+    "whole_producer": "failure",
+    "recovery": "provider step/log success only; no retained new archive",
+    "capture": "rate_limited",
+    "deployment": "skipped",
+    "artifacts": 0,
+    "quota_observed_at": "2026-12-09T09:59:46Z",
+    "anonymous_core": {
+      "limit": 60,
+      "remaining": 0,
+      "reset_utc": "2026-12-09T10:26:02Z"
+    },
+    "authenticated_core": {
+      "limit": 5000,
+      "remaining": 4955,
+      "reset_utc": "2026-12-09T10:58:52Z"
+    },
+    "interpretation": "Core telemetry at its own clock, not endpoint identification, secondary-limit clearance or future capacity; earlier generic failures stay unclassified"
+  },
+  "preserved": [
+    "all triggers/jobs/permissions/concurrency and sole existing Pages publisher",
+    "manual off/seed/Compare gates, original pair and genuine earlier-run baseline admission",
+    "all original recovery inputs, 69 bootstrap, 8ba/a488 native records and epochs",
+    "stable release selection, identity/assets, canonical 37 ADR bytes and dispositions",
+    "explicit eight-commit Journey canary with unresolved historical 256-window failures",
+    "all dated prior recovery/owner/comparison/quota proofs and historical generators"
+  ],
+  "eligibility": "Ordinary upload is only a candidate. Exact provider artifact, original pair/runtime admission and whole successful producer remain mandatory; failed 48257465223/1 fixture is never an eligible baseline or fleet candidate",
+  "pending": [
+    "actual new current-source capture/build/ordinary native artifact and complete producer success",
+    "independent current handoff/previous native recovery/full live-byte qualification",
+    "genuine second compatible snapshot and explicit manual Compare",
+    "actual manual dispatch remains unverified after a prior401 and later successful authenticated read; no added trigger or proxy",
+    "native release/platform/creative, inherited CI and exercised restore gates"
+  ],
+  "decision_impact": "ADR not required: routine adoption of the existing standalone ordinary-artifact interface within the same publisher. Accepted ADR0017/0019 and proposed ADR0022 boundaries/dispositions remain unchanged; Relay proposed ADR0012 retains its upstream lifecycle"
+}
