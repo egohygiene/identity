@@ -291,7 +291,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: egohygiene/relay
-          ref: 1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+          ref: f186bc170b6858a26f8542a0afd246d18aad9414
           path: .cache/identity-prior-recovery-relay
           persist-credentials: false
 
@@ -309,7 +309,7 @@ jobs:
           --github-output "$GITHUB_OUTPUT"
 
       - name: Capture the unchanged Brand Kit before composition
-        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           operation: capture-baseline
           site-directory: renderer/dist
@@ -397,7 +397,7 @@ jobs:
       - name: Capture bounded public Work, Health and Releases sources
         id: public_sources
         if: steps.compare_selection.outputs.capture_enabled == 'true'
-        uses: egohygiene/relay/actions/repository-intelligence-github-sources@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-github-sources@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           github-token: ${{ github.token }}
           sources: work,health,releases
@@ -440,7 +440,7 @@ jobs:
       - name: Normalize supplied public typed audit and architecture reviews
         id: review_feed
         if: steps.compare_selection.outputs.review_enabled == 'true'
-        uses: egohygiene/relay/actions/repository-intelligence-review-feed@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-review-feed@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           source-root: ${{ github.workspace }}
           plan: ${{ steps.compare_selection.outputs.review_plan }}
@@ -463,7 +463,7 @@ jobs:
 
       - name: Build validated Repository Intelligence from canonical ADRs
         id: intelligence
-        uses: egohygiene/relay/actions/repository-intelligence@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           identity-manifest: "assets/identity/.identity-manifest.json"
           identity-model: "assets/identity/packages/renderer/brand-kit.view-model.json"
@@ -497,7 +497,7 @@ jobs:
           steps.source_capture_upload.outputs.artifact-id != '' &&
           steps.source_capture_upload.outputs.artifact-digest != '' &&
           steps.intelligence.outcome == 'success'
-        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           source-directory: ${{ github.workspace }}/.cache/repository-intelligence/sources
           as-of: ${{ steps.public_sources.outputs.as-of }}
@@ -508,7 +508,7 @@ jobs:
       - name: Retain the selected native pair and compose Compare in place
         id: compare
         if: steps.compare_selection.outputs.enabled == 'true'
-        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           source-directory: ${{ github.workspace }}/.cache/repository-intelligence/sources
           intelligence-directory: renderer/dist/intelligence
@@ -557,13 +557,13 @@ jobs:
 
       - name: Verify composed routes and byte-preserved Brand Kit
         id: composition
-        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           operation: verify-composition
           site-directory: renderer/dist
           intelligence-directory: renderer/dist/intelligence
           consumer-revision: ${{ steps.publisher.outputs.intelligence-commit }}
-          relay-revision: 1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+          relay-revision: f186bc170b6858a26f8542a0afd246d18aad9414
           required-routes: '["/","/brand-kit/","/intelligence/","/intelligence/decisions/","/decisions/"]'
           aliases: '[{"route":"/decisions/","target":"/intelligence/decisions/"}]'
 
@@ -601,7 +601,7 @@ jobs:
                   "tag": os.environ["RELEASE_TAG"],
                   "revision": os.environ["RELEASE_COMMIT"],
               },
-              "relay_revision": "1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+              "relay_revision": "f186bc170b6858a26f8542a0afd246d18aad9414",
           }
           if os.environ["SOURCE_CAPTURE_ID"]:
               binding["source_capture"] = {
@@ -709,13 +709,13 @@ jobs:
 
       - name: Revalidate downloaded composition before deployment
         id: composition
-        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           operation: verify-composition
           site-directory: renderer/dist
           intelligence-directory: renderer/dist/intelligence
           consumer-revision: ${{ needs.build.outputs.intelligence_commit }}
-          relay-revision: 1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+          relay-revision: f186bc170b6858a26f8542a0afd246d18aad9414
           required-routes: '["/","/brand-kit/","/intelligence/","/intelligence/decisions/","/decisions/"]'
           aliases: '[{"route":"/decisions/","target":"/intelligence/decisions/"}]'
 
@@ -797,13 +797,13 @@ jobs:
         if: >-
           always() && steps.download.outcome == 'success' &&
           contains(fromJSON('["success","failure","cancelled"]'), steps.deployment.outcome)
-        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@f186bc170b6858a26f8542a0afd246d18aad9414
         with:
           operation: record-receipt
           site-directory: renderer/dist
           intelligence-directory: renderer/dist/intelligence
           consumer-revision: ${{ needs.build.outputs.intelligence_commit }}
-          relay-revision: 1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+          relay-revision: f186bc170b6858a26f8542a0afd246d18aad9414
           required-routes: '["/","/brand-kit/","/intelligence/","/intelligence/decisions/","/decisions/"]'
           aliases: '[{"route":"/decisions/","target":"/intelligence/decisions/"}]'
           workflow-run-id: ${{ github.run_id }}
