@@ -8,7 +8,8 @@ Refs [Relay #152](https://github.com/egohygiene/relay/issues/152),
 The existing `Publish Identity Brand Kit` workflow remains the sole Pages
 publisher. Its canonical ADR, bounded Git Journey and attributed Search sources
 stay enabled. Current default-branch push/manual builds add actual bounded
-Work, Health and Releases captures plus admitted declared dependencies. Optional
+Work, Health and Releases captures plus admitted declared dependencies. Trusted
+main pushes also retain the native pair independently of Pages. Optional
 manual Compare follows that same native build, before consumer composition
 verification and upload. The organization site remains a fleet overview linking
 into each repository's site. Source delivery also references Relay
@@ -20,6 +21,40 @@ The optional manual [typed review-feed plan](REVIEW_FEEDS.md) adds supplied
 public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
+
+## Trusted-push standalone retention — 2026-12-09
+
+The [public functional source](https://github.com/egohygiene/identity/commit/07da06bcd1e15115c8640eb33031adf1d0207758)
+adds one ordinary snapshot-retention step after the native build. It requires
+a successful noncancelled default-branch push, Compare off, the unchanged
+publisher/source/event binding, successful source upload with its actual ID
+and ZIP digest, and successful native build. Manual off, seed and Compare
+selections keep their existing behavior; release events do not select this step.
+
+The native artifact action receives the original source directory, producer
+clock, `search-attribution-v1`, `expected-baseline: none` and 30-day retention.
+It has no `mode` input. Omitting `intelligence-directory` prevents native
+Compare composition: all HTML, manifests and original source receipts retain
+their bytes. Its existing three-file snapshot artifact and separate operational
+receipt use exact repository/source/run/attempt identities. Automatic and manual
+paths exclude each other, so their existing artifact names cannot collide.
+Only a wholly successful producer makes an uploaded candidate eligible for
+later baseline or fleet admission; upload success alone supplies neither.
+
+All 14 current owner roles select merged Relay
+[`f186bc170b6858a26f8542a0afd246d18aad9414`](https://github.com/egohygiene/relay/commit/f186bc170b6858a26f8542a0afd246d18aad9414)
+from [PR #208](https://github.com/egohygiene/relay/pull/208). Anonymous Git public
+fences surround capture; repository metadata may use the existing read token.
+Release, ref and asset enumeration stays anonymous. Typed unavailable Releases
+can coexist with observed Work/Health in an initial retained pair; any failed
+domain, stale or invalid evidence still refuses. Later observed-to-unavailable
+coverage regression also refuses retention. No source scope is removed.
+
+The [dated source proof](../evidence/identity-trusted-push-snapshot-2026-12-09.json)
+separates local predicate/native preservation checks from pending hosted
+acceptance. A prior manual dispatch failed authentication; a later read
+recovered, with dispatch still unverified. This changes no trigger, deployer,
+manual authorization or failed-producer eligibility.
 
 ## Failure-only core quota observation — 2026-12-09
 
@@ -45,13 +80,18 @@ Positive remaining core quota is only an observation: it does not establish
 source admission, permissions or secondary-limit clearance. The capture and
 job stay failed, and no snapshot, artifact or public site data is produced.
 
-Removing the one failure/cancellation-gated step restores the preceding
-workflow exactly. All 13 owner roles, native capture/recovery guards and
-historical inputs remain unchanged. Thirteen quota controls and 47 existing
-guards pass; actual same-run bucket/reset observation remains pending. See
-the [source-only quota review](../evidence/identity-failure-quota-probe-2026-12-09.json).
+At the quota checkpoint, removing the one failure/cancellation-gated step
+restored the preceding workflow exactly, preserving its 13 owner roles and
+historical inputs. Thirteen quota controls and 47 existing guards passed. Actual
+`48270228303/2` at source `67b57306` later failed capture with `rate_limited`:
+anonymous core was 60/0 with reset `10:26:02Z`, authenticated core 5000/4955
+with reset `10:58:52Z`, observed on 2026-12-09 at `09:59:46Z`. Recovery passed;
+deployment skipped and no artifacts remained. These core observations do not
+identify the failed endpoint or clear secondary limits. The
+[earlier source-only review](../evidence/identity-failure-quota-probe-2026-12-09.json)
+keeps its original clock and pending-observation scope.
 
-## Current closed-diagnostic owner — 2026-12-09
+## Earlier closed-diagnostic owner — 2026-12-09
 
 Actual main `eae5198252479ef951e848c0d59b3b373781af6c` ran automatic
 publisher `48262040314/1` and new manual seed `48262775757/1`. Both passed
@@ -60,7 +100,7 @@ generic closed message. Neither deployed or retained a usable artifact.
 The hosted subcause remains unknown. A separate one-shot local `eae`/`736`
 capture passed; its egress and observation clock do not diagnose those runs.
 
-All 13 current owner roles now select merged Relay
+At that checkpoint, all 13 owner roles selected merged Relay
 `1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715` from
 [PR #206](https://github.com/egohygiene/relay/pull/206). Only eleven existing
 allowlisted `CaptureError` codes can be added to the same refusal message;
@@ -88,8 +128,8 @@ admission, even though the original pair passes local native validation.
 
 The [bounded reviewed refresh and polling repair](IDENTITY_PAGES.md#actual-publication-and-reviewed-predecessor-refresh--2026-12-09)
 preserve those facts and original native clocks. They require new hosted
-acceptance. A fresh manual seed must finish its entire producer attempt before
-its exact artifact can become a baseline. No rerun, relay demonstration pair
+acceptance. A fresh trusted push or manual seed must finish its entire producer
+attempt before its exact artifact can become a baseline. No rerun, relay demonstration pair
 or reconstruction of the deleted snapshot supplies that missing eligibility.
 
 ## Combined publication preflight — 2026-12-09
@@ -128,9 +168,9 @@ canonical browser navigation and restore remain separate acceptance.
 
 | Selection | Source |
 | --- | --- |
-| Consumer base for this alignment | Identity `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` |
-| Candidate branch | `feat/98-live-intelligence-adoption-20261209` |
-| Current Relay producer, review feed, builder, Compare, provenance and prior recovery helper | `1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
+| Consumer base for current retention alignment | Identity `67b57306a9e4b7db792132f45f5ca5786df61152` |
+| Candidate branch | `feat/98-trusted-push-snapshot-20261209` |
+| Current Relay producer, review feed, builder, standalone retention, Compare, provenance and prior recovery helper | `f186bc170b6858a26f8542a0afd246d18aad9414` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
 | Prior mixed current selection | Native builder `652711b0eae7f01dffad6ddc12df67bab6cd93c6`; current Compare/provenance/source helpers `5d27be5ce1599df883e31f14cd894eb18622c18c` |
 | Intelligence source | Exact publisher revision, or the existing explicitly selected ancestor when Compare is off |
 | Stable Brand Kit source | Existing annotated stable tag/revision and release-owned configuration |
@@ -226,8 +266,10 @@ same-run capture intake and retained-baseline selection plus `issues: read`,
 `pull-requests: read` and `checks: read` for bounded provider reads. Its other
 permissions and downstream job conditions remain as before.
 
-- **off:** no snapshot retention or post-build Compare step runs. Current
-  source feeds still run on matching default-branch push/manual contexts.
+- **off:** manual off does not select snapshot retention or post-build Compare.
+  Trusted matching main pushes retain the ordinary native pair independently,
+  without changing Compare HTML. Current source feeds still run on matching
+  default-branch push/manual contexts.
 - **seed:** require an empty baseline record and capture one real current pair.
   Supply `expected-baseline: none`; Compare remains unavailable. Successful
   ordinary upload is a candidate handoff for a later run, not a fabricated
