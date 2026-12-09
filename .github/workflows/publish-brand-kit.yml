@@ -486,6 +486,25 @@ jobs:
           activity-ref: ${{ steps.publisher.outputs.intelligence-commit }}
           require-full-history: "true"
 
+      - name: Retain the native snapshot from a trusted main push
+        id: push_snapshot
+        if: >-
+          success() && !cancelled() &&
+          github.event_name == 'push' &&
+          steps.compare_selection.outputs.capture_enabled == 'true' &&
+          steps.compare_selection.outputs.mode == 'off' &&
+          steps.source_capture_upload.outcome == 'success' &&
+          steps.source_capture_upload.outputs.artifact-id != '' &&
+          steps.source_capture_upload.outputs.artifact-digest != '' &&
+          steps.intelligence.outcome == 'success'
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715
+        with:
+          source-directory: ${{ github.workspace }}/.cache/repository-intelligence/sources
+          as-of: ${{ steps.public_sources.outputs.as-of }}
+          normalization-profile: search-attribution-v1
+          expected-baseline: "none"
+          retention-days: "30"
+
       - name: Retain the selected native pair and compose Compare in place
         id: compare
         if: steps.compare_selection.outputs.enabled == 'true'
