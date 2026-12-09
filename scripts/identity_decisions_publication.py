@@ -676,6 +676,7 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
         generator = native.require_object(native_manifest.get("generator"), "prior native generator")
         if consumer.get("repository") != REPOSITORY or generator.get("repository") != "egohygiene/relay":
             raise ValueError("prior native repository identity differs")
+        native.validate_revision(generator.get("revision"), "prior native generator revision")
         main = api("/repos/" + REPOSITORY + "/git/ref/heads/main").get("object", {}).get("sha")
         if not re.fullmatch(r"[0-9a-f]{40}", main or ""):
             raise ValueError("public main revision unavailable")
