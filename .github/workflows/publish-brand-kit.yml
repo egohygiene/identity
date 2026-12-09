@@ -125,27 +125,6 @@ jobs:
               "${publisher_commit}" "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}"
           } >> "${GITHUB_OUTPUT}"
 
-      - name: Resolve the recorded prior deployment recovery point
-        id: rollback
-        shell: bash
-        run: |
-          set -euo pipefail
-          recovery="publication/recovery/decisions-rollback-2026-12-09.json"
-          revision="$(jq --exit-status --raw-output '.consumerRevision' "${recovery}")"
-          site_digest="$(jq --exit-status --raw-output '.siteDigest' "${recovery}")"
-          deployment_url="$(jq --exit-status --raw-output '.deploymentUrl' "${recovery}")"
-          if [[ ! "${revision}" =~ ^[0-9a-f]{40}$ || \
-                ! "${site_digest}" =~ ^sha256:[0-9a-f]{64}$ || \
-                "${deployment_url}" != "${CANONICAL_URL}" ]]; then
-            echo "::error::The recorded prior deployment recovery point is invalid."
-            exit 1
-          fi
-          {
-            printf 'revision=%s\n' "${revision}"
-            printf 'site-digest=%s\n' "${site_digest}"
-            printf 'url=%s\n' "${deployment_url}"
-          } >> "${GITHUB_OUTPUT}"
-
       - name: Resolve immutable stable release source
         id: release
         env:
@@ -308,13 +287,26 @@ jobs:
         working-directory: renderer
         run: pnpm run verify:public
 
+      - name: Read the immutable native prior-composition verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: egohygiene/relay
+          ref: ed6c596d461aa7b8da18d73f948e8e49f3d7e761
+          path: .cache/identity-prior-recovery-relay
+          persist-credentials: false
+
       - name: Retain verified bytes from the prior public deployment
+        id: rollback
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: >-
           python3 scripts/identity_decisions_publication.py
-          --operation capture-rollback
+          --operation capture-prior
           --rollback-record publication/recovery/decisions-rollback-2026-12-09.json
+          --provenance-helper .cache/identity-prior-recovery-relay/actions/repository-intelligence-deployment-provenance/scripts/repository_intelligence_deployment_provenance.py
           --canonical-url "${CANONICAL_URL}"
           --evidence-directory .relay/repository-intelligence-deployment
+          --github-output "$GITHUB_OUTPUT"
 
       - name: Capture the unchanged Brand Kit before composition
         uses: egohygiene/relay/actions/repository-intelligence-deployment-provenance@ed6c596d461aa7b8da18d73f948e8e49f3d7e761
@@ -639,6 +631,9 @@ jobs:
             .relay/repository-intelligence-deployment/rollback-site.tar
             .relay/repository-intelligence-deployment/rollback-record.json
             .relay/repository-intelligence-deployment/rollback-capture.json
+            .relay/repository-intelligence-deployment/prior-composed-site.tar
+            .relay/repository-intelligence-deployment/prior-composition-verification.json
+            .relay/repository-intelligence-deployment/prior-composition-capture.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
