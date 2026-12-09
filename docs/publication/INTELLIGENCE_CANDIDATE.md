@@ -21,12 +21,43 @@ public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
 
+## Combined publication preflight — 2026-12-09
+
+The combined candidate on `feat/98-live-intelligence-adoption-20261209` now
+includes the separately qualified [prior-site recovery repair](IDENTITY_PAGES.md#current-intelligence-recovery-checkpoint--2026-12-09),
+coherent native owner selection and independent two-file comparison receipt
+retention. The caller and advisory configuration explicitly declare the two
+verified external decisions already referenced by the canonical corpus:
+`egohygiene/holon#ADR-0005` and `egohygiene/realm#ADR-0001`. All 37 canonical
+Identity ADR files and their human lifecycle states retain exact bytes.
+
+The existing Journey input explicitly selects an eight-commit canary. Its
+truncated history remains partial. The earlier 256-commit local replay failed
+on 16 historical trailer errors; that failure remains unresolved evidence.
+This bounded selection neither repairs those trailers nor establishes complete
+delivery-history coverage. Local native Work/Health composition at the selected
+owner is distinct from an actual current same-run provider intake and hosted
+publication.
+
+The complete integrated workflow has duplicate-free YAML and 16 Bash syntax
+checks, and the 37 focused publication tests pass. Reversing only the declared
+recovery, owner, retention, external-declaration and canary slices restores the
+entire original parsed workflow. Existing source/manual baseline admission,
+events, job conditions, permissions, concurrency and stable release selection
+remain exact. See the [combined source proof](../evidence/identity-intelligence-integration-2026-12-09.json).
+
+The currently checked tuple remains the exact immutable Relay owner below.
+An upstream successor needs explicit immutable qualification and coherent
+substitution before root integrates or publishes; no successor revision is
+inferred here. Hosted publication, a subsequent real artifact-backed seed and
+Compare, canonical browser navigation and restore remain separate acceptance.
+
 ## Exact source selection
 
 | Selection | Source |
 | --- | --- |
 | Consumer base for this alignment | Identity `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` |
-| Candidate branch | `feat/152-identity-live-compare-20261209` |
+| Candidate branch | `feat/98-live-intelligence-adoption-20261209` |
 | Current Relay producer, review feed, builder, Compare and provenance | `ed6c596d461aa7b8da18d73f948e8e49f3d7e761` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
 | Prior mixed current selection | Native builder `652711b0eae7f01dffad6ddc12df67bab6cd93c6`; current Compare/provenance/source helpers `5d27be5ce1599df883e31f14cd894eb18622c18c` |
 | Intelligence source | Exact publisher revision, or the existing explicitly selected ancestor when Compare is off |
@@ -76,8 +107,8 @@ Compare-mode and provenance tests. These are local compatibility checks, not
 current provider, capture, build or publication acceptance. See the
 [dated owner alignment](../evidence/identity-intelligence-owner-alignment-2026-12-09.json).
 
-After the independently repaired recovery boundary and current source corpus
-are qualified, the first authorized manual current-main publisher run should use
+After the combined recovery boundary and current source corpus are qualified,
+the first authorized manual current-main publisher run should use
 `intelligence_compare=seed`, an empty baseline and an empty review plan. Retain
 that actual Identity pair only after its entire producer attempt succeeds. A
 later current-main run uses the exact six-field record from that artifact,
@@ -200,8 +231,10 @@ report's producer-revision mismatch or imply an organization-wide sanity pass.
 
 [`publication/decisions-rollback.json`](../../publication/decisions-rollback.json)
 and all historical evidence retain their exact bytes, digests, pins, ordering
-and source identities. This slice supplies no new recovery point or exercised
-rollback. Optional comparison does not turn semantic difference into causality,
+and source identities. The owner-alignment and comparison-retention slices
+establish no exercised rollback; the separately documented recovery capture
+retains actual current prior bytes without claiming a restore. Optional
+comparison does not turn semantic difference into causality,
 human approval, delivery completion or health conformance.
 
 The earlier source adoption did not run native collection, tests, builds, CI,

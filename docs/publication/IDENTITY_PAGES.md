@@ -46,6 +46,14 @@ concurrency and the single publisher are preserved. Ordinary handoff retention
 remains 30 days. No restore or new publication is established by this source
 checkpoint; see the [exact source proof](../evidence/identity-publication-recovery-2026-12-09.json).
 
+The combined candidate also includes the coherent current Relay owner,
+separate native two-file comparison retention, verified external ADR
+declarations and an explicitly partial eight-commit Journey canary. The wider
+256-commit failure remains unresolved. The [Intelligence guide](INTELLIGENCE_CANDIDATE.md#combined-publication-preflight--2026-12-09)
+and [combined source proof](../evidence/identity-intelligence-integration-2026-12-09.json)
+distinguish these local checks from the root-owned actual publication,
+artifact-backed successive recovery and live navigation that remain pending.
+
 The unqualified [native v1 publisher draft](NATIVE_V1_DRAFT.md) prepares the
 actual self-source handoff under #98. It is opt-in source work, not the current
 live path or a new release/deployment. The existing `v1.0.0` compatibility
