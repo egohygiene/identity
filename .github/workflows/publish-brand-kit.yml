@@ -472,6 +472,8 @@ jobs:
           collect-adrs: "true"
           adr-known-external-decisions: '["egohygiene/holon#ADR-0005","egohygiene/realm#ADR-0001"]'
           collect-journey: "true"
+          # First live canary; historical trailer qualification remains separate.
+          journey-maximum-commits: "8"
           search-attribution: "true"
           collect-dependencies: ${{ steps.compare_selection.outputs.capture_enabled }}
           source-capture-artifact-id: ${{ steps.source_capture_upload.outputs.artifact-id }}
