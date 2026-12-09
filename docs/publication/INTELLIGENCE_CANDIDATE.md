@@ -46,11 +46,12 @@ entire original parsed workflow. Existing source/manual baseline admission,
 events, job conditions, permissions, concurrency and stable release selection
 remain exact. See the [combined source proof](../evidence/identity-intelligence-integration-2026-12-09.json).
 
-The currently checked tuple remains the exact immutable Relay owner below.
-An upstream successor needs explicit immutable qualification and coherent
-substitution before root integrates or publishes; no successor revision is
-inferred here. Hosted publication, a subsequent real artifact-backed seed and
-Compare, canonical browser navigation and restore remain separate acceptance.
+The current tuple now selects the exact merged Relay owner below, including
+the bounded public PR-capture correction and native Compare identity and
+return-navigation preservation. The [successor-source proof](../evidence/identity-intelligence-successor-owner-2026-12-09.json)
+preserves earlier F results and clocks as historical component evidence.
+Hosted publication, a subsequent real artifact-backed seed and Compare,
+canonical browser navigation and restore remain separate acceptance.
 
 ## Exact source selection
 
@@ -58,7 +59,7 @@ Compare, canonical browser navigation and restore remain separate acceptance.
 | --- | --- |
 | Consumer base for this alignment | Identity `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` |
 | Candidate branch | `feat/98-live-intelligence-adoption-20261209` |
-| Current Relay producer, review feed, builder, Compare and provenance | `ed6c596d461aa7b8da18d73f948e8e49f3d7e761` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
+| Current Relay producer, review feed, builder, Compare, provenance and prior recovery helper | `7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
 | Prior mixed current selection | Native builder `652711b0eae7f01dffad6ddc12df67bab6cd93c6`; current Compare/provenance/source helpers `5d27be5ce1599df883e31f14cd894eb18622c18c` |
 | Intelligence source | Exact publisher revision, or the existing explicitly selected ancestor when Compare is off |
 | Stable Brand Kit source | Existing annotated stable tag/revision and release-owned configuration |
@@ -73,7 +74,33 @@ without extending the core graph schema or inventing a human-review result.
 The advisory decision-validation workflow retains its separate
 `ac2600f4619f64c75a0e499e0540d8f48d516f9c` selection.
 
-## Current owner alignment — 2026-12-09
+## Final merged owner selection — 2026-12-09
+
+Relay [PR #205](https://github.com/egohygiene/relay/pull/205) merged as
+`7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17`, with exact Git tree
+`165ccb9081d9cd61ed30bc198913603cf53465e3` matching the separately reviewed
+candidate. Identity coherently selects that immutable commit in eight action
+calls, three explicit revision arguments, one private source binding and one
+read-only prior-recovery helper checkout. Reversing these 13 scalar
+substitutions restores the preceding complete workflow byte-for-byte.
+
+The predecessor verifier retains exact hash `44ac325e`; its namespace,
+epoch/source binding and original-time replay remain unchanged. Full workflow
+preservation, duplicate-free YAML, 16 Bash syntax blocks and 37 focused helper
+tests pass with the final tuple. Original F-only proofs below retain their
+own source and qualification clocks; they are not relabeled as final-owner
+native or hosted acceptance.
+
+The exact merged owner also passes all eight native builder Bash stages using
+the genuine retained `35965fa3` captures and canonical source at their original
+`2026-12-09T05:40:56Z` boundary. Its snapshot and projection remain byte-identical
+to the earlier F replay. Native seed preserves all 44 payload files; an explicit
+same-pair self-comparison changes only Compare and its manifest. Wrong-owner and
+final-validator denial controls preserve all 44 files. This local captured-plan
+route skips authenticated artifact intake and creates no new `2262210c`
+capture, provider identity, eligible seed artifact or genuine second snapshot.
+
+## Original F owner alignment — 2026-12-09
 
 The current native builder and Compare/composition verifiers must identify the
 same immutable Relay owner. The prior mixed selection would make the native
@@ -81,7 +108,7 @@ provenance verifier reject the builder's manifest with `build manifest Relay
 revision drift`. The same-version Compare composer also requires its own
 immutable source to match the native generator; that guard remains intact.
 
-The selected functional owner `ed6c596d` contains the existing `652711b0`
+The initial alignment owner `ed6c596d` contains the existing `652711b0`
 identity and organization-navigation support. Its active native UI scripts and
 runtime/contract locks remain byte-identical to that UI owner; the only script
 addition is the separately invoked fleet-plan binder. The Compare/provenance
@@ -205,8 +232,8 @@ The ordinary artifact action retains its operational receipt separately.
 After a successful manual Compare with an available baseline and refreshed
 composition, the consumer also retains exactly the native `comparison.json`
 and `retention.receipt.json` outputs as the ordinary artifact
-`identity-intelligence-comparison-<run>-<attempt>`. Both paths must be nonempty;
-o directory, source tree, private handoff or wildcard is uploaded. Off and
+`identity-intelligence-comparison-<run>-<attempt>`. Both paths must be nonempty.
+No directory, source tree, private handoff or wildcard is uploaded. Off and
 seed modes do not select this upload. Retention remains 30 days and failure
 remains a build failure; the original three-file current snapshot artifact and
 Pages payload boundary are unchanged. The native receipt binds the exact
