@@ -7,30 +7,26 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T07:47:20.322483+00:00'
+  updated_at: '2026-12-09T08:31:00.185290+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify one coherent Identity Intelligence publication candidate with recoverable prior composition,
-    current native owner, explicit source declarations and separately retained Compare proof.
+  purpose: Recover the exact deployed predecessor after provider artifacts disappeared on rerun, and preserve
+    stale-response evidence while using the existing finite live-verification deadline.
   includes:
-  - Repeatable native-verified predecessor retention through the existing single publisher; immutable historical
-    bootstrap and current-byte capture remain distinct.
-  - One immutable producer/Compare/provenance/recovery-helper tuple, existing native two-file comparison receipt
-    retention and unchanged source/manual baseline guards.
-  - Two verified external ADR declarations and the existing eight-commit Journey canary with explicit partial
-    coverage and retained wider-window failure.
+  - 'One exact reviewed native point: run 48257465223/1,source 8ba5,manifest a488 and original 5fac native inputs.'
+  - Preserved original epoch/native proof, actual successful-Deploy lineage, fixed-artifact HTTP404 and full 85/Brand Kit 40
+    byte checks.
+  - Thirty-six finite five-second live passes within existing 180 seconds, with first failure retained separately.
   excludes:
-  - Combined local source, focused helper and separate original-time native results only; actual hosted publisher,
-    later real artifact-backed recovery, live navigation and restore remain pending.
-  - The current tuple coherently selects merged Relay 7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17; final root source
-    review and actual provider acceptance remain separate.
-  - Journey selects eight commits and remains partial; the 256-commit replay failure on sixteen historical trailer
-    errors remains unresolved.
-  - Actionlint is unavailable; duplicate-free YAML, sixteen Bash syntax blocks and exact structural restoration
-    pass without a hosted CI claim.
+  - New local source qualification only; no hosted acceptance of this repair yet. Failed seed attempts remain
+    ineligible for Compare/fleet baselines.
+  - Original historical69bootstrap, ordinary later handoffs, stable v1.0.0 release, canonical assets and human
+    ADR dispositions remain unchanged.
+  - Actual restore, native platform/release acceptance and wider parent milestones remain open. Existing unrelated
+    formatter/browser CI gaps are separately diagnosed.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -42,61 +38,57 @@ scope:
   - ARCHITECTURE.md
   - ROADMAP.md
   - docs/decisions/policy-reference.json
-  - docs/decisions/ADR-0022-decisions-publication-composition.md
   - .github/workflows/publish-brand-kit.yml
   - scripts/identity_decisions_publication.py
-  - .config/egolint/repository-intelligence.toml
   - docs/publication/IDENTITY_PAGES.md
   - docs/publication/INTELLIGENCE_CANDIDATE.md
-  - docs/evidence/identity-intelligence-integration-2026-12-09.json
+  - publication/recovery/prior-native-48257465223-1/README.md
+  - docs/evidence/identity-prior-refresh-2026-12-09.json
   - docs/evidence/identity-publication-recovery-2026-12-09.json
-  - docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json
   - docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json
-  - docs/evidence/identity-intelligence-successor-owner-2026-12-09.json
 work:
-  objective: Publish one source-qualified current native Identity dashboard through the existing release-backed
-    Brand Kit publisher, retaining its actual prior complete site and honest source coverage.
+  objective: Unblock the existing publisher with exact reviewed predecessor recovery, preserve original failure
+    evidence and obtain a fresh wholly successful manual seed.
   success_conditions:
-  - All current native owner bindings agree immutably; original ADRs, assets, historical records, release selection
-    and source clocks remain exact.
-  - The complete workflow restores to original main after reversing only declared slices; native predecessor
-    guards and separate two-file comparison retention remain intact.
-  - Local source results remain distinct from root-owned actual first publication, later real artifact-backed
-    seed/Compare, canonical navigation and restore acceptance.
+  - Only the exact reviewed deleted point is admitted; original native inputs/epoch, source lineage, release
+    and all 85site/40BrandKit checks remain mandatory.
+  - Original bootstrap, ordinary artifact expiry/source guards, all 13owner references and single publisher remain
+    exact.
+  - Fresh actual publication and whole producer success are established separately before baseline selection;
+    no failed snapshot is promoted.
   active_issue:
     provider: github
     id: egohygiene/identity#98
     url: https://github.com/egohygiene/identity/issues/98
   next:
     kind: action
-    id: review-and-publish-final-combined-source
-    description: Root reviews final immutable owner and coherent source, then uses the existing publisher and
-      manual seed/Compare paths; capture actual artifacts and canonical browser proof.
+    id: publish-reviewed-refresh-and-new-seed
+    description: Root reviews and merges this source, qualifies automatic publication, then starts a NEW manual
+      seed dispatch. Preserve both failed attempts; do not rerun or select their artifacts.
     readiness: ready
     references:
     - https://github.com/egohygiene/identity/issues/98
     - https://github.com/egohygiene/relay/issues/152
-    depends_on:
-    - egohygiene/identity#98
+    depends_on: []
 state:
   base:
-    revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    revision: 8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd
     ref: refs/heads/main
-    verified_at: '2026-12-09T05:55:37.966534+00:00'
+    verified_at: '2026-12-09T08:31:00.185290+00:00'
   candidate:
-    branch: feat/98-live-intelligence-adoption-20261209
+    branch: feat/98-reviewed-prior-refresh-20261209
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-09T05:55:37.966534+00:00'
-    default_branch_revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    observed_at: '2026-12-09T08:31:00.185290+00:00'
+    default_branch_revision: 8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd
     issue_state: open
     pull_request_state: not-applicable
-    notes: Last verified main is 35965; no new provider write or hosted execution is claimed. Final scalar source
-      2262210c7209e70733b488727957d6f8546e22ea passes local checks; this containing documentation revision has
-      no self identifier.
+    notes: Actual main 8ba remains current. PR 188 merged; first publisher succeeded. Seed 48257465223/1 deployed
+      then failed on one stale dashboard; attempt2 lost original provider artifacts and failed before deployment.
+      No new provider write by this source slice.
   parallel_changes:
   - provider: github
     id: egohygiene/identity#98
@@ -112,60 +104,56 @@ state:
     url: https://github.com/egohygiene/relay/issues/151
 review:
   status: partial
-  reviewed_at: '2026-12-09T07:47:20.322483+00:00'
+  reviewed_at: '2026-12-09T08:31:00.185290+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Complete combined source preservation, duplicate-free YAML and Bash syntax
+  - command: Actual first publisher and canonical browser journey
     outcome: passed
-    observed_at: '2026-12-09T07:30:52.222590+00:00'
-    notes: Final 13-reference retarget restores fdce bytes exactly. Recovery reversal restores all pre-recovery
-      8981 parsed YAML after uniform owner substitution; declared-slice reversal restores original 35965. Sixteen
-      Bash blocks and all 37 helper tests pass. Protected sources are exact.
-  - command: Focused existing and new publication helper tests
+    observed_at: '2026-12-09T07:57:04Z'
+    notes: "Run48255990095/1 succeeded at8ba/736. Native current85/prior62 bytes and all normal-TLS hashes qualified;\
+      \ separately observed real org\u2192Identity\u2192Work\u2192org journey kept context and five exact head\
+      \ assets."
+  - command: Preserved failed manual seed and missing artifacts on rerun
+    outcome: failed
+    observed_at: '2026-12-09T08:15:39Z'
+    notes: Attempt1 passed 84/85 with old dashboard hash, then all 85 were independently exact at 08:15. Attempt2
+      failed before deployment because original objects now HTTP404; old metadata had January 8 expiry. Both producer
+      attempts remain ineligible.
+  - command: Frozen reviewed refresh and finite poll source checks
     outcome: passed
-    observed_at: '2026-12-09T07:01:52.714979+00:00'
-    notes: All 37 tests pass in the integrated tree. Helper bytes equal peer-cleared 80ec; original functions/classes
-      except extended CLI main retain exact AST. Current-source/manual baseline and separate two-file comparison-upload
-      source blocks are unchanged.
-  - command: Actual old prior bytes and native historical bootstrap
+    observed_at: '2026-12-09T08:31:00.185290+00:00'
+    notes: Functional c914+25dca:47 tests pass; original functions/classes outside capture-prior/verify-live are
+      exact AST. Workflow, original 69 bootstrap and protected sources unchanged. Three native input hashes equal
+      actual 5fac verbatim.
+  - command: Exact 44ac native replay over retained actual85bytes
     outcome: passed
-    observed_at: '2026-12-09T06:29:58.622423Z'
-    notes: Actual canonical/provider reads retain 62 exact current predecessor files (40 Brand Kit,21 native
-      RI,one alias); native digest e603f6ab. Expired original ZIP is not rehashed. Replay uses original provider
-      completed bound1792325759; unchanged seven-day age rejects it as a new deployment.
-  - command: Separate synthetic successive handoffs through actual native verifier
+    observed_at: '2026-12-09T08:24:39.316302+00:00'
+    notes: Original native receipt reproduces at 1796803627/site f1e18 with 85 files/Brand Kit 40; four clock/source/payload/manifest
+      negatives leave zero committed outputs. Provider404/HTTPS IO is explicitly mocked here; earlier actual
+      TLS proof is separate.
+  - command: Finite live-verification fake-clock regressions
     outcome: passed
-    observed_at: '2026-12-09T06:49:25.127045+00:00'
-    notes: Two synthetic provider handoffs use actual prior RI bytes and exact44ac native validation; changed
-      Brand Kit filenames work, only current site/native proof retained. Ten high-level negatives refuse with
-      no committed partial output. This is not an actual new provider artifact.
-  - command: Exact final owner native build, seed and self-comparison with retained genuine source captures
+    observed_at: '2026-12-09T08:31:00.185290+00:00'
+    notes: Stale dashboard passes at 35 seconds/eighth pass with full inventory; persistent manifest stops 36 passes/175 seconds;
+      network time consumes same 180-second deadline. First failure remains separate; all source/hash/TLS guards
+      unchanged.
+  - command: Strict continuity formats, budgets and links
     outcome: passed
-    observed_at: '2026-12-09T07:39:20.952829+00:00'
-    notes: Exact 736 runs all eight native Bash stages on actual 359 captures at original 05:40:56Z; local-plan intake
-      explicitly skips authenticated artifact intake. Snapshot/projection retain original bytes; seed preserves 44 files.
-      Self-comparison changes only Compare/manifest; wrong-generator and final-validator denial preserve 44. No
-      new 226 capture/provider claim.
-  - command: Strict continuity, budgets, local links and whitespace
-    outcome: passed
-    observed_at: '2026-12-09T07:01:52.714979+00:00'
-    notes: Pinned a725 schema, registered date-time/URI formats and three actual negative controls; twelve headings,240-line/16384-byte
-      budgets and local links are required before handoff.
-  - command: Actual hosted publication, real seed/Compare and canonical navigation
+    observed_at: '2026-12-09T08:31:00.185290+00:00'
+    notes: Pinned a725 schema, actual date-time/URI formats, three real negative controls, twelve headings and
+      budgets required before handoff.
+  - command: Fresh actual publisher and wholly successful new manual seed
     outcome: not-run
-    observed_at: '2026-12-09T07:01:52.714979+00:00'
-    notes: Root owns all provider mutations after final source review. The exact final Relay owner is selected
-      coherently; first publication and later unexpired handoff intake remain acceptance. No issue closure or
-      restore is inferred.
+    observed_at: '2026-12-09T08:31:00.185290+00:00'
+    notes: Root owns all provider operations after source review. Use a new run, preserve unavailable original
+      IDs and failed-producer quarantine; later real compatible Compare and restore remain separate.
   environment_limitations:
-  - Combined local source, focused helper and separate original-time native results only; actual hosted publisher,
-    later real artifact-backed recovery, live navigation and restore remain pending.
-  - The current tuple coherently selects merged Relay 7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17; final root source
-    review and actual provider acceptance remain separate.
-  - Journey selects eight commits and remains partial; the 256-commit replay failure on sixteen historical trailer
-    errors remains unresolved.
-  - Actionlint is unavailable; duplicate-free YAML, sixteen Bash syntax blocks and exact structural restoration
-    pass without a hosted CI claim.
+  - New local source qualification only; no hosted acceptance of this repair yet. Failed seed attempts remain
+    ineligible for Compare/fleet baselines.
+  - Original historical69bootstrap, ordinary later handoffs, stable v1.0.0 release, canonical assets and human
+    ADR dispositions remain unchanged.
+  - Actual restore, native platform/release acceptance and wider parent milestones remain open. Existing unrelated
+    formatter/browser CI gaps are separately diagnosed.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -180,58 +168,56 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Identity Intelligence combined publication candidate
+# Identity reviewed predecessor refresh
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, verified provider/source facts and canonical owners outrank this handoff. Accepted ADR-0017/0019 and proposed ADR-0022 retain their existing publication boundaries and human states.
+User/runtime, scoped instructions, actual provider/source facts and canonical owners outrank this handoff. Accepted ADR-0017/0019 and proposed ADR-0022 retain their boundaries and human states.
 
 ## Resume protocol
 
-Read the publisher, helper, two publication guides and separate dated proof records. Recheck mutable main and final source review before any merge; matching main paths automatically publish through the existing workflow.
+Read the helper, publisher, current guides and reviewed native-input README. Verify mutable main and the source review before merge: matching main changes automatically publish. Use a new manual dispatch after publication; avoid rerunning the failed producer.
 
 ## Current objective and success conditions
 
-Qualify one current native dashboard with complete recoverable prior bytes, coherent source ownership, honest partial capture and separately retained Compare proof. Actual publication, artifact and navigation acceptance remain distinct.
+Recover exactly the actually deployed site using reviewed original native inputs after its provider ZIP disappeared, then establish a wholly successful fresh seed. Preserve source clocks, private/public separation and baseline eligibility.
 
 ## State snapshot
 
-The last verified main is `35965fa3dda4bb6dbb533232eaad05fda16bdd8f`. The integrated branch is `feat/98-live-intelligence-adoption-20261209`; functional source through `2262210c7209e70733b488727957d6f8546e22ea` passes local checks. Containing self revision and PR remain null.
+Main `8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd` is verified. First actual publisher `48255990095/1` succeeded. Seed `48257465223/1` deployed but failed one stale dashboard hash; attempt2 failed before deployment after original artifacts disappeared. Functional source `25dca412a10fc57b85fc14cf8573d0209613145c` is locally qualified. Containing revision and PR remain null.
 
 ## Completed and material changes
 
-Recovery preserves the original 40-file Brand Kit guard and October 10 record; a dated exact bootstrap plus separate native complete-site retention handles the actual October 18 predecessor. Later captures require the latest actual deploy's unexpired same-attempt handoff, exact served manifest and original native epoch. Only current declared site bytes and native inputs survive; ancestral archives do not accumulate.
+Exact reviewed input hashes admit only run 48257465223/1,source 8ba/a488 with successful Deploy and exact artifact 16260649496 HTTP404. Original baseline/binding/native receipt are verbatim 5fac bytes. Original verified epoch 1796803627, immutable ancestry/source epoch, release binding, native 85-file inventory and Brand Kit 40guard remain mandatory. The receipt labels deleted origin/no current ZIP download; no ID or eligible snapshot is minted. Original69bootstrap and ordinary later handoffs remain unchanged.
 
-Eight native action calls, three explicit revision arguments, one source binding and one recovery checkout agree on merged Relay `7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17`. Existing source/manual admission and native comparison retention remain exact. The ordinary successful-Compare upload selects only native `comparison.json` and `retention.receipt.json`, independently of the original three-file snapshot artifact.
-
-Caller/config declare only the two existing external ADR refs `egohygiene/holon#ADR-0005` and `egohygiene/realm#ADR-0001`; all 37 canonical ADRs remain unchanged. Journey explicitly selects eight commits and partial/truncated coverage. The prior 256-window failure on 16 historical trailer errors remains unresolved evidence, with no history repair or waiver.
+The separate poll change uses 36 finite five-second passes within the same 180-second absolute budget. Every pass still admits the expected manifest before the full inventory; first failure rows/digests/timestamp survive later success. It adds no freshness, hash, source, TLS or control-file exception.
 
 ## Validation and review evidence
 
-The [successor-source proof](docs/evidence/identity-intelligence-successor-owner-2026-12-09.json) preserves the final 13-reference byte restoration and original F clocks. Exact 736 native replay passes eight Bash stages on genuine 359 captures at the original clock; seed preserves 44 files, same-pair self-comparison changes only Compare/manifest, and both denial controls preserve all files. This is no new 226 capture or hosted artifact. The [combined source proof](docs/evidence/identity-intelligence-integration-2026-12-09.json) records 37 tests, 16 Bash blocks, duplicate-free YAML and complete parsed restoration after reversing only declared slices. Original helper functions/classes retain exact AST; cleared 80ec helper bytes, protected historical/release/source inputs and separate native two-file upload remain exact.
+The [dated review](docs/evidence/identity-prior-refresh-2026-12-09.json) preserves 47 focused tests, exact workflow/protected-byte/AST checks and verbatim native inputs. Exact 44ac native replay with actual retained 85 bytes reproduces the original native receipt, site f1e18 and Brand Kit 40. Four negative IO/clock/source cases commit no recovery output. This local replay explicitly mocks IO; actual 08:15 TLS 85-file proof and original failed provider outcomes remain separately dated.
 
-The [recovery proof](docs/evidence/identity-publication-recovery-2026-12-09.json) separates actual 62-file public capture/native original-provider replay from two synthetic successive handoffs and ten negatives. The expired historical ZIP was not rehashed. The [owner proof](docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json) and [comparison retention proof](docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json) preserve their distinct original-time results; integration does not relabel them as hosted acceptance.
+The [reviewed record](publication/recovery/prior-native-48257465223-1/README.md) explains provider404 versus prior January8expiration and keeps the failed seed's original selection candidate ineligible. Poll fake-clock tests retain stale digest evidence, eventual exact acceptance and unchanged absolute bounds. No full test suite or unrelated CI repair is claimed.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Final Relay PR #205 source is selected coherently; its exact Git tree matches the separately qualified candidate. Root source review and actual publication remain. Actionlint is unavailable. Provider discovery is bounded to 100 complete publisher runs and 10 attempts/run; actual inspection saw 27 runs/max attempt 1. Overflow or another expired predecessor refuses and requires reviewed refresh. Historical replay uses original provider completed bound, not the expired private receipt's exact verification clock; no source TTL is widened.
+Fresh actual publication and new manual seed are pending. Root must preserve whole-producer eligibility; successful Deploy alone permits site recovery, not Compare baseline admission. Source-reviewed refresh applies only to the exact current point; later missing objects require another explicit review. The broader source/native-release/platform/creative/restore gates and inherited formatter/browser CI gaps remain open.
 
 ## Next dependency-ready work
 
-Root reviews final source and owner before the existing automatic Compare-off publication. Qualify actual complete recovery and canonical native-brand/org-return navigation, then use manual current-main seed with empty baseline/review selection. Retain a real Identity baseline only after the entire producer succeeds; later Compare uses its exact six-field record and another genuine Identity snapshot.
+Root reviews this frozen source and triggers only the existing publisher through merge. Qualify its retained prior 85/native proof and all current live bytes, then create a NEW current-main seed dispatch with empty baseline/review selection. Select its actual six-string baseline only after its entire attempt succeeds. A later genuine snapshot supplies real Compare.
 
 ## Parallel changes and reconciliation
 
-Identity #98 owns recovery/native acceptance; Relay #146/#150/#151 own Work/Health and capture qualification; Relay #152 owns actual consumer Compare; merged Relay PR #205 supplies the final immutable owner. This checkpoint semantically integrates their source slices while preserving each dated proof and the retained 256-window failure. Root owns pushes, PRs, merges, dispatch and deployment.
+Identity #98 owns this operational refresh. Relay #152 owns seed/Compare eligibility; the Compare agent supplied separate finite-poll commit f8abd. Peer and child independently clear functional/native records while root owns pushes, PRs, merges, dispatch and deployment. Existing dated F/recovery/comparison proofs retain exact bytes and clocks.
 
 ## Privacy and redaction
 
-Only public source IDs, digests and bounded results enter documentation. Provider ZIPs, source capture bundles and operational receipts stay outside public site bytes. Fixed API-origin authentication and anonymous storage requests avoid token forwarding; no credentials, signed URLs or private local paths are retained.
+Only public source IDs, digests and bounded provider facts enter documentation. Operational native inputs stay outside public site output; raw captures, original ZIPs, ancestral archives, tokens and signed URLs do not enter the public payload. No private conversation or local path is retained.
 
 ## Handoff update protocol
 
-Refresh after actual evidence changes; preserve original model/source/provider clocks and distinguish source, actual artifact and synthetic boundaries. Validate strict formats, negative controls, twelve headings, budgets and local links. Leave containing self revision null.
+Refresh after actual new evidence, preserving original source/provider clocks and failed outcomes. Distinguish actual remote bytes from local mocked-IO replay. Validate strict formats/negative controls, twelve headings, budgets and local links; containing self revision stays null.
 
 ## Compaction and supersession
 
-Git and separate dated records preserve earlier slice-specific evidence. ADR not required: implement existing consumer-owned native retention and coherent caller selection within the same publisher/contract, with no new schema, release, creative approval, durable owner or lifecycle authority. Wider #98/native release/platform and fleet acceptance remain open.
+Git and dated records preserve earlier phases. ADR not required: exact source-reviewed operational recovery plus finite scheduling inside the existing native consumer/publisher contract; no new schema, durable owner, release, approval or lifecycle authority. Neither failed seed nor merged source closes broader parent acceptance.

@@ -21,6 +21,21 @@ public Audits/Sanity evidence through the same source and evaluation boundary.
 An empty selection retains unavailable/unsupported review evidence; no audit,
 architecture review or authenticated human decision is fabricated.
 
+## Actual publisher and remaining seed acceptance — 2026-12-09
+
+Actual main publisher `48255990095/1` succeeded at source `8ba5f5a7`, with
+all 85 live public bytes and native branding/organization-return browser proof.
+The later seed `48257465223/1` deployed but failed on one stale prior dashboard
+response; its whole-run rerun then lost the original provider artifacts and
+failed recovery before deployment. Both remain ineligible for baseline
+admission, even though the original pair passes local native validation.
+
+The [bounded reviewed refresh and polling repair](IDENTITY_PAGES.md#actual-publication-and-reviewed-predecessor-refresh--2026-12-09)
+preserve those facts and original native clocks. They require new hosted
+acceptance. A fresh manual seed must finish its entire producer attempt before
+its exact artifact can become a baseline. No rerun, relay demonstration pair
+or reconstruction of the deleted snapshot supplies that missing eligibility.
+
 ## Combined publication preflight — 2026-12-09
 
 The combined candidate on `feat/98-live-intelligence-adoption-20261209` now
