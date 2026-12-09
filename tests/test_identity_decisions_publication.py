@@ -129,6 +129,77 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(passed)
         self.assertEqual(calls[:2], [publication.MANIFEST] * 2)
         self.assertEqual(self.report()["attempts"], 2)
+        failure = self.report()["first_failure"]
+        self.assertEqual(failure["attempt"], 1)
+        self.assertEqual(failure["checked_files"][0]["path"], publication.MANIFEST)
+        self.assertEqual(failure["checked_files"][0]["observed_sha256"],
+                         publication.digest(b"previous deployment"))
+
+    def test_default_poll_waits_past_old_six_attempt_limit_and_retains_first_failure(self):
+        publication.compose(self.site)
+        clock = [0.0]
+        passes = []
+
+        def served(path, size, timeout):
+            if path == publication.MANIFEST:
+                passes.append([])
+            passes[-1].append(path)
+            if path == "intelligence/index.html" and clock[0] < 35:
+                return b"previous dashboard"
+            return self.served(path, size, timeout)
+
+        with mock.patch.object(publication.time, "monotonic", side_effect=lambda: clock[0]), \
+                mock.patch.object(publication.time, "sleep", side_effect=lambda seconds: clock.__setitem__(0, clock[0] + seconds)) as sleep, \
+                mock.patch.object(publication, "fetch", side_effect=served):
+            self.assertTrue(publication.verify_live(self.site, self.evidence))
+        report = self.report()
+        self.assertEqual(report["attempts"], 8)
+        self.assertEqual(clock[0], 35)
+        self.assertEqual(sleep.call_count, 7)
+        expected = {p.relative_to(self.site).as_posix() for p in self.site.rglob("*") if p.is_file()}
+        self.assertTrue(all(items[0] == publication.MANIFEST and set(items) == expected for items in passes))
+        first = report["first_failure"]
+        self.assertEqual(first["attempt"], 1)
+        self.assertRegex(first["observed_at"], r"T.*Z$")
+        self.assertEqual(len(first["checked_files"]), 1)
+        self.assertEqual(first["checked_files"][0]["path"], "intelligence/index.html")
+        self.assertEqual(first["checked_files"][0]["observed_sha256"], publication.digest(b"previous dashboard"))
+        self.assertTrue(all(item["result"] == "passed" for item in report["checked_files"]))
+
+    def test_persistent_stale_manifest_polls_finitely_without_checking_other_files(self):
+        publication.compose(self.site)
+        clock = [0.0]
+        with mock.patch.object(publication.time, "monotonic", side_effect=lambda: clock[0]), \
+                mock.patch.object(publication.time, "sleep", side_effect=lambda seconds: clock.__setitem__(0, clock[0] + seconds)) as sleep, \
+                mock.patch.object(publication, "fetch", return_value=b"previous manifest") as fetch:
+            self.assertFalse(publication.verify_live(self.site, self.evidence))
+        self.assertEqual(fetch.call_count, 36)
+        self.assertEqual(sleep.call_count, 35)
+        self.assertEqual(clock[0], 175)
+        self.assertTrue(all(call.args[0] == publication.MANIFEST for call in fetch.call_args_list))
+        self.assertEqual(self.report()["result"], "failed")
+        self.assertEqual(self.report()["first_failure"]["attempt"], 1)
+
+    def test_network_time_consumes_original_absolute_deadline(self):
+        publication.compose(self.site)
+        clock = [0.0]
+        starts = []
+
+        def timeout(path, size, seconds):
+            starts.append(clock[0])
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, min(10, 180 - clock[0]))
+            clock[0] += seconds
+            raise TimeoutError("timeout")
+
+        with mock.patch.object(publication.time, "monotonic", side_effect=lambda: clock[0]), \
+                mock.patch.object(publication.time, "sleep", side_effect=lambda seconds: clock.__setitem__(0, clock[0] + seconds)), \
+                mock.patch.object(publication, "fetch", side_effect=timeout):
+            self.assertFalse(publication.verify_live(self.site, self.evidence))
+        self.assertEqual(len(starts), 12)
+        self.assertEqual(clock[0], 175)
+        self.assertLessEqual(clock[0], 180)
+        self.assertEqual(self.report()["first_failure"]["checked_files"][0]["error"], "timeout")
 
     def test_unavailable_pages_control_files_are_explicitly_optional(self):
         def served(path, size, timeout):

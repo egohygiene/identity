@@ -1,6 +1,44 @@
 # Identity public publication surfaces
 
+## Actual publication and reviewed predecessor refresh — 2026-12-09
+
+PR #188's actual main `8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd`
+completed [publisher 48255990095/1](https://github.com/egohygiene/identity/actions/runs/48255990095)
+successfully. Its native receipt and all 85 public HTTPS files were independently
+verified; the retained historical predecessor contained 62 exact files. Actual
+browser navigation from the organization directory through Identity overview
+and Work returned with repository/view context intact. Native icon and manifest
+bytes matched the retained publication.
+
+The later manual seed [48257465223/1](https://github.com/egohygiene/identity/actions/runs/48257465223/attempts/1)
+deployed, then failed on a single dashboard response containing the prior
+digest. Subsequent independent observations matched all 85 new bytes. Its
+whole-run rerun then failed before deployment: original-attempt provider
+artifacts returned HTTP 404 despite their previously observed January 8
+expiration. These distinct failures remain preserved; neither attempt supplies
+an eligible seed baseline.
+
+The [exact reviewed native inputs](../../publication/recovery/prior-native-48257465223-1/README.md)
+repair only this current deployed point. Hash-pinned original baseline,
+binding and proof from the authenticated retained `5fac84e5` ZIP allow fresh
+canonical-byte retention at the original native verification epoch. Actual
+successful-Deploy lineage, exact served manifest, immutable ancestry/source
+epoch, release binding, full native inventory and the Brand Kit guard remain
+mandatory. The provider object is labeled deleted and the ZIP not downloaded
+now. The original bootstrap and ordinary later handoff admission stay intact.
+
+Separately, live verification has 36 finite passes at the existing five-second
+interval within the unchanged 180-second absolute budget. Every pass retains
+manifest-first and full inventory/hash checks; the report keeps its first
+failure even if later exact bytes pass. Source freshness, TLS, control-file
+and publication guards remain unchanged. This source still needs a fresh
+root-owned publication and wholly successful manual seed. Use a new dispatch;
+do not rerun the failed producer or reuse its baseline. See the [dated review](../evidence/identity-prior-refresh-2026-12-09.json).
+
 ## Current Intelligence recovery checkpoint — 2026-12-09
+
+This initial checkpoint predates the actual publication and refresh above;
+its original source proof and historical facts remain separately dated.
 
 The served predecessor is publisher `69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc`
 from successful [run 39126442617/1](https://github.com/egohygiene/identity/actions/runs/39126442617).

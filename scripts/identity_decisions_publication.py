@@ -43,6 +43,17 @@ PROVENANCE_SHA256 = "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2
 BOOTSTRAP_RUN = 39126442617
 BOOTSTRAP_REVISION = "69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc"
 BOOTSTRAP_MANIFEST = "sha256:e5fd09fce2015dca9ee917de12afa12743cd600d19cca60eb5350219c8a1d01e"
+REVIEWED_PRIOR_RUN = 48257465223
+REVIEWED_PRIOR_REVISION = "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd"
+REVIEWED_PRIOR_MANIFEST = "sha256:a48855578647dd85659a23ff0ce6c72d2ee1ab6a40b7956459f1780e9e15bdc0"
+REVIEWED_PRIOR_ARTIFACT = 16260649496
+REVIEWED_PRIOR_ARCHIVE = "sha256:5fac84e58297050fd5b260651000bf541037a340458f637a46541153ee0b4e34"
+REVIEWED_PRIOR_EPOCH = 1796803627
+REVIEWED_PRIOR_INPUTS = {
+    "consumer-route-baseline.json": "sha256:284b1bd624ad72a7d58d832eb7a0a338303b9e72c710633e98918af1d50009b6",
+    "composition-verification.json": "sha256:e9132b87141c8fed6b86426f1616dede382997c59087ad506c405af9c1f188c2",
+    "source-binding.json": "sha256:523c16c3c3ed96138caa62d9f6d1cf0a2aa4b91024232ebe3e29a516cf7c7f50",
+}
 MAX_API_BYTES = 2 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_CAPTURE_BYTES = 128 * 1024 * 1024
@@ -162,12 +173,13 @@ def check_live(item, deadline):
     return checked
 
 
-def verify_live(site, evidence, attempts=6, delay=5):
+def verify_live(site, evidence, attempts=36, delay=5):
+    """Poll the exact inventory within the existing 180-second absolute budget."""
     report_path = safe_path(evidence, "live-verification.json")
     if site.resolve() == evidence.resolve() or site.resolve() in evidence.resolve().parents:
         raise ValueError("verification evidence must remain outside the public site")
     report = {"schema": "identity.decisions-live-verification/v1", "canonical_url": CANONICAL_URL,
-              "result": "failed", "attempts": 0, "checked_files": []}
+              "result": "failed", "attempts": 0, "checked_files": [], "first_failure": None}
     deadline = time.monotonic() + 180
     try:
         consumer, manifest_digest, records = expectations(site, evidence)
@@ -182,6 +194,12 @@ def verify_live(site, evidence, attempts=6, delay=5):
             if len(checked) == len(records) and all(r["result"] in ("passed", "unavailable") for r in checked):
                 report["result"] = "passed"
                 break
+            if report["first_failure"] is None:
+                report["first_failure"] = {
+                    "attempt": attempt + 1,
+                    "observed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                    "checked_files": [dict(item) for item in checked if item["result"] == "failed"],
+                }
             if time.monotonic() + delay >= deadline:
                 break
             if attempt + 1 < attempts and time.monotonic() + delay < deadline:
@@ -556,6 +574,59 @@ def exact_site_records(native, site, baseline, manifest):
     return files
 
 
+def reviewed_prior_handoff(lineage, live_manifest, provider, fetcher, destination):
+    """Use only the exact reviewed native inputs whose actual prior ZIP was deleted."""
+    if ((lineage.get("run_id"), lineage.get("run_attempt"), lineage.get("head_sha"))
+            != (REVIEWED_PRIOR_RUN, 1, REVIEWED_PRIOR_REVISION)
+            or digest(live_manifest) != REVIEWED_PRIOR_MANIFEST):
+        return None
+    if (lineage.get("event") != "workflow_dispatch" or lineage.get("conclusion") != "failure"
+            or lineage.get("deploy_step_conclusion") != "success"):
+        raise ValueError("reviewed prior deployment lineage differs")
+    try:
+        provider("/repos/" + REPOSITORY + "/actions/artifacts/" + str(REVIEWED_PRIOR_ARTIFACT))
+    except ValueError as exc:
+        if str(exc) != "provider request refused: HTTP 404":
+            raise
+    else:
+        raise ValueError("reviewed prior refresh requires the exact deleted provider artifact")
+    source = Path(__file__).resolve().parents[1] / "publication/recovery/prior-native-48257465223-1"
+    metadata = destination / "metadata"
+    metadata.mkdir(parents=True)
+    for name, expected in REVIEWED_PRIOR_INPUTS.items():
+        raw = read_bytes(safe_path(source, name))
+        if digest(raw) != expected:
+            raise ValueError("reviewed prior native input bytes differ")
+        document(raw)
+        (metadata / name).write_bytes(raw)
+    baseline = document(read_bytes(metadata / "consumer-route-baseline.json"))
+    retained = document(read_bytes(metadata / "composition-verification.json"))
+    if retained.get("verified_epoch") != REVIEWED_PRIOR_EPOCH:
+        raise ValueError("reviewed prior original verification epoch differs")
+    manifest = document(live_manifest)
+    records = list(baseline["files"])
+    records += [{**row, "path": "intelligence/" + row["path"]} for row in manifest["bundle"]["files"]]
+    records += [{"path": MANIFEST, "bytes": len(live_manifest), "sha256": digest(live_manifest)},
+                {"path": ALIAS, "bytes": len(ALIAS_HTML), "sha256": digest(ALIAS_HTML)}]
+    if (len(records) != 85 or len({row["path"] for row in records}) != 85
+            or any(not isinstance(row["bytes"], int) or isinstance(row["bytes"], bool)
+                   or not 0 <= row["bytes"] <= MAX_BYTES for row in records)
+            or sum(row["bytes"] for row in records) > MAX_CAPTURE_BYTES):
+        raise ValueError("reviewed prior declared inventory differs")
+    site = destination / "site"
+    for row in records:
+        target = safe_path(site, row["path"])
+        raw = fetcher(row["path"], row["bytes"])
+        if len(raw) != row["bytes"] or digest(raw) != row["sha256"]:
+            raise ValueError("reviewed prior current bytes differ from retained native evidence")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    return {"id": REVIEWED_PRIOR_ARTIFACT, "digest": REVIEWED_PRIOR_ARCHIVE,
+            "provider_availability": "deleted: exact artifact metadata HTTP404 after whole-run rerun",
+            "original_archive_downloaded_now": False,
+            "native_input_sha256": REVIEWED_PRIOR_INPUTS.copy()}
+
+
 def capture_prior_publication(record_path, evidence, site, helper_path, github_output=None):
     """Recover current bytes using a native prior handoff, or one exact historical bootstrap."""
     if site.resolve() == evidence.resolve() or site.resolve() in evidence.resolve().parents:
@@ -586,10 +657,13 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
     with tempfile.TemporaryDirectory(prefix=".prior-", dir=evidence) as temporary:
         staging = Path(temporary)
         prior_site = staging / "site"
-        if artifact is None:
+        reviewed = (reviewed_prior_handoff(lineage, live_manifest, api, current_bytes, staging / "handoff")
+                    if artifact is None else None)
+        retained_inputs = artifact is not None or reviewed is not None
+        if not retained_inputs:
             if (lineage["run_id"] != BOOTSTRAP_RUN or lineage["run_attempt"] != 1
                     or lineage["head_sha"] != BOOTSTRAP_REVISION or digest(live_manifest) != BOOTSTRAP_MANIFEST):
-                raise ValueError("expired prior handoff requires a separately reviewed recovery refresh")
+                raise ValueError("unavailable or expired prior handoff requires a separately reviewed recovery refresh")
             original = document(read_bytes(safe_path(record_path.parent, record_path.name)))
             if original.get("consumerRevision") != BOOTSTRAP_REVISION:
                 raise ValueError("historical bootstrap source mismatch")
@@ -619,9 +693,10 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
             publisher = BOOTSTRAP_REVISION
             mode = "exact-historical-bootstrap; original archive expired and not rehashed"
         else:
-            raw = provider_bytes("/repos/" + REPOSITORY + "/actions/artifacts/"
-                                 + str(artifact["id"]) + "/zip", archive=True, deadline=deadline)
-            extract_prior_handoff(raw, artifact, staging / "handoff")
+            if artifact is not None:
+                raw = provider_bytes("/repos/" + REPOSITORY + "/actions/artifacts/"
+                                     + str(artifact["id"]) + "/zip", archive=True, deadline=deadline)
+                extract_prior_handoff(raw, artifact, staging / "handoff")
             source_site = staging / "handoff/site"
             metadata = staging / "handoff/metadata"
             binding = document(read_bytes(metadata / "source-binding.json"))
@@ -630,7 +705,8 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
             manifest = document(read_bytes(source_site / MANIFEST))
             manifest_consumer = native.require_object(manifest.get("consumer"), "prior native consumer")
             manifest_generator = native.require_object(manifest.get("generator"), "prior native generator")
-            publisher = re.fullmatch(r"identity-decisions-publication-([0-9a-f]{40})-\d+-\d+", artifact["name"])[1]
+            publisher = (re.fullmatch(r"identity-decisions-publication-([0-9a-f]{40})-\d+-\d+", artifact["name"])[1]
+                         if artifact is not None else REVIEWED_PRIOR_REVISION)
             if (binding.get("repository") != REPOSITORY or binding.get("publisher_revision") != publisher
                     or binding.get("intelligence_revision") != manifest_consumer.get("revision")
                     or binding.get("relay_revision") != manifest_generator.get("revision")
@@ -670,7 +746,8 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
                 target = safe_path(prior_site, row["path"])
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
-            mode = "current-HTTPS capture authenticated by an unexpired same-attempt publication handoff"
+            mode = ("current-HTTPS capture authenticated by an unexpired same-attempt publication handoff"
+                    if artifact is not None else "source-reviewed current-HTTPS capture with exact retained native inputs; original handoff deleted, not downloaded now")
         native_manifest = document(read_bytes(prior_site / MANIFEST))
         consumer = native.require_object(native_manifest.get("consumer"), "prior native consumer")
         generator = native.require_object(native_manifest.get("generator"), "prior native generator")
@@ -693,13 +770,13 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
             verified_epoch=verified_epoch, maximum_age=PRIOR_MAXIMUM_AGE,
             required_routes=PRIOR_REQUIRED_ROUTES, aliases=PRIOR_ALIASES)
         records = exact_site_records(native, prior_site, baseline, native_manifest)
-        if artifact is not None and verification != retained:
+        if retained_inputs and verification != retained:
             raise ValueError("prior native composition proof is not reproducible")
         if current_bytes(MANIFEST, MAX_API_BYTES) != live_manifest:
             raise ValueError("served native prior manifest changed during capture")
         if artifact is not None and epoch(artifact["expires_at"]) <= int(time.time()):
             raise ValueError("prior handoff expired during capture")
-        if artifact is not None:
+        if retained_inputs:
             brand = [row for row in records if row["path"].split("/")[0] not in {"intelligence", "decisions"}
                      and row["path"] not in controls]
             current = {"schema": "identity.decisions-publication-rollback/v1", "deploymentUrl": CANONICAL_URL,
@@ -724,13 +801,15 @@ def capture_prior_publication(record_path, evidence, site, helper_path, github_o
                    "files": len(records), "archive_sha256": digest(archive_path.read_bytes()),
                    "archive_provenance": mode, "provider": lineage,
                    "prior_manifest_sha256": digest(live_manifest), "historical_verified_epoch": verified_epoch,
-                   "verification_epoch_role": "Retained native verification epoch" if artifact is not None
+                   "verification_epoch_role": "Retained native verification epoch" if retained_inputs
                    else "New native historical replay at the original provider completed bound; not the expired private receipt epoch",
                    "maximum_source_age_seconds": PRIOR_MAXIMUM_AGE, "new_deployment_eligibility": "not-established",
-                   "retained_source_controls_not_claimed_as_HTTP": controls if artifact is not None else [],
+                   "retained_source_controls_not_claimed_as_HTTP": controls if retained_inputs else [],
                    "prior_handoff": {key: artifact[key] for key in ("id", "name", "digest", "expires_at")}
                    if artifact is not None else None,
                    "retained_content": "Only current declared site bytes and native proof; no prior ZIP or ancestral recovery archives"}
+        if reviewed is not None:
+            receipt["reviewed_deleted_handoff"] = reviewed
         native.write_json(staging / "prior-composition-verification.json", verification)
         (staging / "prior-composition-capture.json").write_text(json.dumps(receipt, indent=2) + "\n")
         for name in targets:

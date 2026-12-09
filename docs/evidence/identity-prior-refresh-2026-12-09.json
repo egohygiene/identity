@@ -1,0 +1,158 @@
+{
+  "record_type": "identity-reviewed-deleted-prior-and-bounded-live-poll-source-review",
+  "observed_at": "2026-12-09T08:31:00.185290+00:00",
+  "base_revision": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+  "functional_source": "25dca412a10fc57b85fc14cf8573d0209613145c",
+  "functional_commits": [
+    "c914525fa5187a70c66ae993921f89b8005a0313",
+    "25dca412a10fc57b85fc14cf8573d0209613145c"
+  ],
+  "scope": "Source-only repair after two distinct actual provider failures. Prior successful publication and current-byte observations remain separately dated; no new hosted producer acceptance.",
+  "actual_first_publication": {
+    "run": 48255990095,
+    "attempt": 1,
+    "source": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+    "result": "success",
+    "completed_at": "2026-12-09T07:57:04Z",
+    "public_files_verified": 85,
+    "prior_native_files_verified": 62,
+    "browser_organization_Identity_Work_return": "passed with five exact native head assets, normal TLS, no interception or certificate bypass"
+  },
+  "preserved_seed_failures": [
+    {
+      "run": 48257465223,
+      "attempt": 1,
+      "source": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+      "result": "failure after successful Deploy GitHub Pages",
+      "cause": "84/85 files passed; only dashboard returned exact preceding publication bytes. Subsequent independent normal-TLS observation matched all85 current files at08:15.",
+      "eligible_Compare_or_fleet_baseline": false
+    },
+    {
+      "run": 48257465223,
+      "attempt": 2,
+      "source": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+      "result": "failure before deployment",
+      "failed_job": 148147955688,
+      "failure_at": "2026-12-09T08:15:39Z",
+      "cause": "Original attempt artifacts were missing after whole-run rerun; exact object metadata HTTP404, not a newly observed retention expiry.",
+      "eligible_Compare_or_fleet_baseline": false
+    }
+  ],
+  "reviewed_point": {
+    "run": 48257465223,
+    "attempt": 1,
+    "source": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+    "served_manifest_sha256": "a48855578647dd85659a23ff0ce6c72d2ee1ab6a40b7956459f1780e9e15bdc0",
+    "successful_Deploy_required": true,
+    "overall_conclusion": "failure",
+    "original_artifact_id": 16260649496,
+    "original_ZIP_sha256": "5fac84e58297050fd5b260651000bf541037a340458f637a46541153ee0b4e34",
+    "original_ZIP_downloaded_and_rehashed_before_deletion": true,
+    "original_ZIP_downloaded_now": false,
+    "originally_observed_expires_at": "2027-01-08T08:07:08Z",
+    "provider_availability_required": "exact fixed artifact metadata HTTP404; available/expired/403/500/network-error cases refuse",
+    "original_native_verified_epoch": 1796803627,
+    "original_source_epoch": 1796802858,
+    "original_native_site_digest": "sha256:f1e18f4d4e8f816b34edc72f650294bd1379fd5ffdb7cde971fba0ab59850068",
+    "maximum_source_age_seconds": 604800
+  },
+  "reviewed_native_input_sha256": {
+    "consumer-route-baseline.json": "284b1bd624ad72a7d58d832eb7a0a338303b9e72c710633e98918af1d50009b6",
+    "composition-verification.json": "e9132b87141c8fed6b86426f1616dede382997c59087ad506c405af9c1f188c2",
+    "source-binding.json": "523c16c3c3ed96138caa62d9f6d1cf0a2aa4b91024232ebe3e29a516cf7c7f50"
+  },
+  "native_local_replay": {
+    "status": "passed",
+    "observed_at": "2026-12-09T08:24:39.316302+00:00",
+    "scope": "Local exact44ac native end-to-end recovery with actual retained5fac85bytes/nativeinputs; only provider404 and HTTPS IO boundary are mocked. Actual08:15 TLS equality is separately preserved; no new provider/capture/deployment claim.",
+    "cases": [
+      {
+        "case": "positive",
+        "result": "passed",
+        "files": 85,
+        "brand_files": 40,
+        "native_receipt_exact": true,
+        "original_verified_epoch": 1796803627,
+        "site_digest": "sha256:f1e18f4d4e8f816b34edc72f650294bd1379fd5ffdb7cde971fba0ab59850068",
+        "archive_sha256": "sha256:1ee8366ad497ae0b87e65784123638f83c4b6a8df3a15e4da03e5e445b15cef8",
+        "no_ancestral_archives_or_original_ZIP_retained": true
+      },
+      {
+        "case": "clock",
+        "result": "refused",
+        "message": "prior native verification clock or age policy drift",
+        "committed_recovery_outputs": 0
+      },
+      {
+        "case": "source_epoch",
+        "result": "refused",
+        "message": "prior native source epoch differs from its immutable commit",
+        "committed_recovery_outputs": 0
+      },
+      {
+        "case": "payload",
+        "result": "refused",
+        "message": "reviewed prior current bytes differ from retained native evidence",
+        "committed_recovery_outputs": 0
+      },
+      {
+        "case": "manifest",
+        "result": "refused",
+        "message": "unavailable or expired prior handoff requires a separately reviewed recovery refresh",
+        "committed_recovery_outputs": 0
+      }
+    ],
+    "failed_seed_is_not_an_eligible_Compare_baseline": true,
+    "new_archive_minted_as_provider_artifact": false
+  },
+  "finite_live_poll": {
+    "default_attempt_limit": 36,
+    "interval_seconds": 5,
+    "absolute_budget_seconds": 180,
+    "old_attempt_limit": 6,
+    "first_failure_preserved": true,
+    "manifest_first_and_full_declared_inventory_each_pass": true,
+    "source_hash_TLS_control_and_freshness_guards": "unchanged",
+    "fake_clock_regressions": 3,
+    "actual_new_hosted_acceptance": "pending"
+  },
+  "focused_tests": {
+    "original_and_prior": 37,
+    "reviewed_point_negative_controls": 7,
+    "poll_regressions": 3,
+    "combined_passed": 47
+  },
+  "preservation": {
+    "workflow_and_all13owner_bindings": "byte-identical to actualmain8ba",
+    "native_verifier_sha256": "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2cd077",
+    "all_original_functions_classes_except_capture_prior_and_verify_live": "exact AST",
+    "original69bootstrap_constants_and_both_prior_BrandKit_records": "exact bytes/values",
+    "canonical_ADRs_assets_stable_release_policy_pins": "unchanged",
+    "ordinary_unexpired_handoff_guards": "unchanged",
+    "no_recursive_archives_new_artifact_ID_or_baseline_promotion": true
+  },
+  "decision_impact": "ADR not required: exact source-reviewed operational predecessor refresh and finite scheduling within the existing consumer native retention/publisher boundary. No new schema, release, creative approval, durable owner or human lifecycle state.",
+  "remaining": [
+    "Root-reviewed new source publication through existing publisher; use a fresh dispatch, not a rerun.",
+    "Wholly successful new manual seed with an actual authenticated ordinary artifact, then a later genuine compatible snapshot and Compare.",
+    "No restore exercise, native-platform acceptance, whole-fleet readiness or parent issue closure is inferred."
+  ],
+  "strict_continuity": {
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "registered_formats": [
+      "date-time",
+      "uri"
+    ],
+    "actual_negative_controls": [
+      "invalid Gregorian date rejected",
+      "invalid URI rejected",
+      "unknown reference key rejected"
+    ],
+    "headings": 12,
+    "lines": 223,
+    "bytes": 13348,
+    "all_local_markdown_link_targets": 34,
+    "candidate_self_revision": null,
+    "provider_PR": null
+  }
+}

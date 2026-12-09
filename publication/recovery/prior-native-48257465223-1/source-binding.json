@@ -1,0 +1,29 @@
+{
+  "brand_kit_release": {
+    "revision": "aaad8839104704cf57bfa846539b3b875421e03d",
+    "tag": "v1.0.0"
+  },
+  "compare": {
+    "mode": "seed",
+    "selection_candidate": {
+      "artifact_digest": "eee7dfc883dbcba2c1dbd2ad118c894b6253e978f5655e973116c491167a962b",
+      "artifact_id": "16261219453",
+      "lease": "3b34407043074cc4a22b0eaee2dab2d4ab3238f2edfc37ac24e9e6230e45d42f:e3f1cd1fc353688c2258209e034ad8ed1e894e92f95d0b23c20563a47da03e21",
+      "run_attempt": "1",
+      "run_id": "48257465223",
+      "source_commit": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd"
+    },
+    "status": "unavailable"
+  },
+  "intelligence_revision": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+  "publisher_revision": "8ba5f5a791c901ebb5e5996a7c2e85d34fd3b8cd",
+  "relay_revision": "7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17",
+  "repository": "egohygiene/identity",
+  "source_capture": {
+    "artifact_digest": "07beec582fb83268b59b12831a242c101e4aa233be23f76158f76ad4b3350339",
+    "artifact_id": "16261751940",
+    "as_of": "2026-12-09T08:05:37Z",
+    "run_attempt": "1",
+    "run_id": "48257465223"
+  }
+}
