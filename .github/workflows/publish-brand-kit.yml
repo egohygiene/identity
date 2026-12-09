@@ -470,6 +470,7 @@ jobs:
           identity-model: "assets/identity/packages/renderer/brand-kit.view-model.json"
           organization-dashboard-url: "https://egohygiene.github.io/.github/intelligence/"
           collect-adrs: "true"
+          adr-known-external-decisions: '["egohygiene/holon#ADR-0005","egohygiene/realm#ADR-0001"]'
           collect-journey: "true"
           search-attribution: "true"
           collect-dependencies: ${{ steps.compare_selection.outputs.capture_enabled }}
