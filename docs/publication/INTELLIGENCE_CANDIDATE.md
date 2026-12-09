@@ -25,10 +25,10 @@ architecture review or authenticated human decision is fabricated.
 
 | Selection | Source |
 | --- | --- |
-| Consumer base | Identity `401b2f1de298a171fbb5bf4ee6b510e0cf12c301` |
-| Candidate branch | `codex/identity-review-feed-consumer` |
-| Current Relay producer, review feed, builder, Compare and provenance | `5d27be5ce1599df883e31f14cd894eb18622c18c` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
-| Previous current Relay selection | `981ddf4367c67fcd625e54321d95bab027f6c0f2` |
+| Consumer base for this alignment | Identity `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` |
+| Candidate branch | `feat/152-identity-live-compare-20261209` |
+| Current Relay producer, review feed, builder, Compare and provenance | `ed6c596d461aa7b8da18d73f948e8e49f3d7e761` throughout [`publish-brand-kit.yml`](../../.github/workflows/publish-brand-kit.yml) |
+| Prior mixed current selection | Native builder `652711b0eae7f01dffad6ddc12df67bab6cd93c6`; current Compare/provenance/source helpers `5d27be5ce1599df883e31f14cd894eb18622c18c` |
 | Intelligence source | Exact publisher revision, or the existing explicitly selected ancestor when Compare is off |
 | Stable Brand Kit source | Existing annotated stable tag/revision and release-owned configuration |
 
@@ -41,6 +41,49 @@ deployment proof. The typed feed uses the existing separate owner-model inputs,
 without extending the core graph schema or inventing a human-review result.
 The advisory decision-validation workflow retains its separate
 `ac2600f4619f64c75a0e499e0540d8f48d516f9c` selection.
+
+## Current owner alignment — 2026-12-09
+
+The current native builder and Compare/composition verifiers must identify the
+same immutable Relay owner. The prior mixed selection would make the native
+provenance verifier reject the builder's manifest with `build manifest Relay
+revision drift`. The same-version Compare composer also requires its own
+immutable source to match the native generator; that guard remains intact.
+
+The selected functional owner `ed6c596d` contains the existing `652711b0`
+identity and organization-navigation support. Its active native UI scripts and
+runtime/contract locks remain byte-identical to that UI owner; the only script
+addition is the separately invoked fleet-plan binder. The Compare/provenance
+executable resources and GitHub source-capture executable resources remain
+byte-identical to the previous `5d27be5c` helpers. The selected typed-review
+owner also contains its existing native catalog-admission correction. The
+initial seed and later Compare qualification select no review plan.
+
+This change aligns eight current action calls and four explicit owner bindings.
+Exact restoration of only those references reproduces the complete preceding
+workflow. Events, jobs, permissions, recovery, source/default-branch admission,
+manual baseline fields, retention and the release-backed Brand Kit stay under
+their existing guards. Historical rollback records and identity assets are
+unchanged. Direct Identity callers already name their immutable action source;
+the selected owner's action-before-wrapper metadata correction is separately
+preserved without claiming that the earlier Relay-wrapper bug occurred here.
+
+The local qualification replays a genuine earlier 44-file Identity UI preview
+at its original source epoch: the prior mixed pin refuses and the matching UI
+pin passes without changing any payload. Fourteen executed current-source and
+manual-selection guard cases pass, as do 26 selected immutable-owner metadata,
+Compare-mode and provenance tests. These are local compatibility checks, not
+current provider, capture, build or publication acceptance. See the
+[dated owner alignment](../evidence/identity-intelligence-owner-alignment-2026-12-09.json).
+
+After the independently repaired recovery boundary and current source corpus
+are qualified, the first authorized manual current-main publisher run should use
+`intelligence_compare=seed`, an empty baseline and an empty review plan. Retain
+that actual Identity pair only after its entire producer attempt succeeds. A
+later current-main run uses the exact six-field record from that artifact,
+with a second genuine Identity snapshot. The Relay demonstration pair is never
+substituted for Identity history. Original collection clocks, source revisions,
+provider upload identity and deployed bytes must be verified independently.
 
 ## Manual modes
 
@@ -151,9 +194,10 @@ and source identities. This slice supplies no new recovery point or exercised
 rollback. Optional comparison does not turn semantic difference into causality,
 human approval, delivery completion or health conformance.
 
-No native collection, tests, builds, CI, workflow dispatch, artifact upload,
-browser, publication, live verification or rollback exercise was run; the user
-deferred those checks. Source/syntax review is implementation evidence only.
+The earlier source adoption did not run native collection, tests, builds, CI,
+workflow dispatch, artifact upload, browser, publication, live verification or
+rollback exercise. Its source/syntax review remains distinct from the bounded
+local owner-alignment checks above.
 Real first/second compatible captures and exact provider upload identities
 remain required for live Compare acceptance under Relay #152/#101 and Pace #13.
 No issue closes from this source adoption.

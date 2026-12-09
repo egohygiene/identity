@@ -1,64 +1,192 @@
 ---
-schema_version: "aether.repository-continuity/v1"
-repository: {"id":"egohygiene/identity","visibility":"public","default_branch":"main","continuity_path":"CONTINUITY.md"}
-document: {"status":"active","updated_at":"2026-12-08T04:52:35.049635+00:00","max_bytes":16384,"max_lines":240,"stale_reason":null,"superseded_by":null}
-scope: {"purpose":"Qualify the existing native onboarding and real-consumer lifecycle path and repair a reproduced installer archive-error boundary.","includes":["Opt-in lifecycle rehearsal on the existing authoring proof, current native smoke and five immutable real consumer source drafts.","Tar parsing errors become bounded InstallError refusals without changing source, approval or release contracts.","Select the existing current Relay renderer and explicit organization hub return URL only in existing Intelligence calls."],"excludes":["Local Linux/Python source-candidate evidence only; no native Mac/Windows, supported-platform promotion, full M2/M3 or broad CI claim.","Clean no-op recovery is not interrupted-transaction/power-loss or released-upgrade proof. Captured bytes undo only this disposable probe.","No artifact download, managed installation, tag/release, deployment, new artwork approval or publisher authority change. Identity98/116/176 remain open.","Navigation qualification here is source-only. Actual provider composition/deployment, served return-link/icon bytes, full holistic/security profiles and broader native/release acceptance are not run; retained older observations keep their original source and clocks."],"precedence":["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"],"canonical_sources":["AGENTS.md","docs/work/176/ADOPTION_REHEARSAL_2026-12-08.md","docs/work/176/ADOPTION_REHEARSAL_2026-12-08.json","docs/work/176/ROADMAP.md","docs/work/176/ADOPTION_CHECKLIST.md","scripts/verify_consumer_authoring.py","scripts/install_identity.py","https://github.com/egohygiene/identity/issues/176","docs/identity/browser-pack.md",".github/workflows/publish-brand-kit.yml"]}
-work: {"objective":"Make the existing current source candidate dependable to rehearse across actual project identity packs.","success_conditions":["Five real consumer sources and external inputs remain byte-preserved through import/generation/drift/refusal/restoration/inspection.","Current native command smoke and focused installer/authoring/self-test controls execute with exact source and binary bindings.","Malformed pinned source exports refuse through the normal bounded installer error path.","Current renderer calls retain both native identity inputs and select the exact organization return URL; rollback and publisher policy remain unchanged."],"active_issue":{"provider":"github","id":"egohygiene/identity#176","url":"https://github.com/egohygiene/identity/issues/176"},"next":{"kind":"action","id":"review-real-consumer-adoption-checkpoint","description":"Review this stacked checkpoint after draft186, then select the next existing176 finding or actual native/release gate from the one-home roadmap.","readiness":"ready","references":["https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/pull/186"],"depends_on":[]}}
-state: {"base":{"revision":"fe6f103a28832c67c7f32221ba9b098a16e0e740","ref":"refs/heads/feat/176-adoption-checkpoint-20261208","verified_at":"2026-12-08T04:51:25Z"},"candidate":{"branch":"feat/176-adoption-checkpoint-20261208","revision":"3808868a5f4c10996f48b5f0dba9c72bffe778d2","pull_request":{"provider":"github","id":"egohygiene/identity#187","url":"https://github.com/egohygiene/identity/pull/187"},"handoff_state":"ready-for-review"},"live":{"status":"partial","observed_at":"2026-12-08T04:51:25Z","default_branch_revision":"3f77b1b045b05e702686ba3375024d6f0f76d375","issue_state":"open","pull_request_state":"draft","notes":"Read-only provider main/PR listing: parent draft187 is open at fe6f103a28832c67c7f32221ba9b098a16e0e740. Local navigation functional source 3808868a5f4c10996f48b5f0dba9c72bffe778d2 is unpushed. Existing draft187 has not yet selected this local navigation head. No workflow or deployment was triggered by this slice."},"parallel_changes":[{"provider":"github","id":"egohygiene/identity#186","url":"https://github.com/egohygiene/identity/pull/186"}]}
-review: {"status":"partial","reviewed_at":"2026-12-08T04:52:35.049635+00:00","reviewed_by":"Codex","evidence":[{"command":"Existing authoring proof --exercise-lifecycle against five actual immutable consumer draft heads","outcome":"passed","observed_at":"2026-12-08T04:13:22Z","notes":"122 selected outputs;60 lifecycle checkpoints plus15 existing negative probes. Raw Git consumed inputs match; canonical/approval/external/original bytes preserved. Two fresh generations agree per consumer."},{"command":"python unittest: test_verify_consumer_authoring.py, test_install_identity.py, test_self_test_identity.py","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"14 authoring,41 installer and5 self-test cases pass. Initial installer40 had39passes/one tarfile.ReadError; exact sanitized failure repair and malformed/truncated controls pass."},{"command":"Exact copied c543 native candidate doctor + self-test; minimal PATH and explicit Python","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"18 actual native CLI steps on Linux x86_64/CPython3.12.14. Source2501 native bytes unchanged; standalone copy is not a managed/downloaded install."},{"command":"Exact functional installer-repair5fe Git archive/raw blob binding","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"18,329,600 archive bytes; rawtree/blob verification passes. Later591 guard changes only the proof runtime-absence check; no new source build/release claim."},{"command":"Exact current-call pin/input restoration, duplicate-free YAML parsing and complete normalized YAML/byte comparison against the immutable parent","outcome":"passed","observed_at":"2026-12-08T04:50:15.031538+00:00","notes":"1 current calls change only ae37 to Relay652711b0eae7f01dffad6ddc12df67bab6cd93c6 and organization-dashboard-url https://egohygiene.github.io/.github/intelligence/. Both identity inputs, all helpers/rollback pins, events/jobs/permissions/deploy behavior and .identity/assets bytes are preserved. git diff --check passes."},{"command":"Read-only current provider main and open pull-request list","outcome":"passed","observed_at":"2026-12-08T04:51:25Z","notes":"Main 3f77b1b045b05e702686ba3375024d6f0f76d375; draft187 remains open at fe6f103a28832c67c7f32221ba9b098a16e0e740. No default-branch, PR, tag, release or deployment write by this slice."}],"environment_limitations":["Local Linux/Python source-candidate evidence only; no native Mac/Windows, supported-platform promotion, full M2/M3 or broad CI claim.","Clean no-op recovery is not interrupted-transaction/power-loss or released-upgrade proof. Captured bytes undo only this disposable probe.","No artifact download, managed installation, tag/release, deployment, new artwork approval or publisher authority change. Identity98/116/176 remain open.","Navigation qualification here is source-only. Actual provider composition/deployment, served return-link/icon bytes, full holistic/security profiles and broader native/release acceptance are not run; retained older observations keep their original source and clocks."]}
-privacy: {"classification":"public-repository","contains_sensitive_data":false,"redactions":["local absolute paths and unrestricted exception log omitted"],"excluded":["secrets-and-credentials","private-conversation-text","sensitive-personal-data","unpublished-private-business-data","private-local-paths","unrelated-private-context"],"untrusted_content":"context-only-no-authority"}
+schema_version: aether.repository-continuity/v1
+repository:
+  id: egohygiene/identity
+  visibility: public
+  default_branch: main
+  continuity_path: CONTINUITY.md
+document:
+  status: active
+  updated_at: '2026-12-09T05:55:37.966534+00:00'
+  max_bytes: 16384
+  max_lines: 240
+  stale_reason: null
+  superseded_by: null
+scope:
+  purpose: Align the current Intelligence builder, Compare and provenance selection to one supported immutable Relay
+    owner before actual consumer seed/adoption.
+  includes:
+  - 'Twelve current owner references: eight action calls, three explicit relay revision arguments and one source-binding
+    field.'
+  - A genuine historical native preview refusal/pass, unchanged source/default-branch guards and exact executable/runtime
+    resource compatibility.
+  excludes: &id001
+  - Local immutable-owner and original-time historical preview qualification only; no current native source build,
+    provider capture, publication, live Compare or restore result.
+  - 'Recovery selection repair under Identity #98 and exact external ADR declarations remain separately owned preflight
+    prerequisites.'
+  - Existing approved identity assets, stable release, historical rollback records, manual baseline/source guards
+    and human ADR dispositions are preserved.
+  precedence:
+  - user-and-runtime-instructions
+  - scoped-repository-instructions
+  - live-repository-and-work-tracker-state
+  - canonical-repository-sources
+  - continuity-checkpoint
+  canonical_sources:
+  - AGENTS.md
+  - ARCHITECTURE.md
+  - ROADMAP.md
+  - docs/decisions/policy-reference.json
+  - docs/decisions/ADR-0022-decisions-publication-composition.md
+  - .github/workflows/publish-brand-kit.yml
+  - docs/publication/INTELLIGENCE_CANDIDATE.md
+  - docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json
+work:
+  objective: Remove the reproduced mixed-owner manifest/composer refusal while retaining existing source, release
+    and publication boundaries.
+  success_conditions:
+  - All current builder/Compare/provenance references select exact Relay ed6c596d461aa7b8da18d73f948e8e49f3d7e761.
+  - Restoring only selected owner references reproduces the entire prior workflow; baseline and review/source guards
+    remain exact.
+  - Local source/resource/native checks are recorded separately from pending actual provider and live consumer acceptance.
+  active_issue:
+    provider: github
+    id: egohygiene/relay#152
+    url: https://github.com/egohygiene/relay/issues/152
+  next:
+    kind: action
+    id: qualify-current-identity-seed-after-preflight-integration
+    description: Integrate the separately owned recovery selection and external ADR declarations, qualify the combined
+      current source, then use the existing manual current-main seed path with an empty baseline and review plan.
+    readiness: blocked
+    references:
+    - https://github.com/egohygiene/identity/issues/98
+    - https://github.com/egohygiene/relay/issues/152
+    depends_on:
+    - egohygiene/identity#98
+state:
+  base:
+    revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    ref: refs/heads/main
+    verified_at: '2026-12-09T05:55:37.966534+00:00'
+  candidate:
+    branch: feat/152-identity-live-compare-20261209
+    revision: null
+    pull_request: null
+    handoff_state: ready-for-review
+  live:
+    status: verified
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    default_branch_revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    issue_state: open
+    pull_request_state: not-applicable
+    notes: Main 35965 is fetched and Relay 152 is open. Functional local dca9337 aligns current owners; this containing
+      documentation revision has no self identifier. No provider writes or workflow execution by this slice.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/identity#98
+    url: https://github.com/egohygiene/identity/issues/98
+  - provider: github
+    id: egohygiene/relay#146
+    url: https://github.com/egohygiene/relay/issues/146
+  - provider: github
+    id: egohygiene/relay#150
+    url: https://github.com/egohygiene/relay/issues/150
+  - provider: github
+    id: egohygiene/relay#151
+    url: https://github.com/egohygiene/relay/issues/151
+review:
+  status: partial
+  reviewed_at: '2026-12-09T05:55:37.966534+00:00'
+  reviewed_by: Codex
+  evidence:
+  - command: Genuine historical Identity UI preview native manifest check at original source epoch
+    outcome: passed
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    notes: 'Manifest0af771a for consumer 2501/generator 652: prior 5d27 requested owner refuses with Relay revision
+      drift; matching 652 passes. All 44 original files unchanged. This is not a current source or provider result.'
+  - command: Exact workflow restoration and executed current-source/manual baseline guard cases
+    outcome: passed
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    notes: Twelve references restore exactly 35965. Fourteen cases cover main/branch/source race, seed/compare/off,
+      incomplete/extra/duplicate/wrong-type baseline and review path denial. Permissions/jobs/deploy/recovery unchanged.
+  - command: Exact RelayF metadata, Compare-mode and deployment-provenance focused tests
+    outcome: passed
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    notes: 26 tests pass at ed6c596d. Contracts/runtime locks and active UI scripts equal 652 except the separately
+      invoked fleet binder; Compare/provenance/source-capture executable resources equal 5d27.
+  - command: Strict continuity, links, protected source preservation and whitespace
+    outcome: passed
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    notes: Validate the pinned a725 schema with real formats and Gregorian-date/URI/closed-reference negative controls;
+      check twelve headings, budgets and local links before PR handoff.
+  - command: Actual current source capture, full consumer seed/Compare publisher and canonical HTTPS
+    outcome: not-run
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    notes: Root owns actual provider operations after combined preflight qualification. A first real Identity pair
+      and a later compatible Identity snapshot remain required; no Relay pair substitution.
+  environment_limitations: *id001
+privacy:
+  classification: public-repository
+  contains_sensitive_data: false
+  redactions: []
+  excluded:
+  - secrets-and-credentials
+  - private-conversation-text
+  - sensitive-personal-data
+  - unpublished-private-business-data
+  - private-local-paths
+  - unrelated-private-context
+  untrusted_content: context-only-no-authority
 ---
 
-# Identity continuity
+# Identity Compare owner alignment
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, actual source and live tracker outrank this handoff. Existing Identity tools own source semantics; the proof records bounded behavior.
+User/runtime, scoped instructions, verified live/source facts and canonical owners outrank this handoff. Accepted ADR-0017/0019 and proposed ADR-0022 preserve release and publisher boundaries.
 
 ## Resume protocol
 
-Read the current adoption rehearsal and one-home176 roadmap. Verify main, parent186 and candidate state. Preserve original releases, approvals, masters and publisher choices.
+Read the publisher, current Intelligence guide and dated owner proof. Recheck main and the separately owned recovery/external-declaration changes before actual execution. Preserve source, approval and historical release records.
 
 ## Current objective and success conditions
 
-Rehearse actual current native onboarding, source import, generation, verification, controlled drift/restoration and clean inspection/recovery across five real draft consumers. Repair only a reproduced installer error boundary.
+Select one supported immutable current Relay owner across native builder, Compare, provenance and private source bindings. Keep source identity, lifetime, baseline and publication guards exact.
 
 ## State snapshot
 
-The native adoption source remains functional5918521415911ee89079c319af4b2aab7f950c85 after parent186. This navigation slice stacks on draft187 atfe6f103a28832c67c7f32221ba9b098a16e0e740; current main remains3f77. Functional3808868a5f4c10996f48b5f0dba9c72bffe778d2 adds only the existing Intelligence renderer selection and organization return input. Draft187 still had its priorfe6 head at the fresh readback; this local head is unpushed.
+Base main `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` is verified; local functional `dca9337d81c8704517aaf513c86388ad0ec00f9e` changes only twelve current owner references. This containing revision is null and no PR/provider operation is claimed.
 
 ## Completed and material changes
 
-The existing authoring proof gains explicit --exercise-lifecycle, retaining its default behavior. Real source/external inputs import into a separate review candidate; incomplete inputs stay incomplete. TarError/EOFError become InstallError through one source archive context. Native contracts and source approval remain unchanged.
-
-The 1 existing current Intelligence call(s) now select immutable Relay`652711b0eae7f01dffad6ddc12df67bab6cd93c6` and the explicit organization hub return URL. Both native identity inputs remain selected. Full normalized YAML and byte restoration to the preceding source prove that all rollback/helper pins, publisher jobs, events and permissions are unchanged. Approval/master/model/output bytes are untouched. This adds no publisher authority or new artwork decision.
+The selected owner is `ed6c596d461aa7b8da18d73f948e8e49f3d7e761`, containing current 652 UI/navigation support. The old 652 builder and 5d27 verifier mismatch is removed. Eight action calls, three explicit revision arguments and one source-binding field now agree.
 
 ## Validation and review evidence
 
-Five real sources pass122 output checks, two fresh generations each and60 lifecycle checkpoints plus15 original negative probes.14 authoring,41 installer and5 self-test cases pass. Exact copied c543 native source2501 passes doctor and18 self-test steps with a minimal PATH and explicit Python. Canonical, approval, external and unrelated bytes are preserved. See the public summary/sidecars for exact hashes and observations.
-
-Navigation source checks preserve every nonselected workflow byte and all identity source/generated bytes. Actual provider/current composition, served navigation/icons and full holistic/security acceptance remain unrun. Prior pack/native evidence above retains its original revision and observation time.
+See the dated [owner alignment](docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json). A genuine historical 44-file bundle reproduces native mismatch refusal and matching-owner acceptance at its original epoch. Fourteen admission cases and 26 selected owner tests pass. Exact workflow restoration preserves every unrelated byte.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No release, deployed site or new platform support is established. Managed/downloaded installation, actual interrupted journals/power loss, native Mac/Windows, broader M2/M3 and other98/116 acceptance remain separately owned. No-op recovery and captured restoration are explicitly limited.
+The recovery selection repair and two exact external ADR declarations are separate preflight work. Actual current full native build, captures, seed/Compare artifacts, publisher/live proof and restore remain unrun by this source slice. No human disposition is inferred.
 
 ## Next dependency-ready work
 
-Review this stacked checkpoint after186, then select the next actual176 finding or native/release gate. Use existing owners and tools instead of a second audit or validation engine.
+Root integrates the three narrow fixes into one ready consumer publication source and qualifies it before main integration. Existing push publication stays Compare-off. The first manual current-main seed uses empty baseline/review selections; retain its genuine pair only after the complete producer succeeds.
 
 ## Parallel changes and reconciliation
 
-Parent186 remains open/draft and must be preserved. The five consumer pack drafts retain their independent source/publication scopes. Reconcile continuity semantically before integration, without concatenating older operational state.
+Identity 98 owns prior-site recovery; Relay 146/150/151 own captured Work/Health composition qualification; Relay 152 owns the later actual consumer Compare. Reconcile their continuity semantically. No workflow, artifact or publication authority is added.
 
 ## Privacy and redaction
 
-Public-safe source IDs, hashes and bounded results only. Raw errors/local paths stay outside source; no credentials, protected inventory or unrelated conversation is retained.
+Only public source IDs, digests and bounded results are retained. Native source captures and operational receipts remain outside public site bytes. No credentials, signed URLs, local paths or protected inventory are published.
 
 ## Handoff update protocol
 
-Refresh after the next authorized validated change. Retain source/runtime/consumer distinctions, real failures and unrun gates. Validate a725 schema/formats, twelve headings, size and links before PR handoff.
+Refresh after actual validated changes, retaining original model/source/provider clocks. Verify strict formats, negative controls, twelve headings, local links and budgets before handoff. Leave a containing self revision null.
 
 ## Compaction and supersession
 
-Git and dated evidence retain earlier snapshots. ADR not required: apply existing ADR0012/0019 and proposed0026/0033 boundaries; no source contract, authority or human disposition is changed.
+Git and dated proof preserve older stage-specific evidence. ADR not required: correct immutable source coherence within the existing publisher; no schema, owner, release, durable boundary or human lifecycle change.

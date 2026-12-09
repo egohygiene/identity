@@ -1,0 +1,189 @@
+{
+  "observed_at": "2026-12-09T05:47:28.667368+00:00",
+  "scope": "Local preflight owner alignment only; actual current source/provider/publication qualification remains separate",
+  "consumer_base": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+  "functional_change_revision": "dca9337d81c8704517aaf513c86388ad0ec00f9e",
+  "selected_owner": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+  "prior_UI_owner": "652711b0eae7f01dffad6ddc12df67bab6cd93c6",
+  "prior_other_current_owner": "5d27be5ce1599df883e31f14cd894eb18622c18c",
+  "genuine_historical_preview": {
+    "consumer_revision": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+    "manifest_sha256": "0af771a46177f4997201144216b8507c5cbe3395697f14b4cf37af1e77bc2eb1",
+    "unchanged_files": 44,
+    "native_mixed_pin_refusal": "build manifest Relay revision drift",
+    "same_UI_pin_original_time_native_check": "passed",
+    "current_provider_or_publication_claim": false
+  },
+  "resource_review": {
+    "owner_contains_current_UI": true,
+    "runtime_contract_locks_unchanged_from_UI": true,
+    "noninvoked_fleet_binder_is_only_UI_to_fixed_scripts_addition": [
+      "actions/repository-intelligence/scripts/bind_public_fleet_plan.py"
+    ],
+    "compare_provenance_executable_resources_byte_identical_to_old_owner": true,
+    "current_GitHub_source_action_executable_resources_byte_identical": true,
+    "typed_review_feed_delta": "Owner-native public catalog admission reconciliation; no review plan is selected for this seed/Compare canary",
+    "resources": {
+      "actions/repository-intelligence": {
+        "files": 155,
+        "inventory_sha256": "67770827fdc0e352f0bb228bb74439d7ac203dbb9e88fc52b10cceaaf98bcc0a"
+      },
+      "actions/repository-intelligence-github-sources": {
+        "files": 3,
+        "inventory_sha256": "28b0974159f312affd88dc89e81ab677ba01aef119ed0472807d5a837ccc4f74"
+      },
+      "actions/repository-intelligence-review-feed": {
+        "files": 12,
+        "inventory_sha256": "66a476f3a64a95ef9bba0d2b3321750b58ac23b09bd0915de695846450352940"
+      },
+      "actions/repository-intelligence-compare-artifact": {
+        "files": 2,
+        "inventory_sha256": "15efe7e4f8425cfb349fec182c8c51f6fbdab671414c911d8ab7f233dcd8f96d"
+      },
+      "actions/repository-intelligence-deployment-provenance": {
+        "files": 6,
+        "inventory_sha256": "fe382a1e2cba75a1bf383d6678731bad2ed6d4891078497cb6f9eccb39c30170"
+      }
+    }
+  },
+  "workflow_preservation": {
+    "exact_owner_only_workflow_restoration": true,
+    "baseline_and_review_guards_unchanged": true,
+    "events_jobs_permissions_upload_deploy_and_recovery_unchanged": true,
+    "current_action_calls": [
+      {
+        "name": "Capture the unchanged Brand Kit before composition",
+        "uses": "egohygiene/relay/actions/repository-intelligence-deployment-provenance@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Capture bounded public Work, Health and Releases sources",
+        "uses": "egohygiene/relay/actions/repository-intelligence-github-sources@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Normalize supplied public typed audit and architecture reviews",
+        "uses": "egohygiene/relay/actions/repository-intelligence-review-feed@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Build validated Repository Intelligence from canonical ADRs",
+        "uses": "egohygiene/relay/actions/repository-intelligence@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Retain the selected native pair and compose Compare in place",
+        "uses": "egohygiene/relay/actions/repository-intelligence-compare-artifact@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Verify composed routes and byte-preserved Brand Kit",
+        "uses": "egohygiene/relay/actions/repository-intelligence-deployment-provenance@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Revalidate downloaded composition before deployment",
+        "uses": "egohygiene/relay/actions/repository-intelligence-deployment-provenance@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      },
+      {
+        "name": "Record the actual deployment result independently of live verification",
+        "uses": "egohygiene/relay/actions/repository-intelligence-deployment-provenance@ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+      }
+    ],
+    "explicit_owner_references": 12,
+    "workflow_sha256": "de60b6acf04c5ddec2680f28099fe7154ee03ffc3aef642bf43b4daf0cd55a36",
+    "checks": [
+      {
+        "case": "current-main manual seed",
+        "status": "accepted",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "complete manual baseline",
+        "status": "accepted",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "current-main manual off",
+        "status": "accepted",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "release keeps capture and Compare off",
+        "status": "accepted",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "non-default branch",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "publisher race",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "historical source for Compare",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "untrusted event cannot enable Compare",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "seed cannot select baseline",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "partial baseline",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "extra baseline field",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "wrong baseline type",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "duplicate baseline field",
+        "status": "denied",
+        "no_output_on_denial": true
+      },
+      {
+        "case": "review source path escape",
+        "status": "denied",
+        "no_output_on_denial": true
+      }
+    ]
+  },
+  "focused_owner_tests": {
+    "command": "python -m unittest tests.test_repository_intelligence_generator_metadata tests.test_repository_intelligence_compare_mode tests.test_repository_intelligence_deployment_provenance",
+    "source": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+    "tests": 26,
+    "status": "passed"
+  },
+  "first_actual_run_plan": {
+    "ref": "main",
+    "release_tag": "v1.0.0",
+    "intelligence_revision": "",
+    "intelligence_compare": "seed",
+    "intelligence_compare_baseline": "",
+    "intelligence_review_plan": "",
+    "event": "workflow_dispatch"
+  },
+  "later_Compare_requirements": [
+    "Exact genuine Identity-owned baseline artifact and successful producer attempt.",
+    "Exact baseline lease, ZIP digest, source commit, run and attempt from that actual upload.",
+    "Second compatible actual Identity snapshot; never substitute the Relay demonstration pair.",
+    "Existing consumer-owned build/composition/Pages/live/recovery evidence at exact source."
+  ],
+  "remaining": [
+    "Prior-site recovery selection repair is separately owned by Identity #98.",
+    "The exact current ADR source corpus needs its reviewed external-decision declarations before native admission.",
+    "No current hosted capture, publisher, live Compare, restore drill, release or human/ADR ratification is supplied by this local alignment."
+  ],
+  "decision_impact": "Reference accepted ADR-0017/ADR-0019 and proposed ADR-0022; correct immutable owner coherence within the existing publication boundary without changing source contracts, authority or human dispositions."
+}
