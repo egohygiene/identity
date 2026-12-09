@@ -112,11 +112,12 @@ review:
   reviewed_at: '2026-12-09T11:03:39.242274+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Actual first publisher and canonical browser journey
+  - command: Actual first publisher completion
     outcome: passed
     observed_at: '2026-12-09T07:57:04Z'
-    notes: Historical48255990095/1 at8ba/736 succeeded; native85current/62prior and normal-TLS org-to-Identity-to-Work-to-org
-      proof remain distinct from current candidate.
+    notes: Historical48255990095/1 at8ba/736 completed; native85current/62prior were qualified separately.
+      Normal-TLS org-to-Identity-to-Work-to-org browser proof was observed at2026-12-09T08:06:28.430Z,
+      distinct from producer completion and current candidate.
   - command: Actual current failed publisher and closed core observations
     outcome: failed
     observed_at: '2026-12-09T09:59:46Z'
