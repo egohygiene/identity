@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-09T06:04:51.168875+00:00",
+  "scope": "Local source restoration and execution of the authored step predicate; no GitHub scheduling/upload/provider claim",
+  "preceding_source_revision": "e77ce8518e9ec5011f64aa56289db85e446ce71c",
+  "selected_native_owner": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+  "exact_step_removal_restores_all_prior_workflow_bytes": true,
+  "all_prior_parsed_events_jobs_permissions_source_compare_baseline_recovery_and_deploy_unchanged": true,
+  "only_upload_paths": [
+    "${{ steps.compare.outputs.comparison-path }}",
+    "${{ steps.compare.outputs.retention-receipt-path }}"
+  ],
+  "ordinary_artifact_name": "identity-intelligence-comparison-${{ github.run_id }}-${{ github.run_attempt }}",
+  "retention_days": 30,
+  "no_directory_or_wildcard_upload": true,
+  "two_existing_native_outputs_only": true,
+  "native_snapshot_artifact_three_file_boundary_unchanged": true,
+  "failure_cannot_be_hidden_by_continue_on_error": true,
+  "guards": [
+    {
+      "case": "successful composed Compare with both native outputs",
+      "ordinary_comparison_upload_selected": true
+    },
+    {
+      "case": "non-Compare mode 'off'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "non-Compare mode 'seed'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "non-Compare mode ''",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unsuccessful native action 'failure'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unsuccessful native action 'cancelled'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unsuccessful native action 'skipped'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unsuccessful native action ''",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'missing'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'expired'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'incompatible'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'wrong_repository'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'malformed'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'inaccessible'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline 'redacted'",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "unavailable baseline ''",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "missing native composition-status",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "missing native comparison-path",
+      "ordinary_comparison_upload_selected": false
+    },
+    {
+      "case": "missing native retention-receipt-path",
+      "ordinary_comparison_upload_selected": false
+    }
+  ],
+  "workflow_sha256": "dfdee103e97bee24e3037c2230c3153fe5a20e86cc86471ef091ba3731299c25",
+  "current_provider_comparison_artifact": "not-run",
+  "decision_impact": "ADR not required: retain the existing normalized comparison and receipt through the current ordinary artifact surface; no source schema, owner, lease, deployment or authority change."
+}

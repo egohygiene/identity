@@ -7,19 +7,21 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T05:55:37.966534+00:00'
+  updated_at: '2026-12-09T06:05:28.394423+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Align the current Intelligence builder, Compare and provenance selection to one supported immutable Relay
-    owner before actual consumer seed/adoption.
+  purpose: Prepare coherent current Identity Compare inputs and retain its native comparison evidence through the
+    existing consumer publisher.
   includes:
   - 'Twelve current owner references: eight action calls, three explicit relay revision arguments and one source-binding
     field.'
   - A genuine historical native preview refusal/pass, unchanged source/default-branch guards and exact executable/runtime
     resource compatibility.
+  - A separate successful-Compare-only ordinary upload of the two existing native comparison and retention receipt
+    outputs; no whole-directory upload.
   excludes: &id001
   - Local immutable-owner and original-time historical preview qualification only; no current native source build,
     provider capture, publication, live Compare or restore result.
@@ -42,13 +44,14 @@ scope:
   - .github/workflows/publish-brand-kit.yml
   - docs/publication/INTELLIGENCE_CANDIDATE.md
   - docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json
+  - docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json
 work:
-  objective: Remove the reproduced mixed-owner manifest/composer refusal while retaining existing source, release
-    and publication boundaries.
+  objective: Remove mixed-owner refusal and retain native comparison proof without changing snapshot, baseline,
+    release or Pages authority.
   success_conditions:
   - All current builder/Compare/provenance references select exact Relay ed6c596d461aa7b8da18d73f948e8e49f3d7e761.
-  - Restoring only selected owner references reproduces the entire prior workflow; baseline and review/source guards
-    remain exact.
+  - Removing the one retention step and restoring the selected owner references reproduces the preceding workflow;
+    baseline and source guards remain exact.
   - Local source/resource/native checks are recorded separately from pending actual provider and live consumer acceptance.
   active_issue:
     provider: github
@@ -98,7 +101,7 @@ state:
     url: https://github.com/egohygiene/relay/issues/151
 review:
   status: partial
-  reviewed_at: '2026-12-09T05:55:37.966534+00:00'
+  reviewed_at: '2026-12-09T06:05:28.394423+00:00'
   reviewed_by: Codex
   evidence:
   - command: Genuine historical Identity UI preview native manifest check at original source epoch
@@ -116,6 +119,12 @@ review:
     observed_at: '2026-12-09T05:55:37.966534+00:00'
     notes: 26 tests pass at ed6c596d. Contracts/runtime locks and active UI scripts equal 652 except the separately
       invoked fleet binder; Compare/provenance/source-capture executable resources equal 5d27.
+  - command: Isolated comparison retention step restoration and authored source predicate
+    outcome: passed
+    observed_at: '2026-12-09T06:05:28.394423+00:00'
+    notes: Removing the single upload step restores all e77 workflow bytes; nineteen predicates deny off/seed, failures,
+      unavailable baselines, absent composition or either missing path. Only two native single-file outputs are
+      selected; no scheduling/provider result is claimed.
   - command: Strict continuity, links, protected source preservation and whitespace
     outcome: passed
     observed_at: '2026-12-09T05:55:37.966534+00:00'
@@ -153,7 +162,7 @@ Read the publisher, current Intelligence guide and dated owner proof. Recheck ma
 
 ## Current objective and success conditions
 
-Select one supported immutable current Relay owner across native builder, Compare, provenance and private source bindings. Keep source identity, lifetime, baseline and publication guards exact.
+Select one supported immutable current Relay owner and retain exact native comparison evidence separately. Keep source identity, lifetime, baseline, public payload and publication guards exact.
 
 ## State snapshot
 
@@ -161,11 +170,11 @@ Base main `35965fa3dda4bb6dbb533232eaad05fda16bdd8f` is verified; local function
 
 ## Completed and material changes
 
-The selected owner is `ed6c596d461aa7b8da18d73f948e8e49f3d7e761`, containing current 652 UI/navigation support. The old 652 builder and 5d27 verifier mismatch is removed. Eight action calls, three explicit revision arguments and one source-binding field now agree.
+The selected owner is `ed6c596d461aa7b8da18d73f948e8e49f3d7e761`, containing current 652 UI/navigation support. The old 652 builder and 5d27 verifier mismatch is removed. Eight action calls, three explicit revision arguments and one source-binding field now agree. One subsequent ordinary upload selects only the existing native comparison and retention receipt after a successful manual Compare; off/seed do not upload it.
 
 ## Validation and review evidence
 
-See the dated [owner alignment](docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json). A genuine historical 44-file bundle reproduces native mismatch refusal and matching-owner acceptance at its original epoch. Fourteen admission cases and 26 selected owner tests pass. Exact workflow restoration preserves every unrelated byte.
+See the dated [owner alignment](docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json). A genuine historical 44-file bundle reproduces native mismatch refusal and matching-owner acceptance at its original epoch. Fourteen admission cases and 26 selected owner tests pass. Exact workflow restoration preserves every unrelated byte. The separate retention step has nineteen source-predicate checks and exact step-removal restoration; no entire directory or Pages data is uploaded by it.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -189,4 +198,4 @@ Refresh after actual validated changes, retaining original model/source/provider
 
 ## Compaction and supersession
 
-Git and dated proof preserve older stage-specific evidence. ADR not required: correct immutable source coherence within the existing publisher; no schema, owner, release, durable boundary or human lifecycle change.
+Git and dated proof preserve older stage-specific evidence. ADR not required: correct immutable source coherence and retain existing native comparison evidence through the current ordinary artifact surface; no schema, owner, release, durable boundary or human lifecycle change.

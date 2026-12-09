@@ -171,6 +171,16 @@ final tree, and the existing live verifier derives its inventory from that final
 manifest. No stale pre-composition digest becomes publication authority.
 
 The ordinary artifact action retains its operational receipt separately.
+After a successful manual Compare with an available baseline and refreshed
+composition, the consumer also retains exactly the native `comparison.json`
+and `retention.receipt.json` outputs as the ordinary artifact
+`identity-intelligence-comparison-<run>-<attempt>`. Both paths must be nonempty;
+o directory, source tree, private handoff or wildcard is uploaded. Off and
+seed modes do not select this upload. Retention remains 30 days and failure
+remains a build failure; the original three-file current snapshot artifact and
+Pages payload boundary are unchanged. The native receipt binds the exact
+comparison digest, original pair boundaries and selected runtime. See the
+[source-only retention proof](../evidence/identity-intelligence-comparison-retention-2026-12-09.json).
 Identity also records an optional private `compare.selection_candidate` in
 the existing retained `source-binding.json` when an upload actually returned
 an ID. Copy that complete record for a later selection only after the entire

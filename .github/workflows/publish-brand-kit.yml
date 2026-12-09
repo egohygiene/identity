@@ -501,6 +501,25 @@ jobs:
           baseline-run-attempt: ${{ steps.compare_selection.outputs.run_attempt }}
           retention-days: "30"
 
+      - name: Retain the native comparison and retention receipt separately
+        id: compare_upload
+        if: >-
+          steps.compare_selection.outputs.mode == 'compare' &&
+          steps.compare.outcome == 'success' &&
+          steps.compare.outputs.composition-status == 'refreshed' &&
+          steps.compare.outputs.baseline-state == 'available' &&
+          steps.compare.outputs.comparison-path != '' &&
+          steps.compare.outputs.retention-receipt-path != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: identity-intelligence-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.compare.outputs.comparison-path }}
+            ${{ steps.compare.outputs.retention-receipt-path }}
+          overwrite: false
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Keep the review-feed receipt with private publication evidence
         if: steps.compare_selection.outputs.review_enabled == 'true'
         env:
