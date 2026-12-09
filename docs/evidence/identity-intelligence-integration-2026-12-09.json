@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "observed_at": "2026-12-09T07:00:00.930349+00:00",
+  "scope": "Complete combined local source and focused helper verification; no hosted producer, publication, live navigation or restore claim",
+  "base_revision": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+  "qualified_source_revision": "c0d1669e18a38d68405539e1659a85cfcd04186a",
+  "selected_owner": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+  "workflow_sha256": "c07ec02623ebcb31b53568aeedf4ea22d434290e97c292df578a299bdaa886a6",
+  "recovery_helper_sha256": "6710ef60a9306a3c7e1bd97e422ce934e38a77e98b3ea7d1001c7a38db3f3f13",
+  "recovery_reversal_restores_entire_pre_integration_workflow": true,
+  "declared_slice_reversal_restores_entire_original_parsed_workflow": true,
+  "duplicate_free_YAML": true,
+  "Bash_syntax_blocks": 16,
+  "uniform_current_action_calls": 8,
+  "uniform_explicit_owner_occurrences": 13,
+  "original_preserved_functions_classes": [
+    "digest",
+    "safe_path",
+    "read_bytes",
+    "compose",
+    "canonical_origin",
+    "CanonicalRedirect",
+    "fetch",
+    "expectations",
+    "check_live",
+    "verify_live",
+    "capture_rollback"
+  ],
+  "protected_sources_byte_identical": [
+    "docs/decisions",
+    "assets/identity",
+    ".identity",
+    "publication/decisions-rollback.json",
+    "publication/release-configs",
+    "publication/identity-brand-kit.config.json",
+    "ROADMAP.md",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    ".github/workflows/decision-validation.yml"
+  ],
+  "external_declarations_only_TOML_change": true,
+  "unchanged_current_source_manual_baseline_guard": true,
+  "separate_native_two_file_comparison_upload_unchanged": true,
+  "existing_handoff_retention_days": 30,
+  "publication_tests_passed": 37,
+  "native_actual_old_bootstrap_and_synthetic_successor_proof": "Preserved in the separate immutable recovery review; not a new actual producer result",
+  "pending": [
+    "Root-qualified final immutable upstream owner substitution and source/native replay as needed",
+    "Root-owned actual combined publication and subsequent real artifact-backed seed/Compare recovery",
+    "Canonical native-brand/navigation browser and complete retained recovery proof"
+  ],
+  "record_type": "identity-combined-intelligence-source-review",
+  "source_only": true,
+  "actionlint": "unavailable; no installation or pass claimed",
+  "independent_component_proofs": {
+    "recovery": "identity-publication-recovery-2026-12-09.json",
+    "owner": "identity-intelligence-owner-alignment-2026-12-09.json",
+    "separate_comparison_retention": "identity-intelligence-comparison-retention-2026-12-09.json"
+  },
+  "external_decisions": [
+    "egohygiene/holon#ADR-0005",
+    "egohygiene/realm#ADR-0001"
+  ],
+  "journey": {
+    "selected_maximum_commits": 8,
+    "coverage": "partial/truncated; no complete history claim",
+    "wider_replay": {
+      "maximum_commits": 256,
+      "historical_trailer_errors": 16,
+      "status": "unresolved; retained separately"
+    }
+  },
+  "native_recovery_scope": {
+    "actual_old_capture_files": 62,
+    "old_original_zip_rehashed": false,
+    "bootstrap_epoch_role": "New historical native replay at original provider completed bound; not the expired receipt exact epoch",
+    "successive_provider_handoffs": "two synthetic fixture positives plus ten negatives; actual new provider path remains pending"
+  },
+  "decision_impact": "ADR not required: coherent caller/admission and existing consumer predecessor retention within current native contract and single publisher; all original human dispositions retained.",
+  "strict_continuity": {
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "registered_formats": [
+      "date-time",
+      "uri"
+    ],
+    "negative_controls": [
+      "invalid Gregorian date rejected",
+      "invalid URI rejected",
+      "unknown reference key rejected"
+    ],
+    "headings": 12,
+    "lines": 236,
+    "bytes": 15235,
+    "self_revision": null,
+    "provider_PR": null
+  }
+}

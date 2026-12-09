@@ -1,5 +1,59 @@
 # Identity public publication surfaces
 
+## Current Intelligence recovery checkpoint — 2026-12-09
+
+The served predecessor is publisher `69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc`
+from successful [run 39126442617/1](https://github.com/egohygiene/identity/actions/runs/39126442617).
+Its original upload log names 62 files: 40 Brand Kit files, 21 native Intelligence
+files including its manifest, and the Decisions alias. Those current HTTPS bytes
+were independently captured and natively verified; the expired original ZIP was
+not downloaded or rehashed. The October 10
+[recovery record](../../publication/decisions-rollback.json) remains unchanged.
+Its obsolete JavaScript filename and changed root HTML caused the December 8
+publisher failure; `CNAME` still served correctly.
+
+The existing workflow now selects a
+[dated Brand Kit bootstrap](../../publication/recovery/decisions-rollback-2026-12-09.json).
+The original Brand Kit capture's namespace, hash, size and path guards stay intact.
+The separate `capture-prior` operation retains the complete prior composition and
+native proof before the new candidate is deployed. It checks the latest actual
+successful deploy step, even if a later live check failed the overall attempt.
+Older-created reruns and prior successful attempts of an active retry remain
+distinct. Actual deploy completion determines order; ambiguous order refuses.
+
+After the first publication, acquisition requires that deploy attempt's unexpired
+publication handoff, provider digest, native source binding and exact served
+manifest. It derives the current Brand Kit inventory from the authenticated
+native baseline, so later script filenames need no stale historical substitution.
+Only current declared site bytes and native proof are retained; downloaded ZIPs
+and ancestral rollback archives are discarded. An unserved empty `.nojekyll` or
+canonical `CNAME` can be retained only from exact authenticated source bytes,
+with its size/hash checked and no HTTP-success claim.
+
+The immutable Relay verifier is hash-checked before use. Native validation keeps
+the original source epoch and seven-day age policy. An unexpired handoff uses its
+actual native verification epoch within the provider attempt; the one exact
+historical bootstrap uses a new replay at the original provider completion bound.
+Neither is eligibility to deploy historical evidence as a new build. Bootstrap
+is restricted to the exact `69d55c1c`/`e5fd09fc` point. Another expired predecessor
+requires a reviewed recovery refresh.
+
+The bounded profile requires a complete history of at most 100 publisher runs
+and at most 10 attempts per run. The December 9 inspection observed 27 runs and
+maximum attempt 1. Exceeding either limit refuses and needs a reviewed profile
+update; this is not indefinite discovery. Existing events, jobs, permissions,
+concurrency and the single publisher are preserved. Ordinary handoff retention
+remains 30 days. No restore or new publication is established by this source
+checkpoint; see the [exact source proof](../evidence/identity-publication-recovery-2026-12-09.json).
+
+The combined candidate also includes the coherent current Relay owner,
+separate native two-file comparison retention, verified external ADR
+declarations and an explicitly partial eight-commit Journey canary. The wider
+256-commit failure remains unresolved. The [Intelligence guide](INTELLIGENCE_CANDIDATE.md#combined-publication-preflight--2026-12-09)
+and [combined source proof](../evidence/identity-intelligence-integration-2026-12-09.json)
+distinguish these local checks from the root-owned actual publication,
+artifact-backed successive recovery and live navigation that remain pending.
+
 The unqualified [native v1 publisher draft](NATIVE_V1_DRAFT.md) prepares the
 actual self-source handoff under #98. It is opt-in source work, not the current
 live path or a new release/deployment. The existing `v1.0.0` compatibility

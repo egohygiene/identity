@@ -1,64 +1,237 @@
 ---
-schema_version: "aether.repository-continuity/v1"
-repository: {"id":"egohygiene/identity","visibility":"public","default_branch":"main","continuity_path":"CONTINUITY.md"}
-document: {"status":"active","updated_at":"2026-12-08T04:52:35.049635+00:00","max_bytes":16384,"max_lines":240,"stale_reason":null,"superseded_by":null}
-scope: {"purpose":"Qualify the existing native onboarding and real-consumer lifecycle path and repair a reproduced installer archive-error boundary.","includes":["Opt-in lifecycle rehearsal on the existing authoring proof, current native smoke and five immutable real consumer source drafts.","Tar parsing errors become bounded InstallError refusals without changing source, approval or release contracts.","Select the existing current Relay renderer and explicit organization hub return URL only in existing Intelligence calls."],"excludes":["Local Linux/Python source-candidate evidence only; no native Mac/Windows, supported-platform promotion, full M2/M3 or broad CI claim.","Clean no-op recovery is not interrupted-transaction/power-loss or released-upgrade proof. Captured bytes undo only this disposable probe.","No artifact download, managed installation, tag/release, deployment, new artwork approval or publisher authority change. Identity98/116/176 remain open.","Navigation qualification here is source-only. Actual provider composition/deployment, served return-link/icon bytes, full holistic/security profiles and broader native/release acceptance are not run; retained older observations keep their original source and clocks."],"precedence":["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"],"canonical_sources":["AGENTS.md","docs/work/176/ADOPTION_REHEARSAL_2026-12-08.md","docs/work/176/ADOPTION_REHEARSAL_2026-12-08.json","docs/work/176/ROADMAP.md","docs/work/176/ADOPTION_CHECKLIST.md","scripts/verify_consumer_authoring.py","scripts/install_identity.py","https://github.com/egohygiene/identity/issues/176","docs/identity/browser-pack.md",".github/workflows/publish-brand-kit.yml"]}
-work: {"objective":"Make the existing current source candidate dependable to rehearse across actual project identity packs.","success_conditions":["Five real consumer sources and external inputs remain byte-preserved through import/generation/drift/refusal/restoration/inspection.","Current native command smoke and focused installer/authoring/self-test controls execute with exact source and binary bindings.","Malformed pinned source exports refuse through the normal bounded installer error path.","Current renderer calls retain both native identity inputs and select the exact organization return URL; rollback and publisher policy remain unchanged."],"active_issue":{"provider":"github","id":"egohygiene/identity#176","url":"https://github.com/egohygiene/identity/issues/176"},"next":{"kind":"action","id":"review-real-consumer-adoption-checkpoint","description":"Review this stacked checkpoint after draft186, then select the next existing176 finding or actual native/release gate from the one-home roadmap.","readiness":"ready","references":["https://github.com/egohygiene/identity/issues/176","https://github.com/egohygiene/identity/pull/186"],"depends_on":[]}}
-state: {"base":{"revision":"fe6f103a28832c67c7f32221ba9b098a16e0e740","ref":"refs/heads/feat/176-adoption-checkpoint-20261208","verified_at":"2026-12-08T04:51:25Z"},"candidate":{"branch":"feat/176-adoption-checkpoint-20261208","revision":"3808868a5f4c10996f48b5f0dba9c72bffe778d2","pull_request":{"provider":"github","id":"egohygiene/identity#187","url":"https://github.com/egohygiene/identity/pull/187"},"handoff_state":"ready-for-review"},"live":{"status":"partial","observed_at":"2026-12-08T04:51:25Z","default_branch_revision":"3f77b1b045b05e702686ba3375024d6f0f76d375","issue_state":"open","pull_request_state":"draft","notes":"Read-only provider main/PR listing: parent draft187 is open at fe6f103a28832c67c7f32221ba9b098a16e0e740. Local navigation functional source 3808868a5f4c10996f48b5f0dba9c72bffe778d2 is unpushed. Existing draft187 has not yet selected this local navigation head. No workflow or deployment was triggered by this slice."},"parallel_changes":[{"provider":"github","id":"egohygiene/identity#186","url":"https://github.com/egohygiene/identity/pull/186"}]}
-review: {"status":"partial","reviewed_at":"2026-12-08T04:52:35.049635+00:00","reviewed_by":"Codex","evidence":[{"command":"Existing authoring proof --exercise-lifecycle against five actual immutable consumer draft heads","outcome":"passed","observed_at":"2026-12-08T04:13:22Z","notes":"122 selected outputs;60 lifecycle checkpoints plus15 existing negative probes. Raw Git consumed inputs match; canonical/approval/external/original bytes preserved. Two fresh generations agree per consumer."},{"command":"python unittest: test_verify_consumer_authoring.py, test_install_identity.py, test_self_test_identity.py","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"14 authoring,41 installer and5 self-test cases pass. Initial installer40 had39passes/one tarfile.ReadError; exact sanitized failure repair and malformed/truncated controls pass."},{"command":"Exact copied c543 native candidate doctor + self-test; minimal PATH and explicit Python","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"18 actual native CLI steps on Linux x86_64/CPython3.12.14. Source2501 native bytes unchanged; standalone copy is not a managed/downloaded install."},{"command":"Exact functional installer-repair5fe Git archive/raw blob binding","outcome":"passed","observed_at":"2026-12-08T04:14:46.451099+00:00","notes":"18,329,600 archive bytes; rawtree/blob verification passes. Later591 guard changes only the proof runtime-absence check; no new source build/release claim."},{"command":"Exact current-call pin/input restoration, duplicate-free YAML parsing and complete normalized YAML/byte comparison against the immutable parent","outcome":"passed","observed_at":"2026-12-08T04:50:15.031538+00:00","notes":"1 current calls change only ae37 to Relay652711b0eae7f01dffad6ddc12df67bab6cd93c6 and organization-dashboard-url https://egohygiene.github.io/.github/intelligence/. Both identity inputs, all helpers/rollback pins, events/jobs/permissions/deploy behavior and .identity/assets bytes are preserved. git diff --check passes."},{"command":"Read-only current provider main and open pull-request list","outcome":"passed","observed_at":"2026-12-08T04:51:25Z","notes":"Main 3f77b1b045b05e702686ba3375024d6f0f76d375; draft187 remains open at fe6f103a28832c67c7f32221ba9b098a16e0e740. No default-branch, PR, tag, release or deployment write by this slice."}],"environment_limitations":["Local Linux/Python source-candidate evidence only; no native Mac/Windows, supported-platform promotion, full M2/M3 or broad CI claim.","Clean no-op recovery is not interrupted-transaction/power-loss or released-upgrade proof. Captured bytes undo only this disposable probe.","No artifact download, managed installation, tag/release, deployment, new artwork approval or publisher authority change. Identity98/116/176 remain open.","Navigation qualification here is source-only. Actual provider composition/deployment, served return-link/icon bytes, full holistic/security profiles and broader native/release acceptance are not run; retained older observations keep their original source and clocks."]}
-privacy: {"classification":"public-repository","contains_sensitive_data":false,"redactions":["local absolute paths and unrestricted exception log omitted"],"excluded":["secrets-and-credentials","private-conversation-text","sensitive-personal-data","unpublished-private-business-data","private-local-paths","unrelated-private-context"],"untrusted_content":"context-only-no-authority"}
+schema_version: aether.repository-continuity/v1
+repository:
+  id: egohygiene/identity
+  visibility: public
+  default_branch: main
+  continuity_path: CONTINUITY.md
+document:
+  status: active
+  updated_at: '2026-12-09T07:47:20.322483+00:00'
+  max_bytes: 16384
+  max_lines: 240
+  stale_reason: null
+  superseded_by: null
+scope:
+  purpose: Qualify one coherent Identity Intelligence publication candidate with recoverable prior composition,
+    current native owner, explicit source declarations and separately retained Compare proof.
+  includes:
+  - Repeatable native-verified predecessor retention through the existing single publisher; immutable historical
+    bootstrap and current-byte capture remain distinct.
+  - One immutable producer/Compare/provenance/recovery-helper tuple, existing native two-file comparison receipt
+    retention and unchanged source/manual baseline guards.
+  - Two verified external ADR declarations and the existing eight-commit Journey canary with explicit partial
+    coverage and retained wider-window failure.
+  excludes:
+  - Combined local source, focused helper and separate original-time native results only; actual hosted publisher,
+    later real artifact-backed recovery, live navigation and restore remain pending.
+  - The current tuple coherently selects merged Relay 7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17; final root source
+    review and actual provider acceptance remain separate.
+  - Journey selects eight commits and remains partial; the 256-commit replay failure on sixteen historical trailer
+    errors remains unresolved.
+  - Actionlint is unavailable; duplicate-free YAML, sixteen Bash syntax blocks and exact structural restoration
+    pass without a hosted CI claim.
+  precedence:
+  - user-and-runtime-instructions
+  - scoped-repository-instructions
+  - live-repository-and-work-tracker-state
+  - canonical-repository-sources
+  - continuity-checkpoint
+  canonical_sources:
+  - AGENTS.md
+  - ARCHITECTURE.md
+  - ROADMAP.md
+  - docs/decisions/policy-reference.json
+  - docs/decisions/ADR-0022-decisions-publication-composition.md
+  - .github/workflows/publish-brand-kit.yml
+  - scripts/identity_decisions_publication.py
+  - .config/egolint/repository-intelligence.toml
+  - docs/publication/IDENTITY_PAGES.md
+  - docs/publication/INTELLIGENCE_CANDIDATE.md
+  - docs/evidence/identity-intelligence-integration-2026-12-09.json
+  - docs/evidence/identity-publication-recovery-2026-12-09.json
+  - docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json
+  - docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json
+  - docs/evidence/identity-intelligence-successor-owner-2026-12-09.json
+work:
+  objective: Publish one source-qualified current native Identity dashboard through the existing release-backed
+    Brand Kit publisher, retaining its actual prior complete site and honest source coverage.
+  success_conditions:
+  - All current native owner bindings agree immutably; original ADRs, assets, historical records, release selection
+    and source clocks remain exact.
+  - The complete workflow restores to original main after reversing only declared slices; native predecessor
+    guards and separate two-file comparison retention remain intact.
+  - Local source results remain distinct from root-owned actual first publication, later real artifact-backed
+    seed/Compare, canonical navigation and restore acceptance.
+  active_issue:
+    provider: github
+    id: egohygiene/identity#98
+    url: https://github.com/egohygiene/identity/issues/98
+  next:
+    kind: action
+    id: review-and-publish-final-combined-source
+    description: Root reviews final immutable owner and coherent source, then uses the existing publisher and
+      manual seed/Compare paths; capture actual artifacts and canonical browser proof.
+    readiness: ready
+    references:
+    - https://github.com/egohygiene/identity/issues/98
+    - https://github.com/egohygiene/relay/issues/152
+    depends_on:
+    - egohygiene/identity#98
+state:
+  base:
+    revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    ref: refs/heads/main
+    verified_at: '2026-12-09T05:55:37.966534+00:00'
+  candidate:
+    branch: feat/98-live-intelligence-adoption-20261209
+    revision: null
+    pull_request: null
+    handoff_state: ready-for-review
+  live:
+    status: verified
+    observed_at: '2026-12-09T05:55:37.966534+00:00'
+    default_branch_revision: 35965fa3dda4bb6dbb533232eaad05fda16bdd8f
+    issue_state: open
+    pull_request_state: not-applicable
+    notes: Last verified main is 35965; no new provider write or hosted execution is claimed. Final scalar source
+      2262210c7209e70733b488727957d6f8546e22ea passes local checks; this containing documentation revision has
+      no self identifier.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/identity#98
+    url: https://github.com/egohygiene/identity/issues/98
+  - provider: github
+    id: egohygiene/relay#146
+    url: https://github.com/egohygiene/relay/issues/146
+  - provider: github
+    id: egohygiene/relay#150
+    url: https://github.com/egohygiene/relay/issues/150
+  - provider: github
+    id: egohygiene/relay#151
+    url: https://github.com/egohygiene/relay/issues/151
+review:
+  status: partial
+  reviewed_at: '2026-12-09T07:47:20.322483+00:00'
+  reviewed_by: Codex
+  evidence:
+  - command: Complete combined source preservation, duplicate-free YAML and Bash syntax
+    outcome: passed
+    observed_at: '2026-12-09T07:30:52.222590+00:00'
+    notes: Final 13-reference retarget restores fdce bytes exactly. Recovery reversal restores all pre-recovery
+      8981 parsed YAML after uniform owner substitution; declared-slice reversal restores original 35965. Sixteen
+      Bash blocks and all 37 helper tests pass. Protected sources are exact.
+  - command: Focused existing and new publication helper tests
+    outcome: passed
+    observed_at: '2026-12-09T07:01:52.714979+00:00'
+    notes: All 37 tests pass in the integrated tree. Helper bytes equal peer-cleared 80ec; original functions/classes
+      except extended CLI main retain exact AST. Current-source/manual baseline and separate two-file comparison-upload
+      source blocks are unchanged.
+  - command: Actual old prior bytes and native historical bootstrap
+    outcome: passed
+    observed_at: '2026-12-09T06:29:58.622423Z'
+    notes: Actual canonical/provider reads retain 62 exact current predecessor files (40 Brand Kit,21 native
+      RI,one alias); native digest e603f6ab. Expired original ZIP is not rehashed. Replay uses original provider
+      completed bound1792325759; unchanged seven-day age rejects it as a new deployment.
+  - command: Separate synthetic successive handoffs through actual native verifier
+    outcome: passed
+    observed_at: '2026-12-09T06:49:25.127045+00:00'
+    notes: Two synthetic provider handoffs use actual prior RI bytes and exact44ac native validation; changed
+      Brand Kit filenames work, only current site/native proof retained. Ten high-level negatives refuse with
+      no committed partial output. This is not an actual new provider artifact.
+  - command: Exact final owner native build, seed and self-comparison with retained genuine source captures
+    outcome: passed
+    observed_at: '2026-12-09T07:39:20.952829+00:00'
+    notes: Exact 736 runs all eight native Bash stages on actual 359 captures at original 05:40:56Z; local-plan intake
+      explicitly skips authenticated artifact intake. Snapshot/projection retain original bytes; seed preserves 44 files.
+      Self-comparison changes only Compare/manifest; wrong-generator and final-validator denial preserve 44. No
+      new 226 capture/provider claim.
+  - command: Strict continuity, budgets, local links and whitespace
+    outcome: passed
+    observed_at: '2026-12-09T07:01:52.714979+00:00'
+    notes: Pinned a725 schema, registered date-time/URI formats and three actual negative controls; twelve headings,240-line/16384-byte
+      budgets and local links are required before handoff.
+  - command: Actual hosted publication, real seed/Compare and canonical navigation
+    outcome: not-run
+    observed_at: '2026-12-09T07:01:52.714979+00:00'
+    notes: Root owns all provider mutations after final source review. The exact final Relay owner is selected
+      coherently; first publication and later unexpired handoff intake remain acceptance. No issue closure or
+      restore is inferred.
+  environment_limitations:
+  - Combined local source, focused helper and separate original-time native results only; actual hosted publisher,
+    later real artifact-backed recovery, live navigation and restore remain pending.
+  - The current tuple coherently selects merged Relay 7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17; final root source
+    review and actual provider acceptance remain separate.
+  - Journey selects eight commits and remains partial; the 256-commit replay failure on sixteen historical trailer
+    errors remains unresolved.
+  - Actionlint is unavailable; duplicate-free YAML, sixteen Bash syntax blocks and exact structural restoration
+    pass without a hosted CI claim.
+privacy:
+  classification: public-repository
+  contains_sensitive_data: false
+  redactions: []
+  excluded:
+  - secrets-and-credentials
+  - private-conversation-text
+  - sensitive-personal-data
+  - unpublished-private-business-data
+  - private-local-paths
+  - unrelated-private-context
+  untrusted_content: context-only-no-authority
 ---
 
-# Identity continuity
+# Identity Intelligence combined publication candidate
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, actual source and live tracker outrank this handoff. Existing Identity tools own source semantics; the proof records bounded behavior.
+User/runtime, scoped instructions, verified provider/source facts and canonical owners outrank this handoff. Accepted ADR-0017/0019 and proposed ADR-0022 retain their existing publication boundaries and human states.
 
 ## Resume protocol
 
-Read the current adoption rehearsal and one-home176 roadmap. Verify main, parent186 and candidate state. Preserve original releases, approvals, masters and publisher choices.
+Read the publisher, helper, two publication guides and separate dated proof records. Recheck mutable main and final source review before any merge; matching main paths automatically publish through the existing workflow.
 
 ## Current objective and success conditions
 
-Rehearse actual current native onboarding, source import, generation, verification, controlled drift/restoration and clean inspection/recovery across five real draft consumers. Repair only a reproduced installer error boundary.
+Qualify one current native dashboard with complete recoverable prior bytes, coherent source ownership, honest partial capture and separately retained Compare proof. Actual publication, artifact and navigation acceptance remain distinct.
 
 ## State snapshot
 
-The native adoption source remains functional5918521415911ee89079c319af4b2aab7f950c85 after parent186. This navigation slice stacks on draft187 atfe6f103a28832c67c7f32221ba9b098a16e0e740; current main remains3f77. Functional3808868a5f4c10996f48b5f0dba9c72bffe778d2 adds only the existing Intelligence renderer selection and organization return input. Draft187 still had its priorfe6 head at the fresh readback; this local head is unpushed.
+The last verified main is `35965fa3dda4bb6dbb533232eaad05fda16bdd8f`. The integrated branch is `feat/98-live-intelligence-adoption-20261209`; functional source through `2262210c7209e70733b488727957d6f8546e22ea` passes local checks. Containing self revision and PR remain null.
 
 ## Completed and material changes
 
-The existing authoring proof gains explicit --exercise-lifecycle, retaining its default behavior. Real source/external inputs import into a separate review candidate; incomplete inputs stay incomplete. TarError/EOFError become InstallError through one source archive context. Native contracts and source approval remain unchanged.
+Recovery preserves the original 40-file Brand Kit guard and October 10 record; a dated exact bootstrap plus separate native complete-site retention handles the actual October 18 predecessor. Later captures require the latest actual deploy's unexpired same-attempt handoff, exact served manifest and original native epoch. Only current declared site bytes and native inputs survive; ancestral archives do not accumulate.
 
-The 1 existing current Intelligence call(s) now select immutable Relay`652711b0eae7f01dffad6ddc12df67bab6cd93c6` and the explicit organization hub return URL. Both native identity inputs remain selected. Full normalized YAML and byte restoration to the preceding source prove that all rollback/helper pins, publisher jobs, events and permissions are unchanged. Approval/master/model/output bytes are untouched. This adds no publisher authority or new artwork decision.
+Eight native action calls, three explicit revision arguments, one source binding and one recovery checkout agree on merged Relay `7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17`. Existing source/manual admission and native comparison retention remain exact. The ordinary successful-Compare upload selects only native `comparison.json` and `retention.receipt.json`, independently of the original three-file snapshot artifact.
+
+Caller/config declare only the two existing external ADR refs `egohygiene/holon#ADR-0005` and `egohygiene/realm#ADR-0001`; all 37 canonical ADRs remain unchanged. Journey explicitly selects eight commits and partial/truncated coverage. The prior 256-window failure on 16 historical trailer errors remains unresolved evidence, with no history repair or waiver.
 
 ## Validation and review evidence
 
-Five real sources pass122 output checks, two fresh generations each and60 lifecycle checkpoints plus15 original negative probes.14 authoring,41 installer and5 self-test cases pass. Exact copied c543 native source2501 passes doctor and18 self-test steps with a minimal PATH and explicit Python. Canonical, approval, external and unrelated bytes are preserved. See the public summary/sidecars for exact hashes and observations.
+The [successor-source proof](docs/evidence/identity-intelligence-successor-owner-2026-12-09.json) preserves the final 13-reference byte restoration and original F clocks. Exact 736 native replay passes eight Bash stages on genuine 359 captures at the original clock; seed preserves 44 files, same-pair self-comparison changes only Compare/manifest, and both denial controls preserve all files. This is no new 226 capture or hosted artifact. The [combined source proof](docs/evidence/identity-intelligence-integration-2026-12-09.json) records 37 tests, 16 Bash blocks, duplicate-free YAML and complete parsed restoration after reversing only declared slices. Original helper functions/classes retain exact AST; cleared 80ec helper bytes, protected historical/release/source inputs and separate native two-file upload remain exact.
 
-Navigation source checks preserve every nonselected workflow byte and all identity source/generated bytes. Actual provider/current composition, served navigation/icons and full holistic/security acceptance remain unrun. Prior pack/native evidence above retains its original revision and observation time.
+The [recovery proof](docs/evidence/identity-publication-recovery-2026-12-09.json) separates actual 62-file public capture/native original-provider replay from two synthetic successive handoffs and ten negatives. The expired historical ZIP was not rehashed. The [owner proof](docs/evidence/identity-intelligence-owner-alignment-2026-12-09.json) and [comparison retention proof](docs/evidence/identity-intelligence-comparison-retention-2026-12-09.json) preserve their distinct original-time results; integration does not relabel them as hosted acceptance.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No release, deployed site or new platform support is established. Managed/downloaded installation, actual interrupted journals/power loss, native Mac/Windows, broader M2/M3 and other98/116 acceptance remain separately owned. No-op recovery and captured restoration are explicitly limited.
+Final Relay PR #205 source is selected coherently; its exact Git tree matches the separately qualified candidate. Root source review and actual publication remain. Actionlint is unavailable. Provider discovery is bounded to 100 complete publisher runs and 10 attempts/run; actual inspection saw 27 runs/max attempt 1. Overflow or another expired predecessor refuses and requires reviewed refresh. Historical replay uses original provider completed bound, not the expired private receipt's exact verification clock; no source TTL is widened.
 
 ## Next dependency-ready work
 
-Review this stacked checkpoint after186, then select the next actual176 finding or native/release gate. Use existing owners and tools instead of a second audit or validation engine.
+Root reviews final source and owner before the existing automatic Compare-off publication. Qualify actual complete recovery and canonical native-brand/org-return navigation, then use manual current-main seed with empty baseline/review selection. Retain a real Identity baseline only after the entire producer succeeds; later Compare uses its exact six-field record and another genuine Identity snapshot.
 
 ## Parallel changes and reconciliation
 
-Parent186 remains open/draft and must be preserved. The five consumer pack drafts retain their independent source/publication scopes. Reconcile continuity semantically before integration, without concatenating older operational state.
+Identity #98 owns recovery/native acceptance; Relay #146/#150/#151 own Work/Health and capture qualification; Relay #152 owns actual consumer Compare; merged Relay PR #205 supplies the final immutable owner. This checkpoint semantically integrates their source slices while preserving each dated proof and the retained 256-window failure. Root owns pushes, PRs, merges, dispatch and deployment.
 
 ## Privacy and redaction
 
-Public-safe source IDs, hashes and bounded results only. Raw errors/local paths stay outside source; no credentials, protected inventory or unrelated conversation is retained.
+Only public source IDs, digests and bounded results enter documentation. Provider ZIPs, source capture bundles and operational receipts stay outside public site bytes. Fixed API-origin authentication and anonymous storage requests avoid token forwarding; no credentials, signed URLs or private local paths are retained.
 
 ## Handoff update protocol
 
-Refresh after the next authorized validated change. Retain source/runtime/consumer distinctions, real failures and unrun gates. Validate a725 schema/formats, twelve headings, size and links before PR handoff.
+Refresh after actual evidence changes; preserve original model/source/provider clocks and distinguish source, actual artifact and synthetic boundaries. Validate strict formats, negative controls, twelve headings, budgets and local links. Leave containing self revision null.
 
 ## Compaction and supersession
 
-Git and dated evidence retain earlier snapshots. ADR not required: apply existing ADR0012/0019 and proposed0026/0033 boundaries; no source contract, authority or human disposition is changed.
+Git and separate dated records preserve earlier slice-specific evidence. ADR not required: implement existing consumer-owned native retention and coherent caller selection within the same publisher/contract, with no new schema, release, creative approval, durable owner or lifecycle authority. Wider #98/native release/platform and fleet acceptance remain open.

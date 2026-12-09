@@ -1,0 +1,189 @@
+{
+  "status": "passed",
+  "observed_at": "2026-12-09T07:32:25.077164+00:00",
+  "scope": "Complete combined local source and focused helper verification; no hosted producer, publication, live navigation or restore claim",
+  "base_revision": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+  "qualified_source_revision": "2262210c7209e70733b488727957d6f8546e22ea",
+  "selected_owner": "7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17",
+  "workflow_sha256": "24e94bf389c92ed3ce987bfe8e9f05013316b24f92e4daa7c55bb7e367ff6ab2",
+  "recovery_helper_sha256": "6710ef60a9306a3c7e1bd97e422ce934e38a77e98b3ea7d1001c7a38db3f3f13",
+  "recovery_reversal_restores_entire_pre_integration_workflow": true,
+  "declared_slice_reversal_restores_entire_original_parsed_workflow": true,
+  "duplicate_free_YAML": true,
+  "Bash_syntax_blocks": 16,
+  "uniform_current_action_calls": 8,
+  "uniform_explicit_owner_occurrences": 13,
+  "original_preserved_functions_classes": [
+    "digest",
+    "safe_path",
+    "read_bytes",
+    "compose",
+    "canonical_origin",
+    "CanonicalRedirect",
+    "fetch",
+    "expectations",
+    "check_live",
+    "verify_live",
+    "capture_rollback"
+  ],
+  "protected_sources_byte_identical": [
+    "docs/decisions",
+    "assets/identity",
+    ".identity",
+    "publication/decisions-rollback.json",
+    "publication/release-configs",
+    "publication/identity-brand-kit.config.json",
+    "ROADMAP.md",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    ".github/workflows/decision-validation.yml"
+  ],
+  "external_declarations_only_TOML_change": true,
+  "unchanged_current_source_manual_baseline_guard": true,
+  "separate_native_two_file_comparison_upload_unchanged": true,
+  "existing_handoff_retention_days": 30,
+  "publication_tests_passed": 37,
+  "native_actual_old_bootstrap_and_synthetic_successor_proof": "Preserved in the separate immutable recovery review; not a new actual producer result",
+  "pending": [
+    "Root-reviewed final immutable source and actual publication PR",
+    "Root-owned actual combined publication and subsequent real artifact-backed seed/Compare recovery",
+    "Canonical native-brand/navigation browser and complete retained recovery proof"
+  ],
+  "record_type": "identity-final-immutable-owner-source-review",
+  "source_only": true,
+  "consumer_predecessor_source": "fdce0cbbac9b49b4a1e2878ce3372d3bd023b2bf",
+  "exact_scalar_retarget": {
+    "occurrences": 13,
+    "action_calls": 8,
+    "explicit_revision_arguments": 3,
+    "source_binding_fields": 1,
+    "read_only_recovery_checkouts": 1,
+    "restores_predecessor_workflow_bytes": true,
+    "preceding_owner": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761"
+  },
+  "merged_owner": {
+    "revision": "7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17",
+    "pull_request": "https://github.com/egohygiene/relay/pull/205",
+    "tree": "165ccb9081d9cd61ed30bc198913603cf53465e3",
+    "tree_exact_to_peer_qualified_source": "3c0b86ae57e3d2b592a19c4cdd393e57641d26e1",
+    "F_is_ancestor": true,
+    "native_closure_files": 178,
+    "all_action_metadata_contract_runtime_locks_unchanged": true,
+    "only_resource_changes_from_F": [
+      "actions/repository-intelligence-github-sources/README.md",
+      "actions/repository-intelligence-github-sources/scripts/capture_github_sources.py",
+      "actions/repository-intelligence/scripts/apply_repository_identity.py",
+      "actions/repository-intelligence/scripts/compose_repository_intelligence_compare.py"
+    ]
+  },
+  "original_component_evidence": {
+    "owner": "identity-intelligence-owner-alignment-2026-12-09.json",
+    "comparison_retention": "identity-intelligence-comparison-retention-2026-12-09.json",
+    "recovery": "identity-publication-recovery-2026-12-09.json",
+    "combined_F_source": "identity-intelligence-integration-2026-12-09.json",
+    "preservation": "All four dated records remain exact bytes; their clocks, represented F source and synthetic/actual boundaries remain unchanged."
+  },
+  "recovery_native_verifier_sha256": "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2cd077",
+  "local_owner_tests": {
+    "qualified_candidate_tests": 33,
+    "breakdown": {
+      "pager": 14,
+      "context": 3,
+      "Identity": 7,
+      "organization_navigation": 9
+    },
+    "scope": "Existing separately dated qualification applies through exact Git-tree equality; no test clock or actual provider result is relabeled."
+  },
+  "final_owner_native_replay": {
+    "status": "passed",
+    "checked_at": "2026-12-09T07:39:20.952829+00:00",
+    "scope": "Exact merged736 owner/source compatibility with frozen consumer226 calls; native build uses retained genuine359 public captures and canonical359 source at the original05:40:56Z boundary, not current226 captures or provider/artifact/publication acceptance",
+    "independent_local_receipt_sha256": "a0368fdd634197921a99d5082b60d59c1cec687d977247058c5bacbd93467068",
+    "consumer_functional_source_inspected": "2262210c7209e70733b488727957d6f8546e22ea",
+    "native_replayed_consumer_source": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+    "original_capture_clock": "2026-12-09T05:40:56Z",
+    "runtime_lock_sha256": "d5c915f16d3ca6cbe8ab5899f586aeb2ffc3f11ec9b91cd57935f0b8015e4830",
+    "native_builder": {
+      "status": "passed",
+      "checked_in_Bash_steps_passed": 8,
+      "local_authenticated_artifact_intake": "not-run; original local captured-plan path explicitly selected",
+      "generator_immutable": "true",
+      "manifest_sha256": "sha256:143c270b367cb6828295a87dd53ea887f817897da0f969bb9e0ed9ce0b21822c",
+      "bundle_digest": "sha256:dc536b4ca5af02d909d310ddf3f77710bd0b501724e67eb4a751a9b185f660ad"
+    },
+    "snapshot_sha256": "3af6742cf259685c9674e73c7fcd998f854b9f66be6df8e6eba4bbec6d11c09a",
+    "projection_sha256": "867367baae11cf3e3c5f702b03abbf052f178c7ce11908277a94dd89858a7746",
+    "snapshot_and_projection_byte_identical_to_original359_F_replay": true,
+    "source_receipt_sha256": "d0a64ad568e69c18f3a1501b415388f1326fee946b0150720741235dc16c75d7",
+    "only_source_receipt_change_from_F": "domains.releases.generator_commit now binds736; original clocks, source, input-plan, runtime and other receipt bytes unchanged",
+    "native_cases": [
+      {
+        "case": "seed",
+        "status": "passed",
+        "baseline_state": "missing",
+        "retention_status": "unavailable",
+        "native_composition": "refreshed",
+        "changed_paths": [],
+        "all_other_payload_files_preserved": true,
+        "payload_files": 44,
+        "comparison_fixture": "none"
+      },
+      {
+        "case": "available-self-comparison",
+        "status": "passed",
+        "baseline_state": "available",
+        "retention_status": "partial",
+        "native_composition": "refreshed",
+        "changed_paths": [
+          "build-manifest.json",
+          "compare/index.html"
+        ],
+        "all_other_payload_files_preserved": true,
+        "payload_files": 44,
+        "comparison_fixture": "Native self-comparison of the same genuine immutable pair; no fabricated historical snapshot or change claim"
+      },
+      {
+        "case": "atomic-final-validator-failure",
+        "status": "denied",
+        "error": "Deliberate final-validator failure after native validation",
+        "all_payload_files_preserved": 44
+      },
+      {
+        "case": "wrong-generator",
+        "status": "denied",
+        "error": "Native Compare composition denied",
+        "all_payload_files_preserved": 44
+      }
+    ],
+    "source_receipt_and_pair_preserved_after_composition": true,
+    "new_current_consumer_capture_or_provider_identity": false,
+    "limitations": [
+      "No current226 same-run captures or native artifact/API/scheduler evidence were minted by this replay.",
+      "Available Compare is explicitly native self-comparison of one genuine retained pair, not two historical producer snapshots.",
+      "The first actual complete producer attempt, eligible seed upload, later genuine compatible Identity pair and live consumer Compare remain required.",
+      "The earlier larger256-commit Journey failure remains separate; this uses the declared8-commit bounded canary."
+    ]
+  },
+  "actionlint": "unavailable; no installation or pass claimed",
+  "decision_impact": "ADR not required: consume reviewed merged fixes through the existing native owner and single publisher; no new schema, authority, release or human lifecycle state.",
+  "restoration_recipe": "Reverse only13owner scalars to recover fdce exact bytes; reverse recovery against8981 after uniform owner normalization; reverse only declared recovery/owner/retention/external-ref/8-commit slices to recover original35965 parsed YAML.",
+  "strict_continuity": {
+    "status": "passed",
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "registered_formats": [
+      "date-time",
+      "uri"
+    ],
+    "actual_negative_controls": [
+      "invalid Gregorian date rejected",
+      "invalid URI rejected",
+      "unknown reference key rejected"
+    ],
+    "headings": 12,
+    "lines": 237,
+    "bytes": 15704,
+    "all_local_markdown_link_targets": 33,
+    "self_revision": null,
+    "provider_PR": null
+  }
+}

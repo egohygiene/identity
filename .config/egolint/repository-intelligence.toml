@@ -59,7 +59,10 @@ state = "present"
 policy-reference = "docs/decisions/policy-reference.json"
 decision-directory = "docs/decisions"
 index = "docs/decisions/README.md"
-known-external-decisions = []
+known-external-decisions = [
+  "egohygiene/holon#ADR-0005",
+  "egohygiene/realm#ADR-0001",
+]
 
 [roadmap]
 state = "unknown"
