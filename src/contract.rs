@@ -11,6 +11,19 @@ use serde::{Deserialize, Serialize};
 pub const PROJECT_SCHEMA: &str = "identity.project/v0";
 pub const PROFILE_SCHEMA: &str = "identity.profile/v0";
 
+// Legacy profiles are compiler-owned resources, just like the embedded v1
+// validator. A source installation discards its temporary build checkout.
+const BUILTIN_PROFILES: &[(&str, &str)] = &[
+    ("core", include_str!("../profiles/core.json")),
+    ("docs", include_str!("../profiles/docs.json")),
+    ("github", include_str!("../profiles/github.json")),
+    ("metadata", include_str!("../profiles/metadata.json")),
+    ("pwa", include_str!("../profiles/pwa.json")),
+    ("social", include_str!("../profiles/social.json")),
+    ("tokens", include_str!("../profiles/tokens.json")),
+    ("web", include_str!("../profiles/web.json")),
+];
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ProjectSpec {
@@ -498,13 +511,12 @@ fn validate_existing_path(
 }
 
 fn load_profile(profile_id: &str) -> Result<Profile> {
-    let profile_path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("profiles")
-        .join(format!("{profile_id}.json"));
-    let contents = fs::read_to_string(&profile_path)
-        .with_context(|| format!("cannot read {}", profile_path.display()))?;
-    let profile: Profile = serde_json::from_str(&contents)
-        .with_context(|| format!("invalid JSON in {}", profile_path.display()))?;
+    let contents = BUILTIN_PROFILES
+        .iter()
+        .find_map(|(id, contents)| (*id == profile_id).then_some(*contents))
+        .with_context(|| format!("unknown built-in legacy profile {profile_id:?}"))?;
+    let profile: Profile = serde_json::from_str(contents)
+        .with_context(|| format!("invalid embedded legacy profile {profile_id:?}"))?;
     if profile.id != profile_id {
         bail!(
             "profile id {:?} does not match filename {profile_id:?}",
@@ -535,9 +547,11 @@ fn valid_semantic_version(value: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use std::path::Path;
+    use std::{collections::BTreeSet, fs, path::Path};
 
-    use super::{valid_identifier, validate_relative_path};
+    use super::{
+        BUILTIN_PROFILES, PROFILE_SCHEMA, load_profile, valid_identifier, validate_relative_path,
+    };
 
     #[test]
     fn identifiers_are_stable_and_path_safe() {
@@ -551,5 +565,33 @@ mod tests {
         assert!(validate_relative_path(Path::new("assets/identity"), "path").is_ok());
         assert!(validate_relative_path(Path::new("../outside"), "path").is_err());
         assert!(validate_relative_path(Path::new("/absolute"), "path").is_err());
+    }
+
+    #[test]
+    fn every_canonical_legacy_profile_is_bundled_with_unchanged_identity() {
+        let bundled: BTreeSet<_> = BUILTIN_PROFILES
+            .iter()
+            .map(|(id, _)| (*id).to_owned())
+            .collect();
+        let canonical: BTreeSet<_> =
+            fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("profiles"))
+                .unwrap()
+                .map(|entry| {
+                    entry
+                        .unwrap()
+                        .path()
+                        .file_stem()
+                        .unwrap()
+                        .to_string_lossy()
+                        .into_owned()
+                })
+                .collect();
+        assert_eq!(bundled, canonical);
+        for (id, _) in BUILTIN_PROFILES {
+            let profile = load_profile(id).unwrap();
+            assert_eq!(profile.id, *id);
+            assert_eq!(profile.schema, PROFILE_SCHEMA);
+        }
+        assert!(load_profile("unknown-profile").is_err());
     }
 }
