@@ -1,0 +1,136 @@
+{
+  "recordKind": "bounded actual Linux source/runtime/managed-install qualification",
+  "observedAt": "2026-12-10T05:29:25.342500+00:00",
+  "repository": "egohygiene/identity",
+  "baseCommit": "538fe98bc0136812db25a04bcb8b8296dd2bf75b",
+  "functionalCommit": "4dbff061aa3e49461108b62a33facdd6263322ea",
+  "functionalTree": "a7f24b58e104965ab26ac0f616c6a06aacbe7ab4",
+  "runtimeRepairCommit": "4e0294626b0e20dee4eed01f79e7a4476609c1ef",
+  "platform": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "rust": "1.97.1",
+    "physicalHardwareAttested": false,
+    "supportedPlatformPromotion": false
+  },
+  "checks": {
+    "rustReleaseAllFeatures": {
+      "passed": 139,
+      "failed": 0,
+      "ignored": 4,
+      "command": "cargo test --release --locked --offline --all-features",
+      "logSha256": "1c7a1a805beddb86557e315bd3f7e281d70ef2ab25844af5a6b2f3120bc026ed"
+    },
+    "python": {
+      "testsRun": 451,
+      "skipped": 2,
+      "status": "passed",
+      "command": "python3 -m unittest discover --start-directory tests --pattern 'test_*.py'",
+      "exactCleanFunctionalCheckout": "4dbff061aa3e49461108b62a33facdd6263322ea",
+      "logSha256": "456e9aef2dbc2618d475802a706ed9f8582a88cd3bedd3bd55e8423f652d3076"
+    },
+    "clippy": {
+      "command": "cargo clippy --release --locked --offline --all-targets --all-features -- -D warnings",
+      "status": "passed",
+      "logSha256": "d49970cf59aa2a5b2280f36b9c7f882cf788fea11a79cb9cd33f24032b2b5a38"
+    },
+    "generatedStandaloneValidator": "matches fifteen canonical modules",
+    "budgetAndExistingAuditProbes": {
+      "sourceBoundCases": 13,
+      "allPreparedSourcePreserved": true,
+      "ordinaryBaseline": "passed",
+      "finiteOverflowMalformedJson": "refused with diagnostics",
+      "invalidTokenMetadata": "refused",
+      "cssProjectionCollision": "refused before generated output",
+      "typescriptQuotedName": "escaped",
+      "sourceUnboundSvgImageReference": "raster projection refused",
+      "receiptSha256": "284db3a3b447c61a7740b1149191cd78037fd48705e794c7db1c017fb0594836"
+    }
+  },
+  "runtimeLimits": {
+    "embeddedPreflightAndInitializerTotalSeconds": 60,
+    "stdoutBytes": 4194304,
+    "stderrBytes": 4194304,
+    "sourceFileBytes": 16777216,
+    "snapshotAggregateBytes": 67108864,
+    "snapshotDistinctFiles": 4096,
+    "jsonContainerDepth": 128,
+    "linuxOwnedDescendantCleanup": "passed",
+    "windowsDescendantQualification": false,
+    "operatingSystemResourceSandboxClaim": false
+  },
+  "managedInstallation": {
+    "sourceCommit": "4dbff061aa3e49461108b62a33facdd6263322ea",
+    "sourceTree": "a7f24b58e104965ab26ac0f616c6a06aacbe7ab4",
+    "sourceArchiveSha256": "30eba7ec68b915868027559872990afe8518073aefb09082faa607c022f37f2e",
+    "coldNativeBinarySha256": "3f3f03ec847b4efdb67c6b937c93be0fce9ca939cdf1b7a6b417977244f5f2af",
+    "installerSha256": "cbdf930545e6e551e1c42250e3671d6b8b64779c38e7d56f7824bf28f8b232a6",
+    "freshSourceBuildAndTemporarySourceRemoval": true,
+    "doctor": "passed",
+    "selfTestStepsPassed": 18,
+    "exactBaselineBinaryRollback": true,
+    "retainedCandidateReactivation": true,
+    "driftedUninstallRefusedWithoutMutation": true,
+    "unchangedOwnedPrefixUninstalled": true,
+    "unrelatedSiblingPreserved": true,
+    "receiptSha256": "30d74ec0d1a633b52fa923a73234e1035d6b89fae2b1faee7e9bea2a7af86b9d"
+  },
+  "consumerProofs": [
+    {
+      "repository": "egohygiene/identity",
+      "revision": "538fe98bc0136812db25a04bcb8b8296dd2bf75b",
+      "generatedFilesIncludingManifest": 22,
+      "twoIndependentGenerationsEqual": true,
+      "sourceApprovalAndExternalBytesPreserved": true,
+      "candidateImportDriftAndNoopRecovery": "passed",
+      "receiptSha256": "fc567e17ae5fad97ce9517e7c46cc8dd236f095333ac96719cf44ceff989eaf2"
+    },
+    {
+      "repository": "egohygiene/mantle",
+      "revision": "9b2eb5d6206ed45a45f4642bf7c33ae96133e278",
+      "generatedFilesIncludingManifest": 26,
+      "baselineAndCandidateOutputBytesEqual": true,
+      "loopbackTransportDigestPathAndPrefixControls": "passed",
+      "exactOutputRollback": "passed",
+      "sourceAndSuppliedBinariesPreserved": true,
+      "receiptSha256": "dbc9fdc1c1b925754ac644c8827f4d4edb1849b2804f07da5e6833e078d00f49"
+    }
+  ],
+  "retainedEarlierFailures": [
+    {
+      "subjectCommit": "4e0294626b0e20dee4eed01f79e7a4476609c1ef",
+      "installedBinarySha256": "dd62a1122814dae191d06f755093f960c78349e3d2b317a67bc6e6c61b9ab29c",
+      "status": "failed",
+      "stage": "legacy-v0-validate after temporary build checkout removal",
+      "cause": "legacy profile loader read compiler checkout instead of bundled resources",
+      "receiptSha256": "e32e7c83ab664615045ce7f94554b8fca39337ca568a8ba61001a15226807db7",
+      "laterResultDoesNotRelabelEarlierSubject": true
+    },
+    {
+      "scope": "initial Linux descendant regression",
+      "status": "failed immediate post-signal observation",
+      "disposition": "test now waits within one second for asynchronous termination; final native control passes; production kill behavior unchanged"
+    }
+  ],
+  "protectedSourcePathsUnchanged": [
+    ".identity",
+    "profiles",
+    "Cargo.toml",
+    "Cargo.lock",
+    "renderer",
+    ".github",
+    "scripts/install_identity.py",
+    "scripts/build_installer.py"
+  ],
+  "rawLogsAndNativeArtifacts": "retained outside public source; hashes identify exact local proof inputs",
+  "remaining": [
+    "Actual native Mac trial and other target/runtime cohorts.",
+    "Current dependency advisory reachability and supported minimum runtime evidence under issue98.",
+    "Official downloaded artifact, signing, attestation, immutable successor release and released-consumer acceptance.",
+    "No arbitrary image fuzzing, OS memory/CPU sandbox, physical hardware, production restore or whole-organization conformance claim."
+  ],
+  "decisionImpact": "ADR not required: implements existing local-source/installed-runtime/profile boundaries; accepted ADR0012/0008/0019 and proposed0033/0037 lifecycle states unchanged.",
+  "providerWrites": false,
+  "releaseTagDeploymentOrCreativeApproval": false
+}
