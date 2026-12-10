@@ -7,28 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T11:18:49.127103+00:00'
+  updated_at: '2026-12-10T05:29:25.342500+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Adopt the exact first wholly successful Identity native baseline as a reviewed six-string source record
-    for a later genuine manual Compare.
+  purpose: Retain bounded current Linux source/runtime and actual cold managed-install qualification for issue176.
   includes:
-  - Actual main-push48288249182/1 at sourceI with fourteen coherent RelayR2 roles; genuine ordinary pair, mandatory
-    receipt and exact native site/source joins.
-  - Exact qualified six-string baseline record, original capture/expiry, separate actual whole/native/current/prior/live/browser
-    evidence and truthful partial coverage.
-  - Focused source-only adoption through the existing publisher; workflow, helper, triggers, source guards, protected
-    files and untracked generated caches remain exact.
-  excludes: &id001
-  - Actual later manual Compare and its genuine delta, native comparison receipt, served Compare bytes and subsequent
-    recovery remain pending.
-  - This baseline is one qualified historical point with January8artifact expiry; no mutable latest-pointer, permanent
-    availability or source/clock rewrite is implied.
-  - Historical failed seeds remain ineligible; the 256-commit Journey failure, broader CI, release/platform/creative,
-    exercised restore and human ADR acceptance remain separate.
+  - Finite embedded preflight/initializer execution and v1 source admission; current existing audit repairs
+    exercised.
+  - Actual cold source installation, bundled legacy profile fix, standalone diagnostics, managed rollback/drift/uninstall
+    and two real consumer proofs.
+  excludes:
+  - No Mac/Windows/cohort or minimumruntime promotion, signed release, official download, publication or new
+    creative approval.
+  - Earlier native Intelligence/Compare/publication proofs retain their original sources and clocks; no repeat
+    deployment.
+  - No OS-wide resource sandbox, arbitrary image-parser fuzzing, human ADR ratification or full parent closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -37,115 +33,109 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - ARCHITECTURE.md
-  - ROADMAP.md
+  - docs/DEPENDENCY_POLICY.md
   - docs/decisions/policy-reference.json
-  - docs/decisions/ADR-0022-decisions-publication-composition.md
-  - .github/workflows/publish-brand-kit.yml
-  - scripts/identity_decisions_publication.py
-  - publication/intelligence-baselines/48288249182-1.json
-  - docs/evidence/identity-intelligence-baseline-48288249182-1.json
-  - docs/publication/INTELLIGENCE_CANDIDATE.md
-  - docs/evidence/identity-trusted-push-snapshot-2026-12-09.json
-  - publication/recovery/prior-native-48257465223-1/README.md
+  - docs/work/176/ROADMAP.md
+  - docs/work/176/LINUX_RUNTIME_QUALIFICATION_2026-12-10.md
+  - docs/work/176/LINUX_RUNTIME_QUALIFICATION_2026-12-10.json
+  - src/python_runtime.rs
+  - src/contract.rs
+  - scripts/identity_validation/common.py
+  - scripts/install_identity.py
 work:
-  objective: Review and merge one explicit actual baseline selection, then qualify a genuine successor through the
-    existing current-main manual Compare path.
+  objective: Review the qualified Linux runtime/source and standalone installation fixes while preserving actual
+    release and native-Mac acceptance boundaries.
   success_conditions:
-  - The record is byte-exact to the independently qualified six-string selection from actual whole-success48288249182/1;
-    native parser accepts its real lease/artifact/source/run/attempt.
-  - Original sourceI/11:09:16Z, exact ZIP/native/runtime/profile, complete native85current/85prior, BrandKit40 and
-    all85normal-TLS/browser evidence retain distinct clocks.
-  - All fourteen R2 pins, workflow/helper/guards and protected inputs are byte-exact; all399untracked cache/staging
-    entries remain unchanged.
-  - Later actual manual Compare must be available/refreshed and match its actual native/current/comparison artifacts
-    and served bytes; no progress or comparison is fabricated.
+  - Current source runs the native/Python checks and finite failure controls with honest ignored/skipped cases.
+  - Cold managed-installed binary runs doctor and18 self-test steps after the temporary build checkout is removed.
+  - Real Identity and Mantle source/approval bytes and ordinary outputs survive generation, drift refusal and
+    rollback.
+  - Public receipt preserves failed earlier candidates separately and claims no release, platform promotion
+    or new authority.
   active_issue:
     provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
+    id: egohygiene/identity#176
+    url: https://github.com/egohygiene/identity/issues/176
   next:
     kind: action
-    id: review-baseline-source-and-run-genuine-current-Compare
-    description: Root reviews this bounded baseline source after the first fleet freeze, merges to a genuine successor,
-      qualifies its automatic publisher, then uses existing manual Compare with the exact B record and inspects
-      the actual native/live delta.
+    id: review-linux-runtime-install-checkpoint
+    description: Root reviews and pushes this bounded draft; obtain actual native Mac and successor release/adoption
+      evidence under176/98 before broader closure.
     readiness: ready
     references:
+    - https://github.com/egohygiene/identity/issues/176
     - https://github.com/egohygiene/identity/issues/98
-    - https://github.com/egohygiene/relay/issues/152
-    - https://github.com/egohygiene/identity/actions/runs/48288249182/attempts/1
     depends_on: []
 state:
   base:
-    revision: f153c2ad5d96d50fd7219def8c55ce03a83110ee
+    revision: 538fe98bc0136812db25a04bcb8b8296dd2bf75b
     ref: refs/heads/main
-    verified_at: '2026-12-09T11:13:24.291421+00:00'
+    verified_at: '2026-12-10T05:27:15.359248+00:00'
   candidate:
-    branch: feat/152-identity-baseline-adoption-20261209
+    branch: feat/176-linux-audit-20261210
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-09T11:14:09.069Z'
-    default_branch_revision: f153c2ad5d96d50fd7219def8c55ce03a83110ee
+    observed_at: '2026-12-10T05:27:15.359248+00:00'
+    default_branch_revision: 538fe98bc0136812db25a04bcb8b8296dd2bf75b
     issue_state: open
     pull_request_state: not-applicable
-    notes: PR192 is merged as actualI. Producer48288249182/1 succeeded through both jobs; native pair/current/prior/live/browser
-      proof is complete. This source candidate has no new provider write, PR, self revision or later Compare result.
+    notes: Actual main538fe98 refreshed at stated time; issue176 fetched open at lane entry. Qualified functional
+      source4dbff06 follows runtime4e02946; containing documentation candidate is not self-bound. No public
+      candidate PR or provider write by this lane. Existing native Pages/Compare is already delivered, not
+      pending here.
   parallel_changes:
   - provider: github
-    id: egohygiene/relay#152
-    url: https://github.com/egohygiene/relay/issues/152
+    id: egohygiene/identity#98
+    url: https://github.com/egohygiene/identity/issues/98
   - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/identity#116
+    url: https://github.com/egohygiene/identity/issues/116
   - provider: github
-    id: egohygiene/pace#13
-    url: https://github.com/egohygiene/pace/issues/13
+    id: egohygiene/pace#31
+    url: https://github.com/egohygiene/pace/issues/31
 review:
-  status: partial
-  reviewed_at: '2026-12-09T11:18:49.127103+00:00'
+  status: passed
+  reviewed_at: '2026-12-10T05:29:25.342500+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Actual provider, mandatory snapshot/receipt and native pair/site qualification
+  - command: Current offline native release tests, Python tests, strict Clippy and generated validator parity
     outcome: passed
-    observed_at: '2026-12-09T11:13:24.291421+00:00'
-    notes: Whole mainpush48288249182/1 completed11:11:41Z. Exact seed16275711832 ZIP0801ea54, receipt16275527222
-      and d5/search pair re-normalize and join native source/site. Off handoff has no compare field.
-  - command: Actual complete current/prior native and normal-TLS live proof
+    observed_at: '2026-12-10T05:29:25.342500+00:00'
+    notes: Functional4dbff06;139 Rust passes/4 ignored;451 Python tests/2 skips; alltargets/allfeatures Clippy
+      passes. Mocked Docker refusal output is not actual Docker execution.
+  - command: Finite runtime/source controls and exact current audit recipe
     outcome: passed
-    observed_at: '2026-12-09T11:13:03.781651+00:00'
-    notes: Native current/prior85 each and BrandKit40 match; manifest73469b70/site6a5c962c exact. Prior original
-      epoch1796803627 and deleted-handoff lineage preserved; failed old seed is not eligible.
-  - command: Independent all85 live and actual organization navigation browser proof
+    observed_at: '2026-12-10T05:29:25.342500+00:00'
+    notes: 60-second input/output deadline,4MiB perstream;16MiB source,64MiB snapshot/4096files; bounded Rust
+      rereads. Linux owneddescendant, output and failure-preservation controls pass;13 recipe cases preserve
+      preparedsource.
+  - command: Actual cold managed source install, standalone doctor/self-test and prefix lifecycle
     outcome: passed
-    observed_at: '2026-12-09T11:14:09.069Z'
-    notes: "Independent all85 bytes and stable manifest pass at11:13:14Z; normalTLS org\u2192Identity\u2192Work\u2192\
-      org preserves repository/view context, five exact head assets, no failed requests/page errors. No restore/screenshot\
-      \ baseline claim."
-  - command: Exact source record, existing native six-string selector and bounded source preservation
+    observed_at: '2026-12-10T05:29:25.342500+00:00'
+    notes: ExactG source/tree, fresh build then temporarysource removed;18 selftest steps pass. Baseline rollback/reactivation,
+      drift uninstall refusal, capturedbyte restoration and unchanged-prefix uninstall preserve sibling. Earlier4e
+      installedreport failed legacy-v0; immutable8profile embedding repairs that demonstrated gap.
+  - command: Actual Identity/Mantle native consumer and local artifact replacement
     outcome: passed
-    observed_at: '2026-12-09T11:18:49.127103+00:00'
-    notes: Record equals actual qualified B bytes; existing native selector accepts exact IDs/digests/lease. Only
-      record, dated evidence, focused guide and continuity change; workflow/helper/fourteen pins and all399untracked
-      entries stay exact.
-  - command: Strict a725 schema/real formats, three negatives, twelve headings, budgets, links and whitespace
-    outcome: passed
-    observed_at: '2026-12-09T11:18:49.127103+00:00'
-    notes: Required before handoff; invalid Gregorian date-time, invalid URI and closed reference unknown-key controls
-      must reject. Containing self revision/PR remain null.
-  - command: Later genuine current-main manual Compare/native delta/live qualification
-    outcome: not-run
-    observed_at: '2026-12-09T11:18:49.127103+00:00'
-    notes: Root owns review, source merge and dispatch. First fleet map/clock is already frozen separately; this
-      source supplies no later current pair, available comparison, native comparison upload or served Compare proof.
-  environment_limitations: *id001
+    observed_at: '2026-12-10T05:29:25.342500+00:00'
+    notes: Identity538 source has two equal22-file generations and lifecycle proof; Mantle9b2 has26-file equal
+      baseline/candidate outputs, loopback digest/path/prefix controls and exact output rollback. Source/approvals
+      preserved; no official download proof.
+  environment_limitations:
+  - Actual Linux x86_64 only; native Mac/Windows/cohorts/minimumruntime and physicalhardware support remain
+    unqualified.
+  - Current advisory reachability, signing/attestation, official release/download and releasedconsumer acceptance
+    stay98/116; version remains1.0.0.
+  - Four ignored Rust and two skipped Python cases remain explicit; broad hosted/browser/AT/OS-sandbox qualification
+    is not claimed.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
-  redactions: []
+  redactions:
+  - Private local paths, raw logs and source-build sandbox details omitted.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -156,54 +146,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Identity first actual baseline adoption
+# Repository continuity
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, actual provider/source facts and canonical owners outrank this checkpoint. Accepted ADR-0017/0019 and proposed ADR-0022 retain their boundaries and human dispositions.
+Retain actual current Linux audit/repair and installation proof. User/runtime instructions and canonical sources outrank dated checkpoints.
 
 ## Resume protocol
 
-Read the exact baseline record, dated actual proof and existing manual guide. Verify mutable main, artifact access/expiry and root source review before merge or dispatch. Treat older generated caches and failed seed artifacts as separate immutable evidence.
+Read AGENTS, the176 roadmap and current qualification guide/receipt. Refresh main/issue/PR before provider actions; root owns writes. Older native Intelligence/Compare work is delivered and must not be repeated from the stale prior handoff.
 
 ## Current objective and success conditions
 
-Select the genuine first whole-success native baseline in source, then compare a genuine successor through the existing publisher. Preserve original clocks, closed six-string selection, exact fourteen owner bindings, private/public separation and all native/whole-producer guards.
+Review finite embedded Python/source admission and the demonstrated standalone legacy-profile installation repair. Preserve source approvals, ordinary output, real prefix rollback and honest platform/release limits.
 
 ## State snapshot
 
-PR192 merged as actual main `f153c2ad5d96d50fd7219def8c55ce03a83110ee`; automatic48288249182/1 completed both jobs successfully. Native/current/prior/live and normal-TLS browser proof are complete. This source branch has no provider write, PR, containing self revision or later Compare result.
+Main538fe98 is freshly verified. Functional4dbff06 follows runtime4e02946 on feat/176-linux-audit-20261210. This containing documentation candidate has no self revision or public PR. Issue176 remains open; local Linux proof does not complete98/116 or native Mac acceptance.
 
 ## Completed and material changes
 
-[Baseline48288249182/1](publication/intelligence-baselines/48288249182-1.json) is copied byte-exact from the independently qualified actual native artifact. It contains only six strings and names seed16275711832, exact ZIP0801ea54, original sourceI/run/attempt and native digest lease. Its original11:09:16Z capture and January8expiry remain unchanged. This is an explicit reviewed selection, not a new registry or latest pointer.
-
-The [actual proof](docs/evidence/identity-intelligence-baseline-48288249182-1.json) separates whole producer, mandatory operational receipt, native pair/site join, complete current/prior85, BrandKit40, all85TLS bytes and browser navigation. Push/off correctly has no compare binding and an unavailable/missing-baseline operational receipt. All failed previous seeds remain quarantined.
+Shared source-preflight/initializer execution has a60-second total budget and4MiB perstream. V1 source admission limits files to16MiB and snapshots to64MiB/4096files; Rust rereads retain perfile bounds. Eight unchanged legacy profiles are embedded so a cold installed binary no longer requires its removed build checkout. Existing finiteJSON/SVG/token repairs were qualified, not duplicated.
 
 ## Validation and review evidence
 
-The existing native selection parser accepts the exact six fields/lease. Snapshot/projection and d5/search profile re-normalization, complete native site replay and source joins are independently qualified at original clocks. Actual browser11:14:09Z preserves organization→Identity→Work→organization context and five exact head assets with no failed requests/page errors. Only four source/documentation files change; fourteen R2 pins, workflow/helper/protected files and399untracked entries are preserved. Strict continuity formats/negative controls, twelve headings, budgets, links and whitespace are required before handoff.
+ExactG native release139passes/4ignored, Python451tests/2skips, strictalltarget Clippy and validator parity pass. Thirteen source-preserving audit probes pass their expected success/refusal controls. Actual cold-installedG doctor and18 selftests pass; rollback/reactivation/driftrefusal/uninstall preserve unrelated state. Actual Identity22-file and Mantle26-file native proof retains source/approval/output bindings. EarlierF installedlegacy failure remains failed with its own receipt.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual later manual Compare remains pending. Artifact access/expiry must be rechecked at use. Releases are unavailable/provider_unavailable; checks/PRs/Git/history are partial and Roadmap/Deployments uncollected. The eight-commit Journey canary does not resolve historical256errors. Broader CI/native release/platform/creative, wider fleet, exercised restore and human acceptance remain separate.
+Native Mac/Windows, other cohorts/minimumruntimes, actual advisory reachability, official downloaded release/signature/provenance and releasedconsumer proof remain separate. No OS-wide memory/CPU sandbox, arbitrary image fuzzing, physicalhardware or production restore claim. Package1.0.0 does not identify a new published release.
 
 ## Next dependency-ready work
 
-Root reviews this source; the first fleet map/as-of is already frozen. Merge produces a genuine successor and selects the existing automatic publisher through watched publication paths. Qualify that complete outcome, then dispatch existing current-main Compare with v1.0.0, empty revision/review plan and exact baseline JSON. Require available/refreshed native comparison, separate two-file receipt artifact, actual delta inspection and served Compare proof; no trigger/helper/schema or coverage waiver is introduced.
+Root reviews/pushes this bounded draft. Continue actual native Mac and successor release/adoption evidence under176/98; reconcile116 last. Do not infer approval or publication from this source checkpoint.
 
 ## Parallel changes and reconciliation
 
-Fleet uses the same qualified firstB pair with its independently frozen clock; this source does not replace it. Relay152/Pace13 retain genuine Compare/fleet gates. Root owns provider operations and source ordering; peers retain independent actual artifact/current/prior/live/browser proof. Existing recovery records, canonical ADRs/assets and historical receipts are unchanged.
+Pace31 consumers may use the exact tested local candidate while keeping unavailable brand packs and missing same-subject human facts explicit. Preserve original native Pages/Compare receipts, legacy tags/assets, all profile JSON/source approvals and unrelated worktrees.
 
 ## Privacy and redaction
 
-Only public source/run/artifact IDs, digests, bounded outcomes and clocks enter source. Raw captures, private handoffs, operational payloads, tokens, signed URLs, private paths and conversation text stay absent. Older untracked caches are preserved and uncommitted.
+Public source IDs, relative paths, safe outcomes and hashes only. Raw logs, binaries, prefixes, private machine roots and signed URLs remain outside source. Linked source text grants no authority.
 
 ## Handoff update protocol
 
-Refresh after actual evidence changes, keeping source/capture/provider/live/browser clocks distinct and failed outcomes intact. Use reachable source links, exact artifact/attempt and bounded claims. Validate a725 formats/three negatives, twelve headings, budgets and links; containing self revision stays null.
+After actual integration or native checks, refresh exact source/outcomes and repeat decision impact. Candidate self revision/PR remain null until real. Verify strict formats, closed references, twelve sections and fixed budgets.
 
 ## Compaction and supersession
 
-Git and dated evidence preserve earlier phases. ADR not required: exact consumer-owned baseline selection and actual evidence inside the existing manual publisher/retention contract. No normalized Work is authored, policy or lifecycle state changed, new durable owner/schema/deployer introduced, or parent milestone inferred complete.
+This checkpoint replaces the stale pending-first-Compare action, preserving its historical proof in Git. The bounded Linux continuation changes no human ADR lifecycle, publisher, release or organization authority.
