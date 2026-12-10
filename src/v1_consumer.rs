@@ -13,7 +13,6 @@ mod preflight;
 mod source_digest;
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
@@ -431,7 +430,7 @@ fn source_assets(
         let id = string_field(entry, "id", "provenance asset.id")?.to_owned();
         let path = path_field(entry, "path", "provenance asset.path")?;
         let media_type = media_type(&path)?;
-        let bytes = fs::read(repository_root.join(&path)).map_err(|error| {
+        let bytes = preflight::read_source(&repository_root.join(&path)).map_err(|error| {
             invalid(&path, format!("cannot read approved source asset: {error}"))
         })?;
         let text = String::from_utf8(bytes.clone())
@@ -499,9 +498,10 @@ fn source_assets(
 }
 
 fn read_json(path: &Path, label: &str) -> CompilerResult<Value> {
-    let content = fs::read_to_string(path)
+    let content = preflight::read_source(path)
         .map_err(|error| invalid(label, format!("cannot read JSON: {error}")))?;
-    serde_json::from_str(&content).map_err(|error| invalid(label, format!("invalid JSON: {error}")))
+    serde_json::from_slice(&content)
+        .map_err(|error| invalid(label, format!("invalid JSON: {error}")))
 }
 
 fn object<'a>(value: &'a Value, label: &str) -> CompilerResult<&'a Map<String, Value>> {
