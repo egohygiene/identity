@@ -20,6 +20,23 @@ import stat
 import sys
 from typing import Any, Sequence
 
+MAX_SOURCE_FILE_BYTES = 16 * 1024 * 1024
+MAX_SOURCE_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_SOURCE_FILES = 4096
+
+
+def bounded_source_bytes(path: Path) -> bytes:
+    """Bound a source read before allocating or parsing the entire input."""
+    if not path.is_file():
+        raise OSError("source is not a regular file")
+    with path.open("rb") as source:
+        if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+            raise OSError("opened source is not a regular file")
+        content = source.read(MAX_SOURCE_FILE_BYTES + 1)
+    if len(content) > MAX_SOURCE_FILE_BYTES:
+        raise OSError("source file exceeds the 16 MiB byte limit")
+    return content
+
 
 class SourceSnapshot:
     """Capture the local inputs actually consulted by authoritative preflight."""
@@ -28,6 +45,7 @@ class SourceSnapshot:
         self.root = root.resolve()
         self.files: dict[str, str] = {}
         self.directories: set[str] = set()
+        self.total_bytes = 0
 
     def relative(self, path: Path) -> str:
         relative = path.absolute().relative_to(self.root).as_posix()
@@ -44,8 +62,14 @@ class SourceSnapshot:
         relative = self.relative(path)
         if not path.is_file():
             raise OSError(f"source is not a regular file: {relative}")
-        content = path.read_bytes()
+        content = bounded_source_bytes(path)
         digest = hashlib.sha256(content).hexdigest()
+        if relative not in self.files:
+            if len(self.files) >= MAX_SOURCE_FILES:
+                raise OSError("source snapshot exceeds the 4096-file limit")
+            if self.total_bytes + len(content) > MAX_SOURCE_TOTAL_BYTES:
+                raise OSError("source snapshot exceeds the 64 MiB total byte limit")
+            self.total_bytes += len(content)
         if self.files.setdefault(relative, digest) != digest:
             raise OSError(f"source changed during preflight: {relative}")
         return content
@@ -70,7 +94,7 @@ _SOURCE_SNAPSHOT: ContextVar[SourceSnapshot | None] = ContextVar(
 
 def read_source_bytes(path: Path) -> bytes:
     snapshot = _SOURCE_SNAPSHOT.get()
-    return snapshot.read(path) if snapshot is not None else path.read_bytes()
+    return snapshot.read(path) if snapshot is not None else bounded_source_bytes(path)
 
 PROJECT_SCHEMA = "identity.project/v1"
 TOKENS_SCHEMA = "identity.tokens/v1"

@@ -24,7 +24,8 @@ pub(super) fn canonical_source_digest(repository_root: &Path) -> CompilerResult<
     let mut bytes = Vec::new();
     for (components, path) in canonical_source_files(repository_root)? {
         let relative = components.join("/");
-        let content = fs::read(path).map_err(|error| invalid(&relative, error.to_string()))?;
+        let content = super::preflight::read_source(&path)
+            .map_err(|error| invalid(&relative, error.to_string()))?;
         bytes.extend_from_slice(relative.as_bytes());
         bytes.push(0);
         bytes.extend_from_slice(&content);

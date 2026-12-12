@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR = ROOT / "scripts/validate_identity.py"
@@ -51,6 +52,58 @@ def refresh_digests(root: Path) -> None:
 
 
 class ConfinedSourceJsonTests(unittest.TestCase):
+    def test_oversized_source_has_a_stable_read_only_cli_envelope(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "consumer"
+            shutil.copytree(FIXTURE, root)
+            path = root / ".identity/identity.json"
+            path.write_bytes(b"{" + b" " * validator.MAX_SOURCE_FILE_BYTES + b"}")
+            before = inventory(root)
+            for snapshot in (False, True):
+                args = [sys.executable, "-I", "-S", str(VALIDATOR),
+                        "--repository-root", str(root), "--format", "json"]
+                if snapshot:
+                    args.append("--snapshot")
+                result = subprocess.run(args, capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                envelope = json.loads(result.stdout)
+                self.assertFalse(envelope["valid"])
+                self.assertTrue(any(item["code"] == "IDN1001" for item in envelope["diagnostics"]))
+                self.assertNotIn("Traceback", result.stderr)
+            self.assertEqual(inventory(root), before)
+            self.assertFalse((root / "assets/identity").exists())
+
+    def test_snapshot_budgets_count_distinct_reads_and_preserve_the_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first, second = root / "first", root / "second"
+            first.write_bytes(b"12345678")
+            second.write_bytes(b"12345")
+            with mock.patch.object(validator, "MAX_SOURCE_FILE_BYTES", 8), \
+                    mock.patch.object(validator, "MAX_SOURCE_TOTAL_BYTES", 12):
+                snapshot = validator.SourceSnapshot(root)
+                self.assertEqual(snapshot.read(first), b"12345678")
+                snapshot.read(first)  # Verification reads do not consume another budget.
+                before = snapshot.as_dict()
+                with self.assertRaisesRegex(OSError, "total byte limit"):
+                    snapshot.read(second)
+                self.assertEqual(snapshot.as_dict(), before)
+                self.assertEqual(snapshot.total_bytes, 8)
+            with mock.patch.object(validator, "MAX_SOURCE_FILES", 1):
+                snapshot = validator.SourceSnapshot(root)
+                snapshot.read(first)
+                with self.assertRaisesRegex(OSError, "file limit"):
+                    snapshot.read(second)
+                self.assertEqual(set(snapshot.files), {"first"})
+
+    def test_non_snapshot_source_reads_also_enforce_the_file_budget(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "source"
+            path.write_bytes(b"x" * 9)
+            with mock.patch.object(validator, "MAX_SOURCE_FILE_BYTES", 8):
+                with self.assertRaisesRegex(OSError, "byte limit"):
+                    validator.read_source_bytes(path)
+
     def test_numeric_constants_and_overflow_are_diagnostics_not_values(self) -> None:
         for value in ("NaN", "Infinity", "-Infinity", "1e9999", "-1e9999", "9" * 5000):
             with self.subTest(value=value[:20]), tempfile.TemporaryDirectory() as temporary:

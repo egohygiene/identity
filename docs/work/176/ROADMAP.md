@@ -14,6 +14,18 @@ source-archive error boundary. This is a bounded M1/adoption continuation, not
 the full M2/M3/native Mac/release gate. December6's evidence remains bound to
 its original source; no old pass is transferred to these new files.
 
+## Current Linux continuation — December 10, 2026
+
+[Current qualification](LINUX_RUNTIME_QUALIFICATION_2026-12-10.md) and its bounded
+receipt retain actual main538fe98 and candidate4dbff06 evidence. Existing M2
+finite/metadata/SVG and M3 projection repairs are exercised, not duplicated.
+The remaining source/subprocess budget seam now has finite admission and native
+failure-preservation controls. Actual cold source installation also exposed
+checkout-dependent legacy profile loading; the eight unchanged profiles are now
+embedded. The first failed installed report and later final candidate keep their
+own subjects. Full Mac/cohort/release/advisory and released-consumer acceptance
+remains in the existing owners below; this continuation closes no parent.
+
 ## One home for every finding
 
 | Findings | Single owner/home | Bounded exit |

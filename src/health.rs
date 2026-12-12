@@ -253,7 +253,7 @@ fn run_self_test_program(
         drop(stdin);
         let _ = sender.send(result);
     });
-    let deadline = Instant::now() + Duration::from_secs(180);
+    let deadline = Instant::now() + Duration::from_mins(3);
     let status = loop {
         if let Some(status) = child.try_wait().context("cannot observe the installed-binary self-test")? {
             break status;

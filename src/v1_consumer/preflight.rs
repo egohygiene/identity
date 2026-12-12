@@ -7,15 +7,35 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::io::Write;
+use std::io::{self, Read};
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::Command;
 
 use serde::Deserialize;
 
 use crate::compiler::{CompilerError, CompilerResult, Diagnostic, FailureKind, sha256_hex};
 
 const VALIDATOR: &str = include_str!("../../scripts/validate_identity.py");
+
+pub(super) fn read_source(path: &Path) -> io::Result<Vec<u8>> {
+    const MAXIMUM: u64 = 16 * 1024 * 1024;
+    let source = fs::File::open(path)?;
+    if !source.metadata()?.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "source is not a regular file",
+        ));
+    }
+    let mut bytes = Vec::new();
+    source.take(MAXIMUM + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > MAXIMUM {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "source file exceeds the 16 MiB byte limit",
+        ));
+    }
+    Ok(bytes)
+}
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -32,7 +52,7 @@ impl Snapshot {
             if !metadata.is_file() {
                 return Err(stale(relative, "source is no longer a regular file"));
             }
-            let bytes = fs::read(path).map_err(|error| stale(relative, error))?;
+            let bytes = read_source(&path).map_err(|error| stale(relative, error))?;
             if sha256_hex(&bytes) != *digest {
                 return Err(stale(relative, "source bytes changed after preflight"));
             }
@@ -106,32 +126,24 @@ struct SourceDiagnostic {
 
 pub(super) fn validate(root: &Path) -> CompilerResult<Snapshot> {
     let python = crate::python_runtime::executable();
-    let mut child = Command::new(python)
+    let mut command = Command::new(python);
+    command
         .args(["-I", "-S", "-", "--repository-root"])
         .arg(root)
-        .args(["--format", "json", "--snapshot"])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(unavailable)?;
-    let mut stdin = child.stdin.take().expect("piped preflight stdin");
-    let sent = stdin.write_all(
-        b"import sys\nif sys.version_info < (3, 11):\n    raise SystemExit('Python 3.11 or newer is required')\n"
-    ).and_then(|()| {
-        // Future imports must stay at the beginning of the embedded module.
-        // exec also preserves its normal __main__ entry point.
-        let source = serde_json::to_string(VALIDATOR).expect("serialize embedded validator");
-        writeln!(stdin, "exec({source})")
-    });
-    drop(stdin);
-    let output = child.wait_with_output().map_err(unavailable)?;
-    sent.map_err(unavailable)?;
+        .args(["--format", "json", "--snapshot"]);
+    // exec preserves future imports and the validator's normal __main__ entry.
+    let source = serde_json::to_string(VALIDATOR).expect("serialize embedded validator");
+    let program = format!(
+        "import sys\nif sys.version_info < (3, 11):\n    raise SystemExit('Python 3.11 or newer is required')\nexec({source})\n"
+    );
+    let output = crate::python_runtime::run(
+        &mut command,
+        program.into_bytes(),
+        crate::python_runtime::SOURCE_LIMITS,
+    )
+    .map_err(unavailable)?;
     let result: PreflightResult = serde_json::from_slice(&output.stdout).map_err(|error| {
-        unavailable(format!(
-            "{error}; {}",
-            String::from_utf8_lossy(&output.stderr)
-        ))
+        unavailable(format!("invalid authoritative validator response: {error}"))
     })?;
     if result.schema != "identity.diagnostics/v1"
         || result.valid != result.diagnostics.is_empty()
@@ -163,4 +175,30 @@ pub(super) fn validate(root: &Path) -> CompilerResult<Snapshot> {
     }
     result.snapshot.verify(root)?;
     Ok(result.snapshot)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn snapshot_reverification_bounds_a_source_that_grew_after_validation() {
+        let root = tempfile::TempDir::new().unwrap();
+        let path = root.path().join("source.json");
+        fs::write(&path, b"{}").unwrap();
+        let snapshot = Snapshot {
+            files: BTreeMap::from([("source.json".to_owned(), sha256_hex(b"{}"))]),
+            directories: Vec::new(),
+        };
+        snapshot.verify(root.path()).unwrap();
+        fs::File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_len(16 * 1024 * 1024 + 1)
+            .unwrap();
+        let error = snapshot.verify(root.path()).unwrap_err();
+        assert!(error.to_string().contains("16 MiB byte limit"));
+        assert_eq!(fs::metadata(path).unwrap().len(), 16 * 1024 * 1024 + 1);
+    }
 }
