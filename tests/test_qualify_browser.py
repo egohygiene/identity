@@ -72,6 +72,20 @@ def output(receipt, directory):
 
 
 class BrowserQualificationBoundaryTests(unittest.TestCase):
+    def test_registry_mismatch_observation_preserves_only_safe_digest_identities(self):
+        registry = {"config_digest": "sha256:" + "a" * 64}
+        image = {"id": "sha256:" + "b" * 64, "cmd": ["synthetic-private-marker"],
+                 "repo_digests": ["private.example.invalid/synthetic-private-marker"]}
+        observation = QUALIFY.registry_identity_observation(registry, image)
+        self.assertFalse(observation["config_identity_matches"])
+        self.assertEqual(observation["observed_image_id"], image["id"])
+        self.assertNotIn("synthetic-private-marker", json.dumps(observation))
+        image["id"] = "synthetic-private-marker"
+        self.assertIsNone(QUALIFY.registry_identity_observation(registry, image)["observed_image_id"])
+        profile = {"image": "mcr.microsoft.com/playwright@sha256:" + "c" * 64}
+        with self.assertRaisesRegex(RuntimeError, "config does not match"):
+            QUALIFY.verify_registry_binding(profile, registry, image)
+
     def test_proxy_ca_environment_and_cli_precedence_reach_the_same_secret_boundary(self):
         # Stop at the actual build argument boundary, before a build/browser can
         # run. A selected bundle must use the existing secret transport and its

@@ -226,6 +226,20 @@ def verify_registry_binding(profile: dict[str, object], registry: dict[str, obje
         raise RuntimeError("Docker did not retain the profile's immutable browser repository digest")
 
 
+def registry_identity_observation(registry: dict[str, object], image: dict[str, object]) -> dict[str, object]:
+    """Retain only bounded digest identities before the admission guard can fail.
+
+    Image command/environment/labels and unrelated repository names remain
+    unavailable until the existing exact registry binding has passed.
+    """
+    def digest(value):
+        return value if isinstance(value, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", value) else None
+    expected, observed = digest(registry.get("config_digest")), digest(image.get("id"))
+    return {"expected_config_digest": expected, "observed_image_id": observed,
+            "config_identity_matches": expected is not None and expected == observed,
+            "qualification": "identity-observation-only-not-runtime-qualification"}
+
+
 def evidence_file(relative: str, output: Path) -> Path:
     if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
         raise RuntimeError("Browser artifact paths must be relative evidence paths")
@@ -425,6 +439,7 @@ def main() -> int:
             raise RuntimeError("Browser preparation storage is below its driver budget or cannot be observed; no image was pulled")
         run(["docker", "pull", "--platform", PLATFORM, profile["image"]], timeout=900)
         base_image = inspect(profile["image"])
+        envelope["base_image_identity_observation"] = registry_identity_observation(registry, base_image)
         verify_registry_binding(profile, registry, base_image)
         envelope["base_image"] = base_image
         tag = "identity-browser-qualification:" + uuid.uuid4().hex[:12]

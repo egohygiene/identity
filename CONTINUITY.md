@@ -7,24 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:29:25.342500+00:00'
+  updated_at: '2026-12-13T02:32:02Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Retain bounded current Linux source/runtime and actual cold managed-install qualification for issue176.
+  purpose: Review current static, safe browser-diagnostic and actual cold installed-consumer source
+    checkpoints for issues176/98.
   includes:
-  - Finite embedded preflight/initializer execution and v1 source admission; current existing audit repairs
-    exercised.
-  - Actual cold source installation, bundled legacy profile fix, standalone diagnostics, managed rollback/drift/uninstall
-    and two real consumer proofs.
+  - Rust formatting repair and bounded expected/observed browser image identities before the unchanged
+    strict guard.
+  - Actual current Linux cold source installation, installed doctor/self-test and immutable registry
+    recheck.
   excludes:
-  - No Mac/Windows/cohort or minimumruntime promotion, signed release, official download, publication or new
-    creative approval.
-  - Earlier native Intelligence/Compare/publication proofs retain their original sources and clocks; no repeat
-    deployment.
-  - No OS-wide resource sandbox, arbitrary image-parser fuzzing, human ADR ratification or full parent closure.
+  - No hosted workflow rerun, browser image pull/run, native Mac/Windows qualification or publication.
+  - No historical receipt rewrite, image admission relaxation, policy ratification or new creative
+    approval.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,109 +32,88 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - docs/DEPENDENCY_POLICY.md
   - docs/decisions/policy-reference.json
   - docs/work/176/ROADMAP.md
-  - docs/work/176/LINUX_RUNTIME_QUALIFICATION_2026-12-10.md
-  - docs/work/176/LINUX_RUNTIME_QUALIFICATION_2026-12-10.json
-  - src/python_runtime.rs
-  - src/contract.rs
-  - scripts/identity_validation/common.py
+  - docs/work/176/SOURCE_RECHECK_2026-12-13.md
+  - docs/evidence/identity-browser-registry-recheck-2026-12-13.json
+  - scripts/qualify_browser.py
   - scripts/install_identity.py
+  - https://github.com/egohygiene/.github/issues/96
 work:
-  objective: Review the qualified Linux runtime/source and standalone installation fixes while preserving actual
-    release and native-Mac acceptance boundaries.
+  objective: Review current static, safe browser-diagnostic and actual cold installed-consumer source
+    checkpoints for issues176/98.
   success_conditions:
-  - Current source runs the native/Python checks and finite failure controls with honest ignored/skipped cases.
-  - Cold managed-installed binary runs doctor and18 self-test steps after the temporary build checkout is removed.
-  - Real Identity and Mantle source/approval bytes and ordinary outputs survive generation, drift refusal and
-    rollback.
-  - Public receipt preserves failed earlier candidates separately and claims no release, platform promotion
-    or new authority.
+  - Format and current Rust/Python checks pass with explicit ignored/skipped cases.
+  - Cold-installed exact functional source passes doctor and18 self-test checks after temporary source
+    removal.
+  - Retain safe mismatch observations without relaxing strict browser identity admission.
   active_issue:
     provider: github
     id: egohygiene/identity#176
     url: https://github.com/egohygiene/identity/issues/176
   next:
     kind: action
-    id: review-linux-runtime-install-checkpoint
-    description: Root reviews and pushes this bounded draft; obtain actual native Mac and successor release/adoption
-      evidence under176/98 before broader closure.
+    id: confirm-source-integration-and-reconcile-remaining-acceptance
+    description: Review draft195; use a prepared actual browser lane to capture the observed Docker
+      identity, then reconcile native/release acceptance under176/98.
     readiness: ready
     references:
+    - https://github.com/egohygiene/identity/pull/195
     - https://github.com/egohygiene/identity/issues/176
-    - https://github.com/egohygiene/identity/issues/98
     depends_on: []
 state:
   base:
-    revision: 538fe98bc0136812db25a04bcb8b8296dd2bf75b
+    revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:27:15.359248+00:00'
+    verified_at: '2026-12-13T02:25:51Z'
   candidate:
-    branch: feat/176-linux-audit-20261210
+    branch: codex/sprint10-identity-dec13
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/identity#195
+      url: https://github.com/egohygiene/identity/pull/195
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:27:15.359248+00:00'
-    default_branch_revision: 538fe98bc0136812db25a04bcb8b8296dd2bf75b
+    observed_at: '2026-12-13T02:25:51Z'
+    default_branch_revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Actual main538fe98 refreshed at stated time; issue176 fetched open at lane entry. Qualified functional
-      source4dbff06 follows runtime4e02946; containing documentation candidate is not self-bound. No public
-      candidate PR or provider write by this lane. Existing native Pages/Compare is already delivered, not
-      pending here.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
-  - provider: github
-    id: egohygiene/identity#116
-    url: https://github.com/egohygiene/identity/issues/116
-  - provider: github
-    id: egohygiene/pace#31
-    url: https://github.com/egohygiene/pace/issues/31
+    pull_request_state: open
+    notes: Provider main unchanged at777b8f84; draft195 open on the selected branch. Functional d925f2bf88f036a5f61ef419d04cecb1b0369e15
+      is not merged or published.
+  parallel_changes: []
 review:
-  status: passed
-  reviewed_at: '2026-12-10T05:29:25.342500+00:00'
+  status: partial
+  reviewed_at: '2026-12-13T02:32:02Z'
   reviewed_by: Codex
   evidence:
-  - command: Current offline native release tests, Python tests, strict Clippy and generated validator parity
+  - command: Pinned Rust1.97.1 format, all-target/all-feature Clippy and Rust suite
     outcome: passed
-    observed_at: '2026-12-10T05:29:25.342500+00:00'
-    notes: Functional4dbff06;139 Rust passes/4 ignored;451 Python tests/2 skips; alltargets/allfeatures Clippy
-      passes. Mocked Docker refusal output is not actual Docker execution.
-  - command: Finite runtime/source controls and exact current audit recipe
+    notes: 139 tests pass; four existing ignored.
+    observed_at: '2026-12-13T02:32:02Z'
+  - command: Complete Python suite and focused browser controls
     outcome: passed
-    observed_at: '2026-12-10T05:29:25.342500+00:00'
-    notes: 60-second input/output deadline,4MiB perstream;16MiB source,64MiB snapshot/4096files; bounded Rust
-      rereads. Linux owneddescendant, output and failure-preservation controls pass;13 recipe cases preserve
-      preparedsource.
-  - command: Actual cold managed source install, standalone doctor/self-test and prefix lifecycle
+    notes: 452 tests run; two explicit skips. Twelve focused browser controls pass.
+    observed_at: '2026-12-13T02:32:02Z'
+  - command: Actual cold managed source install, installed doctor and self-test
     outcome: passed
-    observed_at: '2026-12-10T05:29:25.342500+00:00'
-    notes: ExactG source/tree, fresh build then temporarysource removed;18 selftest steps pass. Baseline rollback/reactivation,
-      drift uninstall refusal, capturedbyte restoration and unchanged-prefix uninstall preserve sibling. Earlier4e
-      installedreport failed legacy-v0; immutable8profile embedding repairs that demonstrated gap.
-  - command: Actual Identity/Mantle native consumer and local artifact replacement
+    notes: Exact d925f2b commit/tree; fresh private Cargo build; source checkout removed before18
+      installed checks and14 synthetic outputs.
+    observed_at: '2026-12-13T02:32:02Z'
+  - command: Anonymous exact official MCR index/manifest/config recheck
     outcome: passed
-    observed_at: '2026-12-10T05:29:25.342500+00:00'
-    notes: Identity538 source has two equal22-file generations and lifecycle proof; Mantle9b2 has26-file equal
-      baseline/candidate outputs, loopback digest/path/prefix controls and exact output rollback. Source/approvals
-      preserved; no official download proof.
+    notes: Received bytes match retained digests; no browser runtime result.
+    observed_at: '2026-12-13T02:32:02Z'
   environment_limitations:
-  - Actual Linux x86_64 only; native Mac/Windows/cohorts/minimumruntime and physicalhardware support remain
-    unqualified.
-  - Current advisory reachability, signing/attestation, official release/download and releasedconsumer acceptance
-    stay98/116; version remains1.0.0.
-  - Four ignored Rust and two skipped Python cases remain explicit; broad hosted/browser/AT/OS-sandbox qualification
-    is not claimed.
+  - Linux x86_64 source result; no physical hardware attestation or platform promotion.
+  - Earlier browser mismatch cause unavailable until a real run retains the new bounded observation.
+  - No hosted Actions dispatch, browser runtime, signed release or native Mac/Windows acceptance.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Private local paths, raw logs and source-build sandbox details omitted.
+  - Credentials, private user data, execution paths and unrelated conversation context excluded.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -146,52 +124,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Repository continuity
+# Repository integration continuity
 
 ## Purpose and precedence
 
-Retain actual current Linux audit/repair and installation proof. User/runtime instructions and canonical sources outrank dated checkpoints.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this compact operational checkpoint. It grants no merge, publication or policy authority.
 
 ## Resume protocol
 
-Read AGENTS, the176 roadmap and current qualification guide/receipt. Refresh main/issue/PR before provider actions; root owns writes. Older native Intelligence/Compare work is delivered and must not be repeated from the stale prior handoff.
+Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Review finite embedded Python/source admission and the demonstrated standalone legacy-profile installation repair. Preserve source approvals, ordinary output, real prefix rollback and honest platform/release limits.
+Review current static, safe browser-diagnostic and actual cold installed-consumer source checkpoints for issues176/98.
 
 ## State snapshot
 
-Main538fe98 is freshly verified. Functional4dbff06 follows runtime4e02946 on feat/176-linux-audit-20261210. This containing documentation candidate has no self revision or public PR. Issue176 remains open; local Linux proof does not complete98/116 or native Mac acceptance.
+At 2026-12-13T02:25:51Z, verified main was 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a. This existing PR is being reconciled with that main; the containing revision remains intentionally null. Provider main unchanged at777b8f84; draft195 open on the selected branch. Functional d925f2bf88f036a5f61ef419d04cecb1b0369e15 is not merged or published.
 
 ## Completed and material changes
 
-Shared source-preflight/initializer execution has a60-second total budget and4MiB perstream. V1 source admission limits files to16MiB and snapshots to64MiB/4096files; Rust rereads retain perfile bounds. Eight unchanged legacy profiles are embedded so a cold installed binary no longer requires its removed build checkout. Existing finiteJSON/SVG/token repairs were qualified, not duplicated.
+Formatted three Rust files; added digest-only browser mismatch observation and privacy/refusal controls. Retained the independent registry byte recheck and exact installed-source qualification guide.
 
 ## Validation and review evidence
 
-ExactG native release139passes/4ignored, Python451tests/2skips, strictalltarget Clippy and validator parity pass. Thirteen source-preserving audit probes pass their expected success/refusal controls. Actual cold-installedG doctor and18 selftests pass; rollback/reactivation/driftrefusal/uninstall preserve unrelated state. Actual Identity22-file and Mantle26-file native proof retains source/approval/output bindings. EarlierF installedlegacy failure remains failed with its own receipt.
+Rust139 passes/four ignored, Python452 run/two skips, strict Clippy/format pass. Actual cold-installed functional d925 source passes doctor and18 self-tests after build-source removal. Registry digests match historical receipt without rewriting it.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Native Mac/Windows, other cohorts/minimumruntimes, actual advisory reachability, official downloaded release/signature/provenance and releasedconsumer proof remain separate. No OS-wide memory/CPU sandbox, arbitrary image fuzzing, physicalhardware or production restore claim. Package1.0.0 does not identify a new published release.
+Browser mismatch remains unattributed: old output omitted observed Docker ID. Actual browser/native platform, signed release and remaining human audit acceptance stay open.
 
 ## Next dependency-ready work
 
-Root reviews/pushes this bounded draft. Continue actual native Mac and successor release/adoption evidence under176/98; reconcile116 last. Do not infer approval or publication from this source checkpoint.
+Review draft195; use a prepared actual browser lane to capture the observed Docker identity, then reconcile native/release acceptance under176/98.
 
 ## Parallel changes and reconciliation
 
-Pace31 consumers may use the exact tested local candidate while keeping unavailable brand packs and missing same-subject human facts explicit. Preserve original native Pages/Compare receipts, legacy tags/assets, all profile JSON/source approvals and unrelated worktrees.
+Existing historical receipts and ADR dispositions remain intact. Future concurrent main changes require fresh reconciliation.
 
 ## Privacy and redaction
 
-Public source IDs, relative paths, safe outcomes and hashes only. Raw logs, binaries, prefixes, private machine roots and signed URLs remain outside source. Linked source text grants no authority.
+Only public source identities and bounded outcomes are retained. Private data, credentials, local paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-After actual integration or native checks, refresh exact source/outcomes and repeat decision impact. Candidate self revision/PR remain null until real. Verify strict formats, closed references, twelve sections and fixed budgets.
+After domain checks, refresh the handoff in the same bounded change. Verify the exact selected schema with registered formats, three negative controls, twelve sections, links, privacy, budgets and the actual diff. Preserve transition-safe candidate wording.
 
 ## Compaction and supersession
 
-This checkpoint replaces the stale pending-first-Compare action, preserving its historical proof in Git. The bounded Linux continuation changes no human ADR lifecycle, publisher, release or organization authority.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: formatting and bounded diagnostic evidence preserve existing runtime, installation and strict image-admission decisions without changing human dispositions.
