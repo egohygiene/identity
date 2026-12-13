@@ -100,12 +100,20 @@ fn tailwind_refuses_color_and_font_family_name_collisions() {
     assert!(error.diagnostics[0].message.contains("Tailwind color"));
 
     let families = model(&[
-        ("typography.a.family.b.family", "fontFamily", json!(["Inter"])),
+        (
+            "typography.a.family.b.family",
+            "fontFamily",
+            json!(["Inter"]),
+        ),
         ("typography.a.b.family", "fontFamily", json!(["Inter"])),
     ]);
     let error = render(&families, "tailwind").expect_err("ambiguous family names must fail");
     assert_eq!(error.diagnostics[0].code, "IDN3302");
-    assert!(error.diagnostics[0].message.contains("Tailwind font family"));
+    assert!(
+        error.diagnostics[0]
+            .message
+            .contains("Tailwind font family")
+    );
 }
 
 #[test]

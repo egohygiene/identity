@@ -1,0 +1,23 @@
+{
+  "kind": "read-only browser registry identity recheck",
+  "observed_at": "2026-12-13T01:41:41.281257+00:00",
+  "image": "mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+  "platform": "linux/amd64",
+  "documents_sha256": {
+    "index": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+    "manifest": "sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac",
+    "config": "sha256:fee853fafa59550d162cef52bca02d907694b44ebf6ef9fb075bcc0c65d8dedb"
+  },
+  "selected_manifest_size": 1644,
+  "config_size": 6709,
+  "retained_receipt": "docs/evidence/identity-browser-registry-2026-10-20.json",
+  "matches_retained_receipt": true,
+  "requests": "Anonymous official MCR GET of exact pinned index, selected AMD64 manifest and config; each received byte sequence independently matches its descriptor SHA-256.",
+  "runtime_qualification": "not-run",
+  "hosted_mismatch_cause": "unavailable: the prior failure receipt omitted the observed Docker image identity",
+  "limits": [
+    "Registry identity is not a browser, platform, font or screenshot proof.",
+    "Historical receipt and approved baseline bytes are unchanged.",
+    "New failure receipts record only bounded expected/observed digest identities before the existing guard; admission is unchanged."
+  ]
+}

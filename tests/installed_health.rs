@@ -22,7 +22,11 @@ fn inventory(root: &Path) -> BTreeMap<String, Value> {
             } else {
                 let bytes = fs::read(&path).unwrap();
                 result.insert(
-                    path.strip_prefix(root).unwrap().to_str().unwrap().replace('\\', "/"),
+                    path.strip_prefix(root)
+                        .unwrap()
+                        .to_str()
+                        .unwrap()
+                        .replace('\\', "/"),
                     serde_json::json!({
                         "bytes": bytes.len(),
                         "sha256": format!("{:x}", Sha256::digest(&bytes)),
@@ -45,7 +49,11 @@ fn doctor_identifies_the_actual_binary_and_missing_runtime_without_private_paths
         .args(["doctor", "--format", "json"])
         .output()
         .unwrap();
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     let report: Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(report["schema"], "identity.doctor/v1");
     assert_eq!(report["python"]["ready"], true);
@@ -72,7 +80,9 @@ fn doctor_identifies_the_actual_binary_and_missing_runtime_without_private_paths
         let stderr = String::from_utf8_lossy(&failure.stderr);
         assert!(stderr.contains("Python 3.11"));
         assert!(!stderr.contains(temporary.path().to_str().unwrap()));
-        assert!(!String::from_utf8_lossy(&failure.stdout).contains(temporary.path().to_str().unwrap()));
+        assert!(
+            !String::from_utf8_lossy(&failure.stdout).contains(temporary.path().to_str().unwrap())
+        );
     }
     assert!(!temporary.path().join("must-not-exist").exists());
     assert_eq!(fs::read_dir(temporary.path()).unwrap().count(), 0);
@@ -82,9 +92,21 @@ fn doctor_identifies_the_actual_binary_and_missing_runtime_without_private_paths
 fn installed_self_test_preserves_canonical_fixture_and_refuses_existing_destination() {
     let temporary = TempDir::new().unwrap();
     // Consumer Python files and PYTHONPATH must never become executable code.
-    fs::write(temporary.path().join("json.py"), "raise RuntimeError('untrusted consumer code')\n").unwrap();
-    fs::write(temporary.path().join("sitecustomize.py"), "raise RuntimeError('untrusted consumer code')\n").unwrap();
-    fs::write(temporary.path().join("notes.txt"), "keep unrelated caller bytes").unwrap();
+    fs::write(
+        temporary.path().join("json.py"),
+        "raise RuntimeError('untrusted consumer code')\n",
+    )
+    .unwrap();
+    fs::write(
+        temporary.path().join("sitecustomize.py"),
+        "raise RuntimeError('untrusted consumer code')\n",
+    )
+    .unwrap();
+    fs::write(
+        temporary.path().join("notes.txt"),
+        "keep unrelated caller bytes",
+    )
+    .unwrap();
     let output_root = temporary.path().join("private pilot");
     let output = Command::new(env!("CARGO_BIN_EXE_identity"))
         .current_dir(temporary.path())
@@ -94,7 +116,11 @@ fn installed_self_test_preserves_canonical_fixture_and_refuses_existing_destinat
         .arg(&output_root)
         .output()
         .unwrap();
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     assert!(String::from_utf8_lossy(&output.stdout).contains("self-test PASSED"));
     let bytes = fs::read(output_root.join("self-test-report.json")).unwrap();
     let report: Value = serde_json::from_slice(&bytes).unwrap();
@@ -104,30 +130,55 @@ fn installed_self_test_preserves_canonical_fixture_and_refuses_existing_destinat
     assert_eq!(report["buildRequested"], false);
     assert_eq!(report["initialization"]["status"], "incomplete");
     assert_eq!(report["initialization"]["inventedApprovals"], false);
-    assert_eq!(report["preservation"]["canonicalSourceAndApprovalsUnchanged"], true);
+    assert_eq!(
+        report["preservation"]["canonicalSourceAndApprovalsUnchanged"],
+        true
+    );
     assert_eq!(report["preservation"]["unrelatedFilesUnchanged"], true);
-    let canonical = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/fixtures/v1/valid/minimal/.identity");
+    let canonical =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v1/valid/minimal/.identity");
     let expected = serde_json::to_value(inventory(&canonical)).unwrap();
     assert_eq!(report["fixture"]["files"], expected);
-    assert_eq!(serde_json::to_value(inventory(&output_root.join("synthetic-v1/.identity"))).unwrap(), expected);
-    assert!(report["steps"].as_array().unwrap().iter().all(|step| step["status"] == "passed"));
-    let recovery = report["steps"].as_array().unwrap().iter()
-        .find(|step| step["name"] == "v1-no-op-recovery-without-python").unwrap();
+    assert_eq!(
+        serde_json::to_value(inventory(&output_root.join("synthetic-v1/.identity"))).unwrap(),
+        expected
+    );
+    assert!(
+        report["steps"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|step| step["status"] == "passed")
+    );
+    let recovery = report["steps"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|step| step["name"] == "v1-no-op-recovery-without-python")
+        .unwrap();
     assert_eq!(recovery["pythonDeliberatelyUnavailable"], true);
     assert!(!String::from_utf8_lossy(&bytes).contains(temporary.path().to_str().unwrap()));
-    assert_eq!(fs::read_to_string(temporary.path().join("notes.txt")).unwrap(), "keep unrelated caller bytes");
+    assert_eq!(
+        fs::read_to_string(temporary.path().join("notes.txt")).unwrap(),
+        "keep unrelated caller bytes"
+    );
     assert!(!temporary.path().join(".identity").exists());
     assert!(!temporary.path().join("assets").exists());
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        assert_eq!(fs::metadata(&output_root).unwrap().permissions().mode() & 0o777, 0o700);
+        assert_eq!(
+            fs::metadata(&output_root).unwrap().permissions().mode() & 0o777,
+            0o700
+        );
     }
     let before = inventory(&output_root);
     let again = Command::new(env!("CARGO_BIN_EXE_identity"))
-        .arg("self-test").arg("--output-directory").arg(&output_root)
-        .output().unwrap();
+        .arg("self-test")
+        .arg("--output-directory")
+        .arg(&output_root)
+        .output()
+        .unwrap();
     assert!(!again.status.success());
     assert_eq!(inventory(&output_root), before);
 }
