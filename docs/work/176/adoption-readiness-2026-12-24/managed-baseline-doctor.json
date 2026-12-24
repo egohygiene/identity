@@ -1,0 +1,27 @@
+{
+  "binarySha256": "018c53bd2875590919faf71566b990f05328a3a5cb7cf005e4c09439ba388061",
+  "buildRequested": false,
+  "compiledBinaryArchitecture": "x86_64",
+  "compiledBinaryOperatingSystem": "linux",
+  "networkRequested": false,
+  "packageVersion": "1.0.0",
+  "physicalHardwareAttested": false,
+  "python": {
+    "implementation": "CPython",
+    "kernelMachine": "x86_64",
+    "kernelRelease": "6.18.64",
+    "minimumVersion": "3.11",
+    "operatingSystem": "Linux",
+    "pythonPointerBits": 64,
+    "ready": true,
+    "status": "available",
+    "version": [
+      3,
+      12,
+      14
+    ]
+  },
+  "pythonSelection": "platform default",
+  "schema": "identity.doctor/v1",
+  "supportedPlatformClaim": false
+}

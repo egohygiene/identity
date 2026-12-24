@@ -1,0 +1,41 @@
+{
+  "schema": "identity.dated-managed-source-lifecycle/v1",
+  "observedAt": "2026-12-24T21:08:24.746696+00:00",
+  "candidateRevision": "721b638a6da31fed72ba2a1aaa37e9f412585db1",
+  "candidateBinarySha256": "6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731",
+  "baselineRevision": "777b8f84ef94c6635cb78f5f3d7348cebdba1f9a",
+  "baselineManagedBinarySha256": "018c53bd2875590919faf71566b990f05328a3a5cb7cf005e4c09439ba388061",
+  "sourceReplacement": "Actual cold candidate install, actual cold prior-main install into same owned prefix, explicit retained-candidate reactivation; each doctor passed.",
+  "candidateReactivationSha256": "6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731",
+  "checks": [
+    {
+      "operation": "doctor",
+      "case": "edited-owned-binary-refused",
+      "exitCode": 1
+    },
+    {
+      "operation": "uninstall",
+      "case": "edited-owned-binary-refused",
+      "exitCode": 1
+    },
+    {
+      "operation": "doctor",
+      "case": "exact-captured-restoration",
+      "exitCode": 0
+    },
+    {
+      "operation": "uninstall",
+      "case": "clean-owned-prefix",
+      "exitCode": 0
+    }
+  ],
+  "ownedPrefixRemoved": true,
+  "unmanagedSiblingsPreserved": true,
+  "retainedQualifiedBinarySha256": "6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731",
+  "limits": [
+    "Native Linux amd64 only; not a semantic-version or published-release upgrade.",
+    "Both source candidates report package version 1.0.0; source/binary identities distinguish them.",
+    "Controlled edited bytes were created and restored only in the task-owned temporary prefix.",
+    "No global installation, shell configuration, real consumer source or publication was changed."
+  ]
+}

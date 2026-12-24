@@ -6,14 +6,16 @@ Both sit under the repository's existing ignored cache directory.
 The installer owns only the `pilot` leaf; compiler state and test results
 are separate siblings.
 
-Functional source: **fadfdf9436e39dd9d59222784bbafe39bd791837**. Git tree: **5dc82b015729ee7a954746749b6236d82d0a7ec4**.
+Functional source: **721b638a6da31fed72ba2a1aaa37e9f412585db1**. Git tree: **b0b9412d083df496d8981c363e8d4e456c63f9eb**.
 These commands name an existing source snapshot from a later documentation
 commit. The pinned snapshot contains earlier documentation; this page supplies
 the current trial commands. The package still reports version `1.0.0`; use the source and executable
 hashes to distinguish it from the historical release.
 
-**New builds/tests are NOT RUN:** the cloud executor failed startup. This is
-a disposable source trial, not an official macOS binary or platform qualification.
+The [current Linux rehearsal](../work/176/ADOPTION_READINESS_2026-12-24.md)
+passes source installation, installed self-test and five real consumer
+lifecycles at this pin. **Native Mac execution remains NOT RUN.** This is a
+disposable source trial, not an official macOS binary or platform qualification.
 
 ## Prerequisites
 
@@ -58,14 +60,14 @@ Run this from the directory where you want the new checkout. The clone name
 must be new; choose another name if you already have it.
 
 ```sh
-git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-fadfdf94 &&
-cd identity-mac-pilot-fadfdf94 &&
-git checkout --detach fadfdf9436e39dd9d59222784bbafe39bd791837 &&
+git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-721b638 &&
+cd identity-mac-pilot-721b638 &&
+git checkout --detach 721b638a6da31fed72ba2a1aaa37e9f412585db1 &&
 export IDENTITY_INSTALL_PREFIX="$("$IDENTITY_PYTHON" -I -c 'import os; from pathlib import Path; path=Path(os.environ.get("IDENTITY_INSTALL_PREFIX") or ".cache/identity/pilot").expanduser(); print(path.parent.resolve(strict=False) / path.name)')" &&
 "$IDENTITY_PYTHON" -I scripts/install_identity.py source \
   --repository-root . \
-  --source-commit fadfdf9436e39dd9d59222784bbafe39bd791837 \
-  --source-tree 5dc82b015729ee7a954746749b6236d82d0a7ec4 \
+  --source-commit 721b638a6da31fed72ba2a1aaa37e9f412585db1 \
+  --source-tree b0b9412d083df496d8981c363e8d4e456c63f9eb \
   --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 

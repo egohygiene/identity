@@ -5,9 +5,9 @@
     {
       "destination": "src/cli.rs",
       "baseline_sha256": "af7594d834fae7c9f618bff2b06c08744ae12f598cade665e716b3c5191dd8dd",
-      "current_sha256": "4ffa8c27cdfb6fd8e5a4062feac4ca614dceedd020ffc069591e945b4bedd1d7",
-      "issue": "https://github.com/egohygiene/identity/issues/133",
-      "reason": "Preserve the v0 and v1 commands introduced in #17 while adding explicit v1 interruption inspection and recovery in #77 with the same independently supplied repository/output scope. In #133, add and dispatch explicit v1-init candidate preparation through trusted embedded scripts; preserve all existing v0/v1 command implementations and original extraction provenance."
+      "current_sha256": "c43bdb4a5941034ef92c4d8fc150a56d96614a7c9481f078d45d9fe4237a47f3",
+      "issue": "https://github.com/egohygiene/identity/issues/176",
+      "reason": "Preserve the v0 and v1 commands introduced in #17 while adding explicit v1 interruption inspection and recovery in #77 with the same independently supplied repository/output scope. In #133, add and dispatch explicit v1-init candidate preparation through trusted embedded scripts. Under #176, commit 660aae7 adds installed doctor/self-test and clarifies legacy v0 versus v1 help. The December 24 reconciliation records those existing current-main bytes; it does not rewrite the original extraction digest or change CLI behavior."
     },
     {
       "destination": "src/commands.rs",
@@ -17,11 +17,18 @@
       "reason": "Preserve #17 consumer/renderer integration and #73 independent output-root authority while exposing read-only inspection and explicit validated rollback in #77. Reject lossy or nonportable CLI output-root spellings before recovery authority is granted. In #101, build the v1 request through the consumer pipeline so explicitly public source SVG masters join the actual selected renderer targets."
     },
     {
+      "destination": "src/contract.rs",
+      "baseline_sha256": "7e18331543b0a8d2820ebb0889f50d566840880ea37dc8bbb03b69c1b2882a96",
+      "current_sha256": "37a3d37cf2f98f8d6c884af099a6c2b2b0612797d1bb2d997ca04e9308ffe3ac",
+      "issue": "https://github.com/egohygiene/identity/issues/176",
+      "reason": "Under #176, commit 4dbff06 replaces build-checkout-dependent legacy profile reads with the eight unchanged compiler-owned embedded profiles so cold-installed and copied binaries remain usable after build-source cleanup. Its profile identity/inventory regression control remains present. The December 24 reconciliation records the existing current-main implementation while preserving the original extraction manifest, profile bytes and v0 source contract."
+    },
+    {
       "destination": "src/lib.rs",
       "baseline_sha256": "696dfac6faa771c3068c38d45893f19b0ea6e6f9301be0e627a1aff4c9f3eb11",
-      "current_sha256": "86015d23e9a0abb63e7ce9aa251783a29bcf91a134828af7df9ef343a8e4f3e9",
-      "issue": "https://github.com/egohygiene/identity/issues/133",
-      "reason": "Preserve the original Empathy extraction digest, v0 command dispatch and #17 consumer exports while dispatching the explicit v1 inspection/recovery commands from #77. In #133, add and dispatch explicit v1-init candidate preparation through trusted embedded scripts; preserve all existing v0/v1 command implementations and original extraction provenance."
+      "current_sha256": "a9d2957287b0c8197bc300120dbf8aa745ced0c5a9de7e58a3fb08f99ed77d20",
+      "issue": "https://github.com/egohygiene/identity/issues/176",
+      "reason": "Preserve the original Empathy extraction digest, v0 command dispatch and #17 consumer exports while dispatching the explicit v1 inspection/recovery commands from #77. In #133, add and dispatch explicit v1-init candidate preparation through trusted embedded scripts. Under #176, commit 660aae7 wires the installed health commands and shared trusted Python runtime module. The December 24 reconciliation records those existing current-main bytes without changing dispatch or original extraction provenance."
     }
   ]
 }

@@ -26,6 +26,19 @@ embedded. The first failed installed report and later final candidate keep their
 own subjects. Full Mac/cohort/release/advisory and released-consumer acceptance
 remains in the existing owners below; this continuation closes no parent.
 
+## Current adoption and dependency continuation — December 24, 2026
+
+[Current readiness](ADOPTION_READINESS_2026-12-24.md) binds repaired source721b638,
+the exact three lockfiles, a fresh managed installation, five current-main real
+consumer lifecycles and source replacement/rollback/uninstall. The current
+advisory review removes 34 reported advisory IDs across eight affected locked
+package versions; all 210 repaired version queries return no matches at the
+recorded time. The [source quickstart](../../consumers/SOURCE_QUICKSTART.md)
+replaces the stale blanket NOT RUN installation claim with bounded Linux proof.
+Native Mac, browser image, successor release/download and actual released/live
+consumer acceptance remain #98 gates. One initially observed, unreproduced local
+uploader-observer flake remains for reconciliation. No parent closes here.
+
 ## One home for every finding
 
 | Findings | Single owner/home | Bounded exit |

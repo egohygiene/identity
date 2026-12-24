@@ -1,0 +1,3559 @@
+{
+  "schema": "identity.dated-advisory-review/v1",
+  "baseRevision": "80521234d344c39234a673dd766b138d1d7cbc3b",
+  "implementationRevision": "721b638a6da31fed72ba2a1aaa37e9f412585db1",
+  "method": "Exact public registry versions from the committed Cargo and both pnpm locks submitted to the official OSV querybatch endpoint; provider evaluates affected ranges. Ordered queries and complete matching result arrays retained.",
+  "endpoint": "https://api.osv.dev/v1/querybatch",
+  "lockfiles": [
+    {
+      "path": "Cargo.lock",
+      "beforeSha256": "7fdbc3cc28d1da2b1299fdcca6a2b5e8c055522261f0d84ff71e01233e830450",
+      "candidateSha256": "e7313f33108e2cce836ea1507ed923e88d8537b7b7533db2e4bc791f2cc79191"
+    },
+    {
+      "path": "renderer/pnpm-lock.yaml",
+      "beforeSha256": "b6010634af1f120a51a0ce242dc743f5691a4557feed4dc647dfbcdd69782489",
+      "candidateSha256": "66b781be976c958507ac4b11d7c1997ea71ab382d9f042f4d1367c9f15ed9c46"
+    },
+    {
+      "path": "experience/pnpm-lock.yaml",
+      "beforeSha256": "81e98023c9dc835223d0044050b94cd1b7f0ea617d4abd06f8866d37516931dc",
+      "candidateSha256": "81e98023c9dc835223d0044050b94cd1b7f0ea617d4abd06f8866d37516931dc"
+    }
+  ],
+  "baseline": {
+    "observedAt": "2026-12-24T21:03:14.297221+00:00",
+    "queries": [
+      {
+        "package": {
+          "name": "adler2",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.0.1"
+      },
+      {
+        "package": {
+          "name": "anstream",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "package": {
+          "name": "anstyle",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.14"
+      },
+      {
+        "package": {
+          "name": "anstyle-parse",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "package": {
+          "name": "anstyle-query",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.5"
+      },
+      {
+        "package": {
+          "name": "anstyle-wincon",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.0.11"
+      },
+      {
+        "package": {
+          "name": "anyhow",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.104"
+      },
+      {
+        "package": {
+          "name": "arrayref",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.9"
+      },
+      {
+        "package": {
+          "name": "arrayvec",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.8"
+      },
+      {
+        "package": {
+          "name": "autocfg",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.5.1"
+      },
+      {
+        "package": {
+          "name": "bitflags",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.13.1"
+      },
+      {
+        "package": {
+          "name": "block-buffer",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.4"
+      },
+      {
+        "package": {
+          "name": "bytemuck",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.25.2"
+      },
+      {
+        "package": {
+          "name": "cfg-if",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.4"
+      },
+      {
+        "package": {
+          "name": "clap",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.6"
+      },
+      {
+        "package": {
+          "name": "clap_builder",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.6"
+      },
+      {
+        "package": {
+          "name": "clap_derive",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.4"
+      },
+      {
+        "package": {
+          "name": "clap_lex",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.0"
+      },
+      {
+        "package": {
+          "name": "colorchoice",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.5"
+      },
+      {
+        "package": {
+          "name": "cpufeatures",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.17"
+      },
+      {
+        "package": {
+          "name": "crc32fast",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.5.0"
+      },
+      {
+        "package": {
+          "name": "crypto-common",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.1.7"
+      },
+      {
+        "package": {
+          "name": "data-url",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.2"
+      },
+      {
+        "package": {
+          "name": "digest",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.7"
+      },
+      {
+        "package": {
+          "name": "equivalent",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.2"
+      },
+      {
+        "package": {
+          "name": "errno",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.14"
+      },
+      {
+        "package": {
+          "name": "euclid",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.22.14"
+      },
+      {
+        "package": {
+          "name": "fastrand",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.5.0"
+      },
+      {
+        "package": {
+          "name": "fdeflate",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.7"
+      },
+      {
+        "package": {
+          "name": "flate2",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.9"
+      },
+      {
+        "package": {
+          "name": "float-cmp",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.0"
+      },
+      {
+        "package": {
+          "name": "generic-array",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.14.7"
+      },
+      {
+        "package": {
+          "name": "getrandom",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.3"
+      },
+      {
+        "package": {
+          "name": "hashbrown",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.17.1"
+      },
+      {
+        "package": {
+          "name": "heck",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.5.0"
+      },
+      {
+        "package": {
+          "name": "imagesize",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.15.0"
+      },
+      {
+        "package": {
+          "name": "indexmap",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.14.0"
+      },
+      {
+        "package": {
+          "name": "is_terminal_polyfill",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.70.2"
+      },
+      {
+        "package": {
+          "name": "itoa",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.18"
+      },
+      {
+        "package": {
+          "name": "kurbo",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.13.1"
+      },
+      {
+        "package": {
+          "name": "libc",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.189"
+      },
+      {
+        "package": {
+          "name": "linux-raw-sys",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.1"
+      },
+      {
+        "package": {
+          "name": "log",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.34"
+      },
+      {
+        "package": {
+          "name": "memchr",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.8.3"
+      },
+      {
+        "package": {
+          "name": "miniz_oxide",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.8.9"
+      },
+      {
+        "package": {
+          "name": "num-traits",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.19"
+      },
+      {
+        "package": {
+          "name": "once_cell",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.21.4"
+      },
+      {
+        "package": {
+          "name": "once_cell_polyfill",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.70.2"
+      },
+      {
+        "package": {
+          "name": "pico-args",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.5.0"
+      },
+      {
+        "package": {
+          "name": "png",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.18.1"
+      },
+      {
+        "package": {
+          "name": "polycool",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.0"
+      },
+      {
+        "package": {
+          "name": "proc-macro2",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.107"
+      },
+      {
+        "package": {
+          "name": "quote",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.47"
+      },
+      {
+        "package": {
+          "name": "r-efi",
+          "ecosystem": "crates.io"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "resvg",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.48.1"
+      },
+      {
+        "package": {
+          "name": "rgb",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.8.53"
+      },
+      {
+        "package": {
+          "name": "roxmltree",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.21.1"
+      },
+      {
+        "package": {
+          "name": "rustix",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.4"
+      },
+      {
+        "package": {
+          "name": "serde",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_core",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_derive",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_json",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.151"
+      },
+      {
+        "package": {
+          "name": "serde_spanned",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.1"
+      },
+      {
+        "package": {
+          "name": "sha2",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.9"
+      },
+      {
+        "package": {
+          "name": "simd-adler32",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.10"
+      },
+      {
+        "package": {
+          "name": "simplecss",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "package": {
+          "name": "siphasher",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.3"
+      },
+      {
+        "package": {
+          "name": "smallvec",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.15.2"
+      },
+      {
+        "package": {
+          "name": "strict-num",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.1.1"
+      },
+      {
+        "package": {
+          "name": "strsim",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.11.1"
+      },
+      {
+        "package": {
+          "name": "svgtypes",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.16.1"
+      },
+      {
+        "package": {
+          "name": "syn",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.0.3"
+      },
+      {
+        "package": {
+          "name": "tempfile",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.27.0"
+      },
+      {
+        "package": {
+          "name": "tiny-skia",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.0"
+      },
+      {
+        "package": {
+          "name": "tiny-skia-path",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.0"
+      },
+      {
+        "package": {
+          "name": "toml",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.12+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_datetime",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.5+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_parser",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.3+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_writer",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.2+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "typenum",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.20.1"
+      },
+      {
+        "package": {
+          "name": "unicode-ident",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.24"
+      },
+      {
+        "package": {
+          "name": "usvg",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.48.1"
+      },
+      {
+        "package": {
+          "name": "utf8parse",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "package": {
+          "name": "version_check",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.5"
+      },
+      {
+        "package": {
+          "name": "windows-link",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.1"
+      },
+      {
+        "package": {
+          "name": "windows-sys",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.61.2"
+      },
+      {
+        "package": {
+          "name": "winnow",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.15"
+      },
+      {
+        "package": {
+          "name": "winnow",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.4"
+      },
+      {
+        "package": {
+          "name": "zmij",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.23"
+      },
+      {
+        "package": {
+          "name": "@asamuzakjp/css-color",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.7"
+      },
+      {
+        "package": {
+          "name": "@asamuzakjp/dom-selector",
+          "ecosystem": "npm"
+        },
+        "version": "8.3.2"
+      },
+      {
+        "package": {
+          "name": "@bramus/specificity",
+          "ecosystem": "npm"
+        },
+        "version": "2.4.2"
+      },
+      {
+        "package": {
+          "name": "@csstools/color-helpers",
+          "ecosystem": "npm"
+        },
+        "version": "6.1.1"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-calc",
+          "ecosystem": "npm"
+        },
+        "version": "3.3.0"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-color-parser",
+          "ecosystem": "npm"
+        },
+        "version": "4.2.1"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-parser-algorithms",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.0"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-syntax-patches-for-csstree",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.9"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-tokenizer",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.0"
+      },
+      {
+        "package": {
+          "name": "@exodus/bytes",
+          "ecosystem": "npm"
+        },
+        "version": "1.15.1"
+      },
+      {
+        "package": {
+          "name": "@jridgewell/sourcemap-codec",
+          "ecosystem": "npm"
+        },
+        "version": "1.5.5"
+      },
+      {
+        "package": {
+          "name": "@oxc-project/types",
+          "ecosystem": "npm"
+        },
+        "version": "0.147.0"
+      },
+      {
+        "package": {
+          "name": "@playwright/test",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-android-arm-eabi",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-android-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-darwin-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-darwin-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-freebsd-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm-gnueabihf",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-ppc64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-s390x-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-x64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-x64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-openharmony-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-win32-arm64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-win32-x64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@rolldown/pluginutils",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "package": {
+          "name": "@standard-schema/spec",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.0"
+      },
+      {
+        "package": {
+          "name": "@types/chai",
+          "ecosystem": "npm"
+        },
+        "version": "5.2.3"
+      },
+      {
+        "package": {
+          "name": "@types/deep-eql",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.2"
+      },
+      {
+        "package": {
+          "name": "@types/estree",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.9"
+      },
+      {
+        "package": {
+          "name": "@vitest/expect",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/mocker",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/pretty-format",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/runner",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/snapshot",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/spy",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "@vitest/utils",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "assertion-error",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.1"
+      },
+      {
+        "package": {
+          "name": "axe-core",
+          "ecosystem": "npm"
+        },
+        "version": "4.11.0"
+      },
+      {
+        "package": {
+          "name": "bidi-js",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.3"
+      },
+      {
+        "package": {
+          "name": "chai",
+          "ecosystem": "npm"
+        },
+        "version": "6.2.2"
+      },
+      {
+        "package": {
+          "name": "convert-source-map",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0"
+      },
+      {
+        "package": {
+          "name": "css-tree",
+          "ecosystem": "npm"
+        },
+        "version": "3.2.1"
+      },
+      {
+        "package": {
+          "name": "data-urls",
+          "ecosystem": "npm"
+        },
+        "version": "7.0.0"
+      },
+      {
+        "package": {
+          "name": "decimal.js",
+          "ecosystem": "npm"
+        },
+        "version": "10.6.0"
+      },
+      {
+        "package": {
+          "name": "detect-libc",
+          "ecosystem": "npm"
+        },
+        "version": "2.1.2"
+      },
+      {
+        "package": {
+          "name": "entities",
+          "ecosystem": "npm"
+        },
+        "version": "8.0.0"
+      },
+      {
+        "package": {
+          "name": "es-module-lexer",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.2"
+      },
+      {
+        "package": {
+          "name": "estree-walker",
+          "ecosystem": "npm"
+        },
+        "version": "3.0.3"
+      },
+      {
+        "package": {
+          "name": "expect-type",
+          "ecosystem": "npm"
+        },
+        "version": "1.4.0"
+      },
+      {
+        "package": {
+          "name": "fdir",
+          "ecosystem": "npm"
+        },
+        "version": "6.5.0"
+      },
+      {
+        "package": {
+          "name": "fsevents",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.2"
+      },
+      {
+        "package": {
+          "name": "fsevents",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.3"
+      },
+      {
+        "package": {
+          "name": "html-encoding-sniffer",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "is-potential-custom-element-name",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "package": {
+          "name": "jsdom",
+          "ecosystem": "npm"
+        },
+        "version": "30.0.1"
+      },
+      {
+        "package": {
+          "name": "lightningcss-android-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-darwin-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-darwin-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-freebsd-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm-gnueabihf",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-x64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-x64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-win32-arm64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-win32-x64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lru-cache",
+          "ecosystem": "npm"
+        },
+        "version": "11.5.2"
+      },
+      {
+        "package": {
+          "name": "magic-string",
+          "ecosystem": "npm"
+        },
+        "version": "0.30.21"
+      },
+      {
+        "package": {
+          "name": "mdn-data",
+          "ecosystem": "npm"
+        },
+        "version": "2.27.1"
+      },
+      {
+        "package": {
+          "name": "nanoid",
+          "ecosystem": "npm"
+        },
+        "version": "3.3.18"
+      },
+      {
+        "package": {
+          "name": "obug",
+          "ecosystem": "npm"
+        },
+        "version": "2.1.4"
+      },
+      {
+        "package": {
+          "name": "parse5",
+          "ecosystem": "npm"
+        },
+        "version": "8.0.1"
+      },
+      {
+        "package": {
+          "name": "pathe",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.3"
+      },
+      {
+        "package": {
+          "name": "picocolors",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.1"
+      },
+      {
+        "package": {
+          "name": "picomatch",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.7"
+      },
+      {
+        "package": {
+          "name": "playwright-core",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "playwright",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "postcss",
+          "ecosystem": "npm"
+        },
+        "version": "8.5.26"
+      },
+      {
+        "package": {
+          "name": "punycode",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.1"
+      },
+      {
+        "package": {
+          "name": "react-dom",
+          "ecosystem": "npm"
+        },
+        "version": "19.2.8"
+      },
+      {
+        "package": {
+          "name": "react",
+          "ecosystem": "npm"
+        },
+        "version": "19.2.8"
+      },
+      {
+        "package": {
+          "name": "require-from-string",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.2"
+      },
+      {
+        "package": {
+          "name": "rolldown",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "saxes",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "scheduler",
+          "ecosystem": "npm"
+        },
+        "version": "0.27.0"
+      },
+      {
+        "package": {
+          "name": "siginfo",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0"
+      },
+      {
+        "package": {
+          "name": "source-map-js",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.1"
+      },
+      {
+        "package": {
+          "name": "stackback",
+          "ecosystem": "npm"
+        },
+        "version": "0.0.2"
+      },
+      {
+        "package": {
+          "name": "std-env",
+          "ecosystem": "npm"
+        },
+        "version": "4.2.0"
+      },
+      {
+        "package": {
+          "name": "symbol-tree",
+          "ecosystem": "npm"
+        },
+        "version": "3.2.4"
+      },
+      {
+        "package": {
+          "name": "tinybench",
+          "ecosystem": "npm"
+        },
+        "version": "2.9.0"
+      },
+      {
+        "package": {
+          "name": "tinyexec",
+          "ecosystem": "npm"
+        },
+        "version": "1.3.0"
+      },
+      {
+        "package": {
+          "name": "tinyglobby",
+          "ecosystem": "npm"
+        },
+        "version": "0.2.17"
+      },
+      {
+        "package": {
+          "name": "tinyrainbow",
+          "ecosystem": "npm"
+        },
+        "version": "3.1.1"
+      },
+      {
+        "package": {
+          "name": "tldts-core",
+          "ecosystem": "npm"
+        },
+        "version": "7.4.11"
+      },
+      {
+        "package": {
+          "name": "tldts",
+          "ecosystem": "npm"
+        },
+        "version": "7.4.11"
+      },
+      {
+        "package": {
+          "name": "tough-cookie",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.2"
+      },
+      {
+        "package": {
+          "name": "tr46",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "undici",
+          "ecosystem": "npm"
+        },
+        "version": "8.10.0"
+      },
+      {
+        "package": {
+          "name": "vite",
+          "ecosystem": "npm"
+        },
+        "version": "8.2.0"
+      },
+      {
+        "package": {
+          "name": "vitest",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.10"
+      },
+      {
+        "package": {
+          "name": "w3c-xmlserializer",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "webidl-conversions",
+          "ecosystem": "npm"
+        },
+        "version": "8.0.1"
+      },
+      {
+        "package": {
+          "name": "whatwg-mimetype",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "whatwg-url",
+          "ecosystem": "npm"
+        },
+        "version": "16.0.1"
+      },
+      {
+        "package": {
+          "name": "whatwg-url",
+          "ecosystem": "npm"
+        },
+        "version": "17.1.0"
+      },
+      {
+        "package": {
+          "name": "why-is-node-running",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.0"
+      },
+      {
+        "package": {
+          "name": "xml-name-validator",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "xmlchars",
+          "ecosystem": "npm"
+        },
+        "version": "2.2.0"
+      }
+    ],
+    "response": {
+      "results": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "RUSTSEC-2026-0486",
+              "modified": "2026-11-11T08:45:02.466292Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "RUSTSEC-2026-0649",
+              "modified": "2026-12-07T09:15:02.493995Z"
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "modified": "2026-12-07T09:45:02.269115Z"
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "modified": "2026-12-08T08:30:07.106567Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "GHSA-82fw-gwwq-j7x9",
+              "modified": "2026-09-08T21:00:07.248611Z"
+            },
+            {
+              "id": "GHSA-qxg6-89mg-rqv8",
+              "modified": "2026-10-21T20:01:39.911013Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "GHSA-wp8c-jm64-5g84",
+              "modified": "2026-12-21T19:45:04.049113Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "GHSA-68fv-2mgg-jv7q",
+              "modified": "2026-10-05T23:45:07.974936Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "vulns": [
+            {
+              "id": "GHSA-2gqq-gqf2-x968",
+              "modified": "2026-09-29T18:28:11.302166Z"
+            },
+            {
+              "id": "GHSA-2jfj-6hjv-fm6j",
+              "modified": "2026-09-29T18:30:41.174435Z"
+            },
+            {
+              "id": "GHSA-2m5v-pch6-74hx",
+              "modified": "2026-10-27T19:15:22.407771Z"
+            },
+            {
+              "id": "GHSA-3wwx-pv8p-q78v",
+              "modified": "2026-09-28T22:00:08.266327Z"
+            },
+            {
+              "id": "GHSA-3xpg-4rpp-hhhm",
+              "modified": "2026-09-29T18:30:41.143057Z"
+            },
+            {
+              "id": "GHSA-4qv8-2p9j-2685",
+              "modified": "2026-10-23T22:30:04.104974Z"
+            },
+            {
+              "id": "GHSA-4w7w-5xrc-9h26",
+              "modified": "2026-10-27T19:15:22.403656Z"
+            },
+            {
+              "id": "GHSA-55wc-3pg8-jfw6",
+              "modified": "2026-10-27T19:15:22.392692Z"
+            },
+            {
+              "id": "GHSA-8436-99hf-9mmv",
+              "modified": "2026-09-29T18:28:12.530229Z"
+            },
+            {
+              "id": "GHSA-9fm3-97px-rjf6",
+              "modified": "2026-10-27T19:15:22.400702Z"
+            },
+            {
+              "id": "GHSA-f72v-6w45-q472",
+              "modified": "2026-10-23T22:30:04.094314Z"
+            },
+            {
+              "id": "GHSA-pmjh-fq2x-6v4x",
+              "modified": "2026-09-29T18:30:41.164240Z"
+            },
+            {
+              "id": "GHSA-qrxm-fqhp-jwvm",
+              "modified": "2026-10-27T19:15:22.403573Z"
+            },
+            {
+              "id": "GHSA-r53p-7pc4-xj5r",
+              "modified": "2026-09-29T18:30:41.154532Z"
+            },
+            {
+              "id": "GHSA-rfgv-xxqx-mfg5",
+              "modified": "2026-09-29T18:30:41.167602Z"
+            },
+            {
+              "id": "GHSA-rx4f-c7p8-82vq",
+              "modified": "2026-09-29T18:15:04.711653Z"
+            },
+            {
+              "id": "GHSA-vp8m-p9jh-q5pm",
+              "modified": "2026-09-29T18:28:14.852486Z"
+            },
+            {
+              "id": "GHSA-w293-vg96-wgc3",
+              "modified": "2026-09-29T18:28:14.915098Z"
+            },
+            {
+              "id": "GHSA-xjj6-f33q-929c",
+              "modified": "2026-10-23T22:30:05.007687Z"
+            }
+          ]
+        },
+        {
+          "vulns": [
+            {
+              "id": "GHSA-587h-7wmj-h5pm",
+              "modified": "2026-10-20T20:00:04.608979Z"
+            },
+            {
+              "id": "GHSA-698v-4r3x-3vcv",
+              "modified": "2026-10-20T18:45:09.467993Z"
+            },
+            {
+              "id": "GHSA-9jrq-w75r-8gcw",
+              "modified": "2026-10-21T17:00:26.569382Z"
+            },
+            {
+              "id": "GHSA-p4f5-76q4-ffq7",
+              "modified": "2026-12-16T17:30:04.019018Z"
+            },
+            {
+              "id": "GHSA-r825-w8mm-5pxw",
+              "modified": "2026-10-20T20:00:04.608907Z"
+            },
+            {
+              "id": "GHSA-rq7h-c2jc-7f22",
+              "modified": "2026-10-21T17:00:06.336868Z"
+            },
+            {
+              "id": "GHSA-vfpm-58rq-9qcg",
+              "modified": "2026-10-21T17:00:07.443467Z"
+            }
+          ]
+        },
+        {
+          "vulns": [
+            {
+              "id": "GHSA-82fw-gwwq-j7x9",
+              "modified": "2026-09-08T21:00:07.248611Z"
+            }
+          ]
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+  },
+  "candidate": {
+    "observedAt": "2026-12-24T21:01:24.406899+00:00",
+    "endpoint": "https://api.osv.dev/v1/querybatch",
+    "lockfiles": {
+      "Cargo.lock": "e7313f33108e2cce836ea1507ed923e88d8537b7b7533db2e4bc791f2cc79191",
+      "renderer/pnpm-lock.yaml": "66b781be976c958507ac4b11d7c1997ea71ab382d9f042f4d1367c9f15ed9c46",
+      "experience/pnpm-lock.yaml": "81e98023c9dc835223d0044050b94cd1b7f0ea617d4abd06f8866d37516931dc"
+    },
+    "queries": [
+      {
+        "package": {
+          "name": "adler2",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.0.1"
+      },
+      {
+        "package": {
+          "name": "anstream",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "package": {
+          "name": "anstyle",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.14"
+      },
+      {
+        "package": {
+          "name": "anstyle-parse",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "package": {
+          "name": "anstyle-query",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.5"
+      },
+      {
+        "package": {
+          "name": "anstyle-wincon",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.0.11"
+      },
+      {
+        "package": {
+          "name": "anyhow",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.104"
+      },
+      {
+        "package": {
+          "name": "arrayref",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.9"
+      },
+      {
+        "package": {
+          "name": "arrayvec",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.8"
+      },
+      {
+        "package": {
+          "name": "autocfg",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.5.1"
+      },
+      {
+        "package": {
+          "name": "bitflags",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.13.1"
+      },
+      {
+        "package": {
+          "name": "block-buffer",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.4"
+      },
+      {
+        "package": {
+          "name": "bytemuck",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.25.2"
+      },
+      {
+        "package": {
+          "name": "cfg-if",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.4"
+      },
+      {
+        "package": {
+          "name": "clap",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.6"
+      },
+      {
+        "package": {
+          "name": "clap_builder",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.6"
+      },
+      {
+        "package": {
+          "name": "clap_derive",
+          "ecosystem": "crates.io"
+        },
+        "version": "4.6.4"
+      },
+      {
+        "package": {
+          "name": "clap_lex",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.0"
+      },
+      {
+        "package": {
+          "name": "colorchoice",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.5"
+      },
+      {
+        "package": {
+          "name": "cpufeatures",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.17"
+      },
+      {
+        "package": {
+          "name": "crc32fast",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.5.0"
+      },
+      {
+        "package": {
+          "name": "crypto-common",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.1.7"
+      },
+      {
+        "package": {
+          "name": "data-url",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.2"
+      },
+      {
+        "package": {
+          "name": "digest",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.7"
+      },
+      {
+        "package": {
+          "name": "equivalent",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.2"
+      },
+      {
+        "package": {
+          "name": "errno",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.14"
+      },
+      {
+        "package": {
+          "name": "euclid",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.22.14"
+      },
+      {
+        "package": {
+          "name": "fastrand",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.5.0"
+      },
+      {
+        "package": {
+          "name": "fdeflate",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.7"
+      },
+      {
+        "package": {
+          "name": "flate2",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.9"
+      },
+      {
+        "package": {
+          "name": "float-cmp",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.0"
+      },
+      {
+        "package": {
+          "name": "generic-array",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.14.7"
+      },
+      {
+        "package": {
+          "name": "getrandom",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.3"
+      },
+      {
+        "package": {
+          "name": "hashbrown",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.17.1"
+      },
+      {
+        "package": {
+          "name": "heck",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.5.0"
+      },
+      {
+        "package": {
+          "name": "imagesize",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.15.0"
+      },
+      {
+        "package": {
+          "name": "indexmap",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.14.0"
+      },
+      {
+        "package": {
+          "name": "is_terminal_polyfill",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.70.2"
+      },
+      {
+        "package": {
+          "name": "itoa",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.18"
+      },
+      {
+        "package": {
+          "name": "kurbo",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.13.1"
+      },
+      {
+        "package": {
+          "name": "libc",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.189"
+      },
+      {
+        "package": {
+          "name": "linux-raw-sys",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.1"
+      },
+      {
+        "package": {
+          "name": "log",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.34"
+      },
+      {
+        "package": {
+          "name": "memchr",
+          "ecosystem": "crates.io"
+        },
+        "version": "2.8.3"
+      },
+      {
+        "package": {
+          "name": "miniz_oxide",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.8.9"
+      },
+      {
+        "package": {
+          "name": "num-traits",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.19"
+      },
+      {
+        "package": {
+          "name": "once_cell",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.21.4"
+      },
+      {
+        "package": {
+          "name": "once_cell_polyfill",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.70.2"
+      },
+      {
+        "package": {
+          "name": "pico-args",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.5.0"
+      },
+      {
+        "package": {
+          "name": "png",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.18.1"
+      },
+      {
+        "package": {
+          "name": "polycool",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.4.0"
+      },
+      {
+        "package": {
+          "name": "proc-macro2",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.107"
+      },
+      {
+        "package": {
+          "name": "quote",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.47"
+      },
+      {
+        "package": {
+          "name": "r-efi",
+          "ecosystem": "crates.io"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "resvg",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.48.1"
+      },
+      {
+        "package": {
+          "name": "rgb",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.8.53"
+      },
+      {
+        "package": {
+          "name": "roxmltree",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.21.1"
+      },
+      {
+        "package": {
+          "name": "rustix",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.6"
+      },
+      {
+        "package": {
+          "name": "serde",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_core",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_derive",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.229"
+      },
+      {
+        "package": {
+          "name": "serde_json",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.157"
+      },
+      {
+        "package": {
+          "name": "serde_spanned",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.1"
+      },
+      {
+        "package": {
+          "name": "sha2",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.10.9"
+      },
+      {
+        "package": {
+          "name": "simd-adler32",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.3.10"
+      },
+      {
+        "package": {
+          "name": "simplecss",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "package": {
+          "name": "siphasher",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.3"
+      },
+      {
+        "package": {
+          "name": "smallvec",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.15.2"
+      },
+      {
+        "package": {
+          "name": "strict-num",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.1.1"
+      },
+      {
+        "package": {
+          "name": "strsim",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.11.1"
+      },
+      {
+        "package": {
+          "name": "svgtypes",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.16.1"
+      },
+      {
+        "package": {
+          "name": "syn",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.0.3"
+      },
+      {
+        "package": {
+          "name": "tempfile",
+          "ecosystem": "crates.io"
+        },
+        "version": "3.27.0"
+      },
+      {
+        "package": {
+          "name": "tiny-skia",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.0"
+      },
+      {
+        "package": {
+          "name": "tiny-skia-path",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.12.0"
+      },
+      {
+        "package": {
+          "name": "toml",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.12+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_datetime",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.5+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_parser",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.3+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "toml_writer",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.1.2+spec-1.1.0"
+      },
+      {
+        "package": {
+          "name": "typenum",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.20.1"
+      },
+      {
+        "package": {
+          "name": "unicode-ident",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.24"
+      },
+      {
+        "package": {
+          "name": "usvg",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.48.1"
+      },
+      {
+        "package": {
+          "name": "utf8parse",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "package": {
+          "name": "version_check",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.9.5"
+      },
+      {
+        "package": {
+          "name": "windows-link",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.2.1"
+      },
+      {
+        "package": {
+          "name": "windows-sys",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.61.2"
+      },
+      {
+        "package": {
+          "name": "winnow",
+          "ecosystem": "crates.io"
+        },
+        "version": "0.7.15"
+      },
+      {
+        "package": {
+          "name": "winnow",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.4"
+      },
+      {
+        "package": {
+          "name": "zmij",
+          "ecosystem": "crates.io"
+        },
+        "version": "1.0.23"
+      },
+      {
+        "package": {
+          "name": "@asamuzakjp/css-color",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.7"
+      },
+      {
+        "package": {
+          "name": "@asamuzakjp/dom-selector",
+          "ecosystem": "npm"
+        },
+        "version": "8.3.2"
+      },
+      {
+        "package": {
+          "name": "@bramus/specificity",
+          "ecosystem": "npm"
+        },
+        "version": "2.4.2"
+      },
+      {
+        "package": {
+          "name": "@csstools/color-helpers",
+          "ecosystem": "npm"
+        },
+        "version": "6.1.1"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-calc",
+          "ecosystem": "npm"
+        },
+        "version": "3.3.0"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-color-parser",
+          "ecosystem": "npm"
+        },
+        "version": "4.2.1"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-parser-algorithms",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.0"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-syntax-patches-for-csstree",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.9"
+      },
+      {
+        "package": {
+          "name": "@csstools/css-tokenizer",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.0"
+      },
+      {
+        "package": {
+          "name": "@emnapi/core",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0-beta.2"
+      },
+      {
+        "package": {
+          "name": "@emnapi/runtime",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0-beta.2"
+      },
+      {
+        "package": {
+          "name": "@emnapi/wasi-threads",
+          "ecosystem": "npm"
+        },
+        "version": "2.2.0"
+      },
+      {
+        "package": {
+          "name": "@exodus/bytes",
+          "ecosystem": "npm"
+        },
+        "version": "1.15.1"
+      },
+      {
+        "package": {
+          "name": "@jridgewell/sourcemap-codec",
+          "ecosystem": "npm"
+        },
+        "version": "1.6.0"
+      },
+      {
+        "package": {
+          "name": "@napi-rs/wasm-runtime",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "name": "@oxc-project/types",
+          "ecosystem": "npm"
+        },
+        "version": "0.156.0"
+      },
+      {
+        "package": {
+          "name": "@playwright/test",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-android-arm-eabi",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-android-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-darwin-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-darwin-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-freebsd-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm-gnueabihf",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-arm64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-ppc64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-s390x-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-x64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-linux-x64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-openharmony-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-wasm32-wasi",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-win32-arm64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/binding-win32-x64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "@rolldown/pluginutils",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.2"
+      },
+      {
+        "package": {
+          "name": "@standard-schema/spec",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.0"
+      },
+      {
+        "package": {
+          "name": "@tybys/wasm-util",
+          "ecosystem": "npm"
+        },
+        "version": "0.10.5"
+      },
+      {
+        "package": {
+          "name": "@types/chai",
+          "ecosystem": "npm"
+        },
+        "version": "5.2.3"
+      },
+      {
+        "package": {
+          "name": "@types/deep-eql",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.2"
+      },
+      {
+        "package": {
+          "name": "@types/estree",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.11"
+      },
+      {
+        "package": {
+          "name": "@vitest/expect",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/mocker",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/pretty-format",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/runner",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/snapshot",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/spy",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "@vitest/utils",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "assertion-error",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.1"
+      },
+      {
+        "package": {
+          "name": "axe-core",
+          "ecosystem": "npm"
+        },
+        "version": "4.11.0"
+      },
+      {
+        "package": {
+          "name": "bidi-js",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.3"
+      },
+      {
+        "package": {
+          "name": "chai",
+          "ecosystem": "npm"
+        },
+        "version": "6.3.0"
+      },
+      {
+        "package": {
+          "name": "convert-source-map",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0"
+      },
+      {
+        "package": {
+          "name": "css-tree",
+          "ecosystem": "npm"
+        },
+        "version": "3.2.1"
+      },
+      {
+        "package": {
+          "name": "data-urls",
+          "ecosystem": "npm"
+        },
+        "version": "7.0.0"
+      },
+      {
+        "package": {
+          "name": "decimal.js",
+          "ecosystem": "npm"
+        },
+        "version": "10.6.0"
+      },
+      {
+        "package": {
+          "name": "detect-libc",
+          "ecosystem": "npm"
+        },
+        "version": "2.1.2"
+      },
+      {
+        "package": {
+          "name": "entities",
+          "ecosystem": "npm"
+        },
+        "version": "9.0.0"
+      },
+      {
+        "package": {
+          "name": "es-module-lexer",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.2"
+      },
+      {
+        "package": {
+          "name": "estree-walker",
+          "ecosystem": "npm"
+        },
+        "version": "3.0.3"
+      },
+      {
+        "package": {
+          "name": "expect-type",
+          "ecosystem": "npm"
+        },
+        "version": "1.4.0"
+      },
+      {
+        "package": {
+          "name": "fdir",
+          "ecosystem": "npm"
+        },
+        "version": "6.5.0"
+      },
+      {
+        "package": {
+          "name": "fsevents",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.2"
+      },
+      {
+        "package": {
+          "name": "fsevents",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.3"
+      },
+      {
+        "package": {
+          "name": "html-encoding-sniffer",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "is-potential-custom-element-name",
+          "ecosystem": "npm"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "package": {
+          "name": "jsdom",
+          "ecosystem": "npm"
+        },
+        "version": "30.0.1"
+      },
+      {
+        "package": {
+          "name": "lightningcss-android-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-darwin-arm64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-darwin-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-freebsd-x64",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm-gnueabihf",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-arm64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-x64-gnu",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-linux-x64-musl",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-win32-arm64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss-win32-x64-msvc",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lightningcss",
+          "ecosystem": "npm"
+        },
+        "version": "1.33.0"
+      },
+      {
+        "package": {
+          "name": "lru-cache",
+          "ecosystem": "npm"
+        },
+        "version": "11.5.2"
+      },
+      {
+        "package": {
+          "name": "magic-string",
+          "ecosystem": "npm"
+        },
+        "version": "0.30.21"
+      },
+      {
+        "package": {
+          "name": "mdn-data",
+          "ecosystem": "npm"
+        },
+        "version": "2.27.1"
+      },
+      {
+        "package": {
+          "name": "nanoid",
+          "ecosystem": "npm"
+        },
+        "version": "3.3.20"
+      },
+      {
+        "package": {
+          "name": "obug",
+          "ecosystem": "npm"
+        },
+        "version": "2.2.1"
+      },
+      {
+        "package": {
+          "name": "parse5",
+          "ecosystem": "npm"
+        },
+        "version": "8.1.1"
+      },
+      {
+        "package": {
+          "name": "pathe",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.3"
+      },
+      {
+        "package": {
+          "name": "picocolors",
+          "ecosystem": "npm"
+        },
+        "version": "1.1.1"
+      },
+      {
+        "package": {
+          "name": "picomatch",
+          "ecosystem": "npm"
+        },
+        "version": "4.0.7"
+      },
+      {
+        "package": {
+          "name": "playwright-core",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "playwright",
+          "ecosystem": "npm"
+        },
+        "version": "1.62.1"
+      },
+      {
+        "package": {
+          "name": "postcss",
+          "ecosystem": "npm"
+        },
+        "version": "8.5.35"
+      },
+      {
+        "package": {
+          "name": "punycode",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.1"
+      },
+      {
+        "package": {
+          "name": "react-dom",
+          "ecosystem": "npm"
+        },
+        "version": "19.2.8"
+      },
+      {
+        "package": {
+          "name": "react",
+          "ecosystem": "npm"
+        },
+        "version": "19.2.8"
+      },
+      {
+        "package": {
+          "name": "require-from-string",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.2"
+      },
+      {
+        "package": {
+          "name": "rolldown",
+          "ecosystem": "npm"
+        },
+        "version": "1.2.19"
+      },
+      {
+        "package": {
+          "name": "saxes",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "scheduler",
+          "ecosystem": "npm"
+        },
+        "version": "0.27.0"
+      },
+      {
+        "package": {
+          "name": "siginfo",
+          "ecosystem": "npm"
+        },
+        "version": "2.0.0"
+      },
+      {
+        "package": {
+          "name": "source-map-js",
+          "ecosystem": "npm"
+        },
+        "version": "1.3.0"
+      },
+      {
+        "package": {
+          "name": "stackback",
+          "ecosystem": "npm"
+        },
+        "version": "0.0.2"
+      },
+      {
+        "package": {
+          "name": "std-env",
+          "ecosystem": "npm"
+        },
+        "version": "4.3.0"
+      },
+      {
+        "package": {
+          "name": "symbol-tree",
+          "ecosystem": "npm"
+        },
+        "version": "3.2.4"
+      },
+      {
+        "package": {
+          "name": "tinybench",
+          "ecosystem": "npm"
+        },
+        "version": "2.9.0"
+      },
+      {
+        "package": {
+          "name": "tinyexec",
+          "ecosystem": "npm"
+        },
+        "version": "1.6.0"
+      },
+      {
+        "package": {
+          "name": "tinyglobby",
+          "ecosystem": "npm"
+        },
+        "version": "0.2.17"
+      },
+      {
+        "package": {
+          "name": "tinyrainbow",
+          "ecosystem": "npm"
+        },
+        "version": "3.2.1"
+      },
+      {
+        "package": {
+          "name": "tldts-core",
+          "ecosystem": "npm"
+        },
+        "version": "7.4.11"
+      },
+      {
+        "package": {
+          "name": "tldts",
+          "ecosystem": "npm"
+        },
+        "version": "7.4.11"
+      },
+      {
+        "package": {
+          "name": "tough-cookie",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.2"
+      },
+      {
+        "package": {
+          "name": "tr46",
+          "ecosystem": "npm"
+        },
+        "version": "6.0.0"
+      },
+      {
+        "package": {
+          "name": "tslib",
+          "ecosystem": "npm"
+        },
+        "version": "2.9.1"
+      },
+      {
+        "package": {
+          "name": "undici",
+          "ecosystem": "npm"
+        },
+        "version": "8.14.1"
+      },
+      {
+        "package": {
+          "name": "vite",
+          "ecosystem": "npm"
+        },
+        "version": "8.3.7"
+      },
+      {
+        "package": {
+          "name": "vitest",
+          "ecosystem": "npm"
+        },
+        "version": "4.1.12"
+      },
+      {
+        "package": {
+          "name": "w3c-xmlserializer",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "webidl-conversions",
+          "ecosystem": "npm"
+        },
+        "version": "8.0.1"
+      },
+      {
+        "package": {
+          "name": "whatwg-mimetype",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "whatwg-url",
+          "ecosystem": "npm"
+        },
+        "version": "16.0.1"
+      },
+      {
+        "package": {
+          "name": "whatwg-url",
+          "ecosystem": "npm"
+        },
+        "version": "17.1.0"
+      },
+      {
+        "package": {
+          "name": "why-is-node-running",
+          "ecosystem": "npm"
+        },
+        "version": "2.3.0"
+      },
+      {
+        "package": {
+          "name": "xml-name-validator",
+          "ecosystem": "npm"
+        },
+        "version": "5.0.0"
+      },
+      {
+        "package": {
+          "name": "xmlchars",
+          "ecosystem": "npm"
+        },
+        "version": "2.2.0"
+      }
+    ],
+    "response": {
+      "results": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+  },
+  "baselineAdvisoryIds": [
+    "GHSA-2gqq-gqf2-x968",
+    "GHSA-2jfj-6hjv-fm6j",
+    "GHSA-2m5v-pch6-74hx",
+    "GHSA-3wwx-pv8p-q78v",
+    "GHSA-3xpg-4rpp-hhhm",
+    "GHSA-4qv8-2p9j-2685",
+    "GHSA-4w7w-5xrc-9h26",
+    "GHSA-55wc-3pg8-jfw6",
+    "GHSA-587h-7wmj-h5pm",
+    "GHSA-68fv-2mgg-jv7q",
+    "GHSA-698v-4r3x-3vcv",
+    "GHSA-82fw-gwwq-j7x9",
+    "GHSA-8436-99hf-9mmv",
+    "GHSA-9fm3-97px-rjf6",
+    "GHSA-9jrq-w75r-8gcw",
+    "GHSA-f72v-6w45-q472",
+    "GHSA-p4f5-76q4-ffq7",
+    "GHSA-pmjh-fq2x-6v4x",
+    "GHSA-qrxm-fqhp-jwvm",
+    "GHSA-qxg6-89mg-rqv8",
+    "GHSA-r53p-7pc4-xj5r",
+    "GHSA-r825-w8mm-5pxw",
+    "GHSA-rfgv-xxqx-mfg5",
+    "GHSA-rq7h-c2jc-7f22",
+    "GHSA-rx4f-c7p8-82vq",
+    "GHSA-vfpm-58rq-9qcg",
+    "GHSA-vp8m-p9jh-q5pm",
+    "GHSA-w293-vg96-wgc3",
+    "GHSA-wp8c-jm64-5g84",
+    "GHSA-xjj6-f33q-929c",
+    "RUSTSEC-2026-0486",
+    "RUSTSEC-2026-0649",
+    "RUSTSEC-2026-0650",
+    "RUSTSEC-2026-0659"
+  ],
+  "limits": [
+    "Point-in-time advisory observation, not absence of unknown vulnerabilities.",
+    "No source was submitted; only public package names, ecosystems and locked versions.",
+    "OSV database modification timestamps can be later than the source audit; this dated current query does not rewrite historical receipts.",
+    "Native code, container OS packages, Python host packages and hosted Actions are outside these three application lockfiles.",
+    "Exact package metadata and existing reachability controls are reviewed separately; no exploit or release support is claimed."
+  ]
+}

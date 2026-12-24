@@ -3,8 +3,10 @@
 This is candidate preparation. Published v1.0.0 remains the historical Linux-only
 release and does not include the current initializer, doctor or self-test. No
 new release, Mac download, supported-platform claim or package listing is
-supplied here. Use the separately pinned [Mac pilot](../consumers/MAC_PILOT.md)
-for the reviewed candidate.
+supplied here. Use the [pinned source quickstart](../consumers/SOURCE_QUICKSTART.md)
+for the current candidate and the [Mac pilot](../consumers/MAC_PILOT.md) for
+native Mac trial commands. The [current Linux evidence](../work/176/ADOPTION_READINESS_2026-12-24.md)
+records actual source installation and installed-consumer checks.
 
 ## Prerequisites
 
@@ -27,7 +29,7 @@ configuration is installed or edited automatically.
 ## Disposable repository pilot
 
 Run from the reviewed checkout root, using the independently pinned full commit
-and tree from its Mac pilot packet:
+and tree from its source quickstart packet:
 
 ```sh
 python3 -I scripts/install_identity.py source \

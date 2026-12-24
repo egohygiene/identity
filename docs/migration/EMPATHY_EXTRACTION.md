@@ -29,6 +29,15 @@ complete transaction error guidance and exact native output-root handling. The
 registry preserves each original baseline digest and records the new current
 digest; the original extraction manifest and v0 behavior remain unchanged.
 
+The December 24, 2026 reconciliation under #176 records already-merged changes
+that the current registry had not yet accounted for: installed health commands
+and their dispatch/modules from `660aae7`, and the eight unchanged embedded
+legacy profiles from `4dbff06`. The latter lets an installed binary work after
+its temporary source build is removed. These updates affect only the evolution
+registry's current digests and rationale. The original extraction manifest,
+original baseline digests, profile bytes and source/approval authority remain
+unchanged. See the [current qualification](../work/176/ADOPTION_READINESS_2026-12-24.md).
+
 ## Preserved behavior
 
 | Surface | Incubated evidence | Extracted evidence |

@@ -1,0 +1,165 @@
+{
+  "schema": "identity.dated-adoption-readiness-summary/v1",
+  "observedAt": "2026-12-24T21:14:22.226391+00:00",
+  "sourceRevision": "721b638a6da31fed72ba2a1aaa37e9f412585db1",
+  "sourceTree": "b0b9412d083df496d8981c363e8d4e456c63f9eb",
+  "baseRevision": "80521234d344c39234a673dd766b138d1d7cbc3b",
+  "mainRevision": "777b8f84ef94c6635cb78f5f3d7348cebdba1f9a",
+  "installedBinarySha256": "6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731",
+  "rust": {
+    "version": "1.97.1",
+    "passed": 139,
+    "ignored": 4
+  },
+  "python": {
+    "run": 452,
+    "passed": 450,
+    "skipped": 2
+  },
+  "renderer": {
+    "node": "24.21.0",
+    "pnpm": "11.21.0",
+    "testsPassed": 424,
+    "sourceFilesChecked": 51
+  },
+  "installedSelfTest": {
+    "checksPassed": 18,
+    "syntheticOutputs": 14
+  },
+  "realConsumers": {
+    "count": 5,
+    "selectedOutputs": 122,
+    "independentGenerationsPerConsumer": 2,
+    "originalsPreserved": true
+  },
+  "advisory": {
+    "baselineAffectedVersions": 8,
+    "baselineDistinctAdvisoryIds": 34,
+    "candidateQueries": 210,
+    "candidateMatches": 0
+  },
+  "checks": [
+    {
+      "check": "Strict Clippy",
+      "outcome": "passed",
+      "privateLogSha256": "d0e725656c4479ad948f786ac1bb17c4c01b8202a1b19b27bc925bf978bca91a"
+    },
+    {
+      "check": "Rust suite",
+      "outcome": "passed",
+      "privateLogSha256": "46d8e41b219d205ce4f9f542ec383d403133beb395dc876326826a09072d7bc6"
+    },
+    {
+      "check": "Release build",
+      "outcome": "passed",
+      "privateLogSha256": "910087616f0ee16b1cd50c8d2608d452188db89d4159965bce3916219e7a6840"
+    },
+    {
+      "check": "Python suite",
+      "outcome": "passed",
+      "privateLogSha256": "ee3ce7c33519cea8cf7ccf11b3703808f96145dfc855ae31729846c5036bef70"
+    },
+    {
+      "check": "Renderer syntax",
+      "outcome": "passed",
+      "privateLogSha256": "0ddc862d5d9ba3ec1b990e3a94c36d5ebfc537378d0a0c8629a1aaad1aed2b61"
+    },
+    {
+      "check": "Renderer tests",
+      "outcome": "passed",
+      "privateLogSha256": "f87fc8e5772ab91c3303b53a671325ea48784db5680b8927678a78609dfa3326"
+    },
+    {
+      "check": "Renderer build",
+      "outcome": "passed",
+      "privateLogSha256": "4ff32a9f52ae1fab6cc7cfec4df8cdc62bc2a461f0139f1bf51f58ea805661b9"
+    },
+    {
+      "check": "Public fixture build/verify",
+      "outcome": "passed",
+      "privateLogSha256": "006cbc481b97eb1039bb511a9720f1de5c9dc17a9896a79cf997776aa0d8d3c5"
+    }
+  ],
+  "containingMetadataChanges": "Guides, current extraction-evolution hashes/rationale and continuity change after the selected functional source. Compiled Rust and consumed Python runtime bytes remain unchanged; no old build is relabeled.",
+  "receipts": [
+    {
+      "file": "advisory-review.json",
+      "sha256": "e8191e8a83a178ce2ad1e6a4aa093f5ad759eab6b27fd16c128dab9b2bf66801"
+    },
+    {
+      "file": "browser-host-qualification.json",
+      "sha256": "5706c3a67b6363b44abf87c986bcb3b213465006b3109df3d12b12c01bd7c5ee"
+    },
+    {
+      "file": "egolint-lifecycle.json",
+      "sha256": "ef1a7ebf0adcf6216378fbc9e9f8c135a9b5f0989f1c67598beb93bf4e505fc6"
+    },
+    {
+      "file": "empathy-lifecycle.json",
+      "sha256": "0a2e038d3b5d627939b6f9ac0e3257dda250587e6d361412b2f063eb6390877a"
+    },
+    {
+      "file": "identity-lifecycle.json",
+      "sha256": "3fad647674598a2335894eb1d7b30cfdbb0ff4296a57f981507a1b1a3b31b2c4"
+    },
+    {
+      "file": "installed-doctor.json",
+      "sha256": "deb1f8dd777d8830fa1e7a717c20ab105793d9ae0279aa0dbe0361129c8873b8"
+    },
+    {
+      "file": "installed-self-test.json",
+      "sha256": "b311529fcfc3e7c7ebbe11c68b82fd7368dcabacb29a1649b130830c420e9c29"
+    },
+    {
+      "file": "installer-preparation.json",
+      "sha256": "ce26c1ad30389451eadcafc15dbdc893061cee0de5b853dd28f9cc039b18bb2d"
+    },
+    {
+      "file": "linux-target-license.json",
+      "sha256": "20979355d68d5fe24d8c7ff8974bbd9924b2b6313b2af19c2c2f418b0c99dcbe"
+    },
+    {
+      "file": "local-install-replacement.json",
+      "sha256": "7b3a895c336f9022b308a81d73625dab7d70f8967293a1974e0d17b6eec26906"
+    },
+    {
+      "file": "managed-baseline-doctor.json",
+      "sha256": "eaf909ab9b798437d7abb8ec73203314e7a217eceec3eef501f938636f31f603"
+    },
+    {
+      "file": "managed-doctor.json",
+      "sha256": "a9bc0d04dafa05e24f361d7a3acaf5b3f5d5269e0d45c1ac25a206b9e9fb0fa9"
+    },
+    {
+      "file": "managed-installation.json",
+      "sha256": "1705c579907ac8ee3706c43727098ceed9343839e93ae479a45b57cad10029d4"
+    },
+    {
+      "file": "managed-reactivated-doctor.json",
+      "sha256": "a9bc0d04dafa05e24f361d7a3acaf5b3f5d5269e0d45c1ac25a206b9e9fb0fa9"
+    },
+    {
+      "file": "managed-source-lifecycle.json",
+      "sha256": "9a908d55e10dac3aa63b52f7bc3fbb447c39a6708220e9ebe8d089997af63236"
+    },
+    {
+      "file": "mantle-lifecycle.json",
+      "sha256": "2c3b747ca4222f4450d3a661acd6d6fb0bcf425eda182e9eacf7a44c1a58885d"
+    },
+    {
+      "file": "npm-license-observation.json",
+      "sha256": "0f1c266c0c5ce90629f8e4781fd21b7f0e0b1a5f7081c26d56107d600c0d9444"
+    },
+    {
+      "file": "optiflow-lifecycle.json",
+      "sha256": "77f9aeb1e5167e34dccd02b0e02f1a76df8efff29f182b129eda5ec0a1c05cf9"
+    }
+  ],
+  "limits": [
+    "Current point-in-time Linux source observations only.",
+    "Browser storage admission refused before image pull; prior hosted image mismatch remains unattributed.",
+    "Native Mac/selected other hosts, official successor release/download and actual live/released-consumer acceptance remain open.",
+    "One original owned-uploader observation flake was not reproduced; retained for reconciliation.",
+    "No source approval, ADR disposition, workflow dispatch, release, deployment or fleet rollout occurs."
+  ]
+}
