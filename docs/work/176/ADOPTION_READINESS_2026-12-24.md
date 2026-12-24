@@ -12,21 +12,40 @@ It does not publish a release or change any consumer repository.
 | --- | --- |
 | Observed main | `777b8f84ef94c6635cb78f5f3d7348cebdba1f9a` |
 | Stack base, draft [#195](https://github.com/egohygiene/identity/pull/195) | `80521234d344c39234a673dd766b138d1d7cbc3b` |
-| Dependency repair / trial source | `721b638a6da31fed72ba2a1aaa37e9f412585db1` |
-| Trial source tree | `b0b9412d083df496d8981c363e8d4e456c63f9eb` |
-| Cold managed-install executable SHA-256 | `6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731` |
+| Dependency repair / initial runtime source | `721b638a6da31fed72ba2a1aaa37e9f412585db1` |
+| Initial runtime source tree | `b0b9412d083df496d8981c363e8d4e456c63f9eb` |
+| Initial cold managed-install executable SHA-256 | `6fa93513f87d5e0dc872d81135429fa0ca57fee898f59f3151a65e955cd15731` |
+| Selected trial snapshot, including provenance reconciliation | `89ea6aa8554723c229b1eb6017ffa9da3a2e6247` |
+| Selected trial tree | `5fb825f78556a29965dfd34cb89308ffec0f61b3` |
+| Selected trial cold-installed executable SHA-256 | `52264a9580104bed928c09391459936952e541a8b2171768d1d207b047379ff5` |
 | Prepared installer zipapp SHA-256 | `cbdf930545e6e551e1c42250e3671d6b8b64779c38e7d56f7824bf28f8b232a6` |
 
 The installed binary was built from the exact verified Git export with Rust
 1.97.1, a fresh private Cargo home and a private target directory. Temporary
 build source/cache were removed before installed checks. The ordinary local
 release build has a different hash; compiler/build paths are not asserted to be
-byte-reproducible. All receipts below select the cold-installed executable.
+byte-reproducible. The initial packet selects its own cold-installed executable;
+the final trial below retains a separately built executable and fresh receipts.
 Both historical and current packages report `1.0.0`; that number alone does not
 identify these capabilities.
 
 All new executions here are observed on December 24 UTC. Earlier December
 receipts retain their original dates, sources and results.
+
+## Final trial snapshot
+
+The quickstart and Mac trial select `89ea6aa`, which includes the dependency
+repair, current extraction evolution and initial handoff. A second cold managed
+installation verifies that full Git tree with a fresh private build, then passes
+doctor and all 18 installed checks. Its binary has a distinct digest, so all five
+consumer lifecycles and local artifact replacement/rollback are executed again.
+The [final trial summary](adoption-readiness-2026-12-24/final-trial/summary.json)
+links its source installation, self-test, exact consumer inventories, 77-package
+target inventory and actual browser storage refusal. The
+[source comparison](adoption-readiness-2026-12-24/final-trial/source-input-comparison.json)
+records unchanged compiled/runtime/renderer inputs; earlier suite results and
+the initial managed replacement/uninstall proof retain their original subjects.
+No earlier build is relabeled as the final trial.
 
 ## Advisory and license review
 
@@ -41,6 +60,8 @@ queries (89 Cargo, 121 npm) and zero reported matches at the recorded time.
 This is a current advisory observation, not proof that unknown vulnerabilities
 are absent. Container OS packages, host Python packages and hosted Actions are
 outside these three application lockfiles.
+GitHub's push response still reports 31 dependency alerts on unchanged main;
+this unmerged candidate and its scoped OSV observation do not close those alerts.
 
 | Package | Base → repaired version | Exposure reviewed |
 | --- | --- | --- |
@@ -113,11 +134,11 @@ existing twelve-step source/import/drift/restoration/clean-recovery lifecycle.
 
 | Consumer | Exact observed main | Selected outputs | Receipt |
 | --- | --- | ---: | --- |
-| Identity | `777b8f84ef94c6635cb78f5f3d7348cebdba1f9a` | 21 | [Passed](adoption-readiness-2026-12-24/identity-lifecycle.json) |
-| Mantle | `b56a4328c9aa73b758bd231c8ee452e27ca3d717` | 25 | [Passed](adoption-readiness-2026-12-24/mantle-lifecycle.json) |
-| EgoLint | `f60e5e6d4d6cb60fa56645dc31fc458088189c13` | 25 | [Passed](adoption-readiness-2026-12-24/egolint-lifecycle.json) |
-| Empathy | `eddf48201673b660955c9dd621f464caf0680cb4` | 26 | [Passed](adoption-readiness-2026-12-24/empathy-lifecycle.json) |
-| Optiflow | `de18450a5fc2186b8fb18ed088449a29fd352f61` | 25 | [Passed](adoption-readiness-2026-12-24/optiflow-lifecycle.json) |
+| Identity | `777b8f84ef94c6635cb78f5f3d7348cebdba1f9a` | 21 | [Passed](adoption-readiness-2026-12-24/final-trial/identity-lifecycle.json) |
+| Mantle | `b56a4328c9aa73b758bd231c8ee452e27ca3d717` | 25 | [Passed](adoption-readiness-2026-12-24/final-trial/mantle-lifecycle.json) |
+| EgoLint | `f60e5e6d4d6cb60fa56645dc31fc458088189c13` | 25 | [Passed](adoption-readiness-2026-12-24/final-trial/egolint-lifecycle.json) |
+| Empathy | `eddf48201673b660955c9dd621f464caf0680cb4` | 26 | [Passed](adoption-readiness-2026-12-24/final-trial/empathy-lifecycle.json) |
+| Optiflow | `de18450a5fc2186b8fb18ed088449a29fd352f61` | 25 | [Passed](adoption-readiness-2026-12-24/final-trial/optiflow-lifecycle.json) |
 
 All 122 selected outputs agree across fresh generations. Real source, existing
 approvals, declared external inputs and unrelated bytes stay unchanged.
@@ -147,7 +168,7 @@ validator bytes; the trial and binary receipts above retain their actual
 - Node24.21.0/pnpm11.21.0 frozen install, 51-source syntax check, all 424 renderer
   tests, static renderer build and fixture-based public-site build/verification
   pass. The public build is local fixture evidence, not a new deployed kit.
-- The actual clean-source [browser host receipt](adoption-readiness-2026-12-24/browser-host-qualification.json)
+- The actual clean-source [browser host receipt](adoption-readiness-2026-12-24/final-trial/browser-host-qualification.json)
   reaches Docker28.4.0 but refuses storage admission before any pull: about
   251MiB available against the unchanged 16GiB VFS reserve. No browser result,
   baseline regeneration or explanation of the earlier hosted image mismatch is

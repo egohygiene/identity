@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-24T21:14:59Z'
+  updated_at: '2026-12-24T21:21:48Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -35,6 +35,7 @@ scope:
   - docs/work/176/ROADMAP.md
   - docs/work/176/ADOPTION_READINESS_2026-12-24.md
   - docs/work/176/adoption-readiness-2026-12-24/summary.json
+  - docs/work/176/adoption-readiness-2026-12-24/final-trial/summary.json
   - docs/consumers/SOURCE_QUICKSTART.md
   - migration/empathy-extraction-evolution-v1.json
   - https://github.com/egohygiene/.github/issues/96
@@ -65,7 +66,7 @@ state:
   base:
     revision: 80521234d344c39234a673dd766b138d1d7cbc3b
     ref: refs/heads/codex/sprint10-identity-dec13
-    verified_at: '2026-12-24T21:14:58Z'
+    verified_at: '2026-12-24T21:21:47Z'
   candidate:
     branch: codex/identity-adoption-finish-dec18
     revision: null
@@ -73,38 +74,40 @@ state:
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-24T21:14:58Z'
+    observed_at: '2026-12-24T21:21:47Z'
     default_branch_revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
     issue_state: open
     pull_request_state: not-applicable
-    notes: Provider main remains777b8f84; draft195 remains open at80521234. This new candidate PR
-      was not yet created at the observation. Functional721b638 is not merged or published.
+    notes: Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was
+      not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not
+      merged or published.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-24T21:14:59Z'
+  reviewed_at: '2026-12-24T21:21:48Z'
   reviewed_by: Codex
   evidence:
   - command: Rust1.97.1 format, all-target/all-feature Clippy and full suite
     outcome: passed
     notes: 139 pass; four existing ignored. Fresh locked release build passes.
-    observed_at: '2026-12-24T21:14:59Z'
+    observed_at: '2026-12-24T21:21:48Z'
   - command: Complete Python suite and repository verifiers
     outcome: passed
     notes: 452 run; two skips. Docs, extraction, release/mascot/publication/source checks pass.
-    observed_at: '2026-12-24T21:14:59Z'
+    observed_at: '2026-12-24T21:21:48Z'
   - command: Node24.21.0/pnpm11.21.0 renderer and public fixture build
     outcome: passed
     notes: Frozen install,51 syntax files,424 tests and both static builds pass; no browser claim.
-    observed_at: '2026-12-24T21:14:59Z'
+    observed_at: '2026-12-24T21:21:48Z'
   - command: Exact cold installation, current advisory review and real source-consumer proof
     outcome: passed
-    notes: 18 self-tests; five consumers/122 outputs; managed and loopback replacement controls.210
-      OSV queries report no matches.
-    observed_at: '2026-12-24T21:14:59Z'
+    notes: Final89ea6aa cold install/self-test18, five current consumers/122 outputs and loopback
+      replacement pass. Earlier managed rollback/uninstall pass; unchanged lockfile210 OSV queries
+      have no matches.
+    observed_at: '2026-12-24T21:21:48Z'
   environment_limitations:
-  - Linux source evidence only; original uploader-observer flake retained for reconciliation despite
-    focused/full rechecks passing.
+  - Linux source evidence only; earlier721b638 suite/managed lifecycle and final89ea6aa fresh-binary
+    receipts retain distinct subjects. Original uploader observation flake stays for reconciliation.
   - 'Browser admission refused before pull: VFS reserve16GiB exceeds available251MiB; old hosted mismatch
     remains unattributed.'
   - Native Mac/selected cohort, successor release/download and actual live/released-consumer acceptance
@@ -140,15 +143,15 @@ Review Identity dependency repairs, current installed-consumer proof and the pin
 
 ## State snapshot
 
-At 2026-12-24T21:14:58Z, verified comparison base was 80521234d344c39234a673dd766b138d1d7cbc3b. This source candidate is prepared against that base; the containing revision remains intentionally null. Provider main remains777b8f84; draft195 remains open at80521234. This new candidate PR was not yet created at the observation. Functional721b638 is not merged or published.
+At 2026-12-24T21:21:47Z, verified comparison base was 80521234d344c39234a673dd766b138d1d7cbc3b. This source candidate is prepared against that base; the containing revision remains intentionally null. Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not merged or published.
 
 ## Completed and material changes
 
-Functional721b638 repairs compatible Cargo/renderer versions. The containing metadata change reconciles existing extraction evolution and provides source-pinned adoption guides and current receipts. Original source/approval/ADR dispositions remain unchanged.
+Functional721b638 repairs compatible Cargo/renderer versions. Qualified source89ea6aa adds extraction-evolution reconciliation and the initial adoption packet. The containing handoff pins the final trial89ea6aa and retains fresh52264a95 binary/self-test/five-consumer/loopback receipts. Earlier721b638 evidence retains its own subject.
 
 ## Validation and review evidence
 
-139 Rust pass/four ignored;452 Python run/two skips;424 renderer tests and both static builds pass. Installed self-test18 and five actual source consumers122 outputs pass. Current exact-lock210 OSV queries have zero matches; declared license metadata is retained.
+139 Rust pass/four ignored;452 Python run/two skips;424 renderer tests and both static builds pass. Final89ea6aa cold install and self-test18, five actual source consumers122 outputs and loopback replacement pass. Exact-lock210 OSV queries report zero matches; main still has31 GitHub alerts.
 
 ## Blockers, risks, unknowns, and deferred work
 

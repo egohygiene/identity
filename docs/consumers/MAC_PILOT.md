@@ -6,7 +6,7 @@ Both sit under the repository's existing ignored cache directory.
 The installer owns only the `pilot` leaf; compiler state and test results
 are separate siblings.
 
-Functional source: **721b638a6da31fed72ba2a1aaa37e9f412585db1**. Git tree: **b0b9412d083df496d8981c363e8d4e456c63f9eb**.
+Trial source: **89ea6aa8554723c229b1eb6017ffa9da3a2e6247**. Git tree: **5fb825f78556a29965dfd34cb89308ffec0f61b3**.
 These commands name an existing source snapshot from a later documentation
 commit. The pinned snapshot contains earlier documentation; this page supplies
 the current trial commands. The package still reports version `1.0.0`; use the source and executable
@@ -60,14 +60,14 @@ Run this from the directory where you want the new checkout. The clone name
 must be new; choose another name if you already have it.
 
 ```sh
-git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-721b638 &&
-cd identity-mac-pilot-721b638 &&
-git checkout --detach 721b638a6da31fed72ba2a1aaa37e9f412585db1 &&
+git clone --no-checkout https://github.com/egohygiene/identity.git identity-mac-pilot-89ea6aa &&
+cd identity-mac-pilot-89ea6aa &&
+git checkout --detach 89ea6aa8554723c229b1eb6017ffa9da3a2e6247 &&
 export IDENTITY_INSTALL_PREFIX="$("$IDENTITY_PYTHON" -I -c 'import os; from pathlib import Path; path=Path(os.environ.get("IDENTITY_INSTALL_PREFIX") or ".cache/identity/pilot").expanduser(); print(path.parent.resolve(strict=False) / path.name)')" &&
 "$IDENTITY_PYTHON" -I scripts/install_identity.py source \
   --repository-root . \
-  --source-commit 721b638a6da31fed72ba2a1aaa37e9f412585db1 \
-  --source-tree b0b9412d083df496d8981c363e8d4e456c63f9eb \
+  --source-commit 89ea6aa8554723c229b1eb6017ffa9da3a2e6247 \
+  --source-tree 5fb825f78556a29965dfd34cb89308ffec0f61b3 \
   --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 

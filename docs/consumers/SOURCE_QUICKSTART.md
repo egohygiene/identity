@@ -4,10 +4,12 @@ This is the shortest path to trying Identity before a compatible successor
 release is published. Use the exact source below; the historical `v1.0.0`
 download lacks the initializer, doctor and self-test.
 
-Candidate commit: `721b638a6da31fed72ba2a1aaa37e9f412585db1`.
-Git tree: `b0b9412d083df496d8981c363e8d4e456c63f9eb`.
+Candidate commit: `89ea6aa8554723c229b1eb6017ffa9da3a2e6247`.
+Git tree: `5fb825f78556a29965dfd34cb89308ffec0f61b3`.
 This is a review candidate, not a new release or a fleet rollout.
 Its package version remains `1.0.0`; retain source and executable hashes.
+This page supplies the trial commands for that existing snapshot; the snapshot's
+bundled documentation can name the preceding checkpoint.
 
 The [December 24 rehearsal](../work/176/ADOPTION_READINESS_2026-12-24.md)
 qualifies native Linux x86_64 source installation, installed self-test and five
@@ -31,14 +33,14 @@ export IDENTITY_PYTHON="$(command -v python3)"
 "$IDENTITY_PYTHON" -I -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
 rustup toolchain install 1.97.1 --profile minimal
 
-git clone --no-checkout https://github.com/egohygiene/identity.git identity-source-721b638 &&
-cd identity-source-721b638 &&
-git checkout --detach 721b638a6da31fed72ba2a1aaa37e9f412585db1 &&
+git clone --no-checkout https://github.com/egohygiene/identity.git identity-source-89ea6aa &&
+cd identity-source-89ea6aa &&
+git checkout --detach 89ea6aa8554723c229b1eb6017ffa9da3a2e6247 &&
 export IDENTITY_INSTALL_PREFIX="$PWD/.cache/identity/pilot" &&
 "$IDENTITY_PYTHON" -I scripts/install_identity.py source \
   --repository-root . \
-  --source-commit 721b638a6da31fed72ba2a1aaa37e9f412585db1 \
-  --source-tree b0b9412d083df496d8981c363e8d4e456c63f9eb \
+  --source-commit 89ea6aa8554723c229b1eb6017ffa9da3a2e6247 \
+  --source-tree 5fb825f78556a29965dfd34cb89308ffec0f61b3 \
   --prefix "$IDENTITY_INSTALL_PREFIX"
 ```
 
