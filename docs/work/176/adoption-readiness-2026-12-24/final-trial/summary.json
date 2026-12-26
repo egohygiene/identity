@@ -1,0 +1,119 @@
+{
+  "schema": "identity.dated-final-trial-summary/v1",
+  "observedAt": "2026-12-24T21:21:22.807038+00:00",
+  "sourceRevision": "89ea6aa8554723c229b1eb6017ffa9da3a2e6247",
+  "sourceTree": "5fb825f78556a29965dfd34cb89308ffec0f61b3",
+  "binarySha256": "52264a9580104bed928c09391459936952e541a8b2171768d1d207b047379ff5",
+  "coldManagedSourceBuild": {
+    "freshPrivateCargoHome": true,
+    "freshPrivateTargetDirectory": true,
+    "temporarySourceRemovedBeforeInstalledChecks": true,
+    "rustToolchain": "1.97.1",
+    "published": false
+  },
+  "installedChecks": {
+    "doctor": "passed",
+    "selfTestSteps": 18,
+    "syntheticOutputs": 14
+  },
+  "realConsumers": [
+    {
+      "repository": "egohygiene/identity",
+      "revision": "777b8f84ef94c6635cb78f5f3d7348cebdba1f9a",
+      "outputs": 21,
+      "receipt": "identity-lifecycle.json"
+    },
+    {
+      "repository": "egohygiene/mantle",
+      "revision": "b56a4328c9aa73b758bd231c8ee452e27ca3d717",
+      "outputs": 25,
+      "receipt": "mantle-lifecycle.json"
+    },
+    {
+      "repository": "egohygiene/egolint",
+      "revision": "f60e5e6d4d6cb60fa56645dc31fc458088189c13",
+      "outputs": 25,
+      "receipt": "egolint-lifecycle.json"
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "revision": "eddf48201673b660955c9dd621f464caf0680cb4",
+      "outputs": 26,
+      "receipt": "empathy-lifecycle.json"
+    },
+    {
+      "repository": "egohygiene/optiflow",
+      "revision": "de18450a5fc2186b8fb18ed088449a29fd352f61",
+      "outputs": 25,
+      "receipt": "optiflow-lifecycle.json"
+    }
+  ],
+  "selectedOutputCount": 122,
+  "loopbackArtifactReplacement": "passed; exact prior output restoration and existing negative controls; not official release transport",
+  "targetLicensePackages": 77,
+  "extractionVerifier": "passed:16 byte-identical,4 evolution records,8 profiles,45 targets; baseline manifest unchanged",
+  "installerZipappSha256": "cbdf930545e6e551e1c42250e3671d6b8b64779c38e7d56f7824bf28f8b232a6",
+  "earlierPacket": "../summary.json retains actual721b638 suite/managed replacement/uninstall subjects; the final binary is distinct and its lifecycle/loopback checks are freshly executed.",
+  "advisoryScope": "Same exact three repaired lockfile hashes as ../advisory-review.json; no new API query or default-branch alert closure inferred.",
+  "browser": "Storage admission refused on clean89ea6aa before pull; no browser qualification.",
+  "limits": [
+    "Native Linux x86_64 only; no physical-hardware, native Mac/Windows or broad minimum-runtime support promotion.",
+    "Both source candidates still identify as package1.0.0; source/binary identities distinguish them from the historical release.",
+    "Official successor release/download, actual live public kit/restore and released-consumer adoption remain open.",
+    "No human creative approval, ADR disposition, hosted workflow dispatch or fleet mutation occurs."
+  ],
+  "receipts": [
+    {
+      "file": "browser-host-qualification.json",
+      "sha256": "e8f5bc6f5c6d89503ec3eef6289158bc8d8cb1cb3520fdd51dbc8895a9368068"
+    },
+    {
+      "file": "egolint-lifecycle.json",
+      "sha256": "d0a90d8f25b5473f81c64a2ddca48119cf50ac51e097b97bf3331e882a22da99"
+    },
+    {
+      "file": "empathy-lifecycle.json",
+      "sha256": "56bacba07920431c6210cc0ca5ce17ed5d14f3a8f572378b171b022905821bba"
+    },
+    {
+      "file": "identity-lifecycle.json",
+      "sha256": "dd66f384b774d96d7548a0105e37cc0a7d7895f0f61c1d54779e89b2190772c0"
+    },
+    {
+      "file": "installed-doctor.json",
+      "sha256": "1eae3660b168fa53055c90ebe7c2682ebc679a987782ff76b4f1734d2c22ffe3"
+    },
+    {
+      "file": "installed-self-test.json",
+      "sha256": "0c0f117a65aa0117d79412f01f15947271285ca7313e64ff12699de26bd3ace7"
+    },
+    {
+      "file": "installer-preparation.json",
+      "sha256": "fdfd1cdb49a37b698199827acd196d2e4f36d78d5eba6a5658cd52d54e5d04e8"
+    },
+    {
+      "file": "linux-target-license.json",
+      "sha256": "a58918bd421344657fb92d8678708d44be25f7c4f9be62294c20d0957513d5d3"
+    },
+    {
+      "file": "local-install-replacement.json",
+      "sha256": "24150e8921c2094ebaef623bfaced11354c4e592eb90eaaeea7c4dbe6946a5b8"
+    },
+    {
+      "file": "managed-installation.json",
+      "sha256": "4ddb7dac2a268d2b30fe09b527664ef2dcf38bfd8562ece1a0901763f3df3cc3"
+    },
+    {
+      "file": "mantle-lifecycle.json",
+      "sha256": "6187ed1a774ee5aa23093826da8bff4bf039f73c1fe9446647ab9c087f50a23d"
+    },
+    {
+      "file": "optiflow-lifecycle.json",
+      "sha256": "819bd4bc3be322aa70213e5096bb623380937d56665f2c83c0a6bc9d1b12a2dc"
+    },
+    {
+      "file": "source-input-comparison.json",
+      "sha256": "cac6219d0319711a3be9925e8a160a85ee07357aa0b1a62cd10e110585252a1e"
+    }
+  ]
+}

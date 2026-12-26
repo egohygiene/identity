@@ -1,0 +1,43 @@
+{
+  "binaryName": "identity",
+  "kind": "source",
+  "members": {
+    "LICENSE": {
+      "bytes": 1068,
+      "mode": 420,
+      "sha256": "1deb55b00af813e1c8f086e851d0e1ed2084ea942a54996f069df05cd0561372"
+    },
+    "identity": {
+      "bytes": 6371904,
+      "mode": 493,
+      "sha256": "52264a9580104bed928c09391459936952e541a8b2171768d1d207b047379ff5"
+    }
+  },
+  "previous": null,
+  "provenance": {
+    "cargoLocked": true,
+    "expectedArchiveSha256": null,
+    "host": {
+      "architectureSources": {
+        "host": "linux-uname",
+        "process": "linux-proc-self-exe-elf64"
+      },
+      "hostArchitecture": "x86_64",
+      "physicalHardwareAttested": false,
+      "processArchitecture": "x86_64",
+      "system": "linux",
+      "translation": {
+        "mechanism": "linux-kernel-process",
+        "status": "not-detected"
+      }
+    },
+    "published": false,
+    "rustToolchain": "1.97.1",
+    "sourceArchiveSha256": "ff7d8b97aab237748416eae0c0bab674574759ba522f66cde1b619536146e1fc",
+    "sourceTree": "5fb825f78556a29965dfd34cb89308ffec0f61b3"
+  },
+  "rustTarget": "x86_64-unknown-linux-gnu",
+  "schema": "identity.installed-version/v1",
+  "sourceCommit": "89ea6aa8554723c229b1eb6017ffa9da3a2e6247",
+  "version": "1.0.0"
+}

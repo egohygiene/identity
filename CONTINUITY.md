@@ -7,23 +7,22 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T02:32:02Z'
+  updated_at: '2026-12-24T21:21:48Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Review current static, safe browser-diagnostic and actual cold installed-consumer source
-    checkpoints for issues176/98.
+  purpose: Review Identity dependency repairs, current installed-consumer proof and the pinned source
+    quickstart for adoption.
   includes:
-  - Rust formatting repair and bounded expected/observed browser image identities before the unchanged
-    strict guard.
-  - Actual current Linux cold source installation, installed doctor/self-test and immutable registry
-    recheck.
+  - Compatible Cargo/renderer advisory repairs and exact-lock license observations.
+  - Cold managed source installation, five real consumer lifecycles and local replacement/rollback/uninstall.
+  - Current extraction-evolution reconciliation, copyable source/Mac guides and bounded remaining
+    gates.
   excludes:
-  - No hosted workflow rerun, browser image pull/run, native Mac/Windows qualification or publication.
-  - No historical receipt rewrite, image admission relaxation, policy ratification or new creative
-    approval.
+  - Hosted workflow dispatch, browser image pull/run, native Mac/Windows qualification and publication.
+  - Creative reapproval, ADR ratification, released-consumer claims and fleet mutation.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -34,19 +33,20 @@ scope:
   - AGENTS.md
   - docs/decisions/policy-reference.json
   - docs/work/176/ROADMAP.md
-  - docs/work/176/SOURCE_RECHECK_2026-12-13.md
-  - docs/evidence/identity-browser-registry-recheck-2026-12-13.json
-  - scripts/qualify_browser.py
-  - scripts/install_identity.py
+  - docs/work/176/ADOPTION_READINESS_2026-12-24.md
+  - docs/work/176/adoption-readiness-2026-12-24/summary.json
+  - docs/work/176/adoption-readiness-2026-12-24/final-trial/summary.json
+  - docs/consumers/SOURCE_QUICKSTART.md
+  - migration/empathy-extraction-evolution-v1.json
   - https://github.com/egohygiene/.github/issues/96
 work:
-  objective: Review current static, safe browser-diagnostic and actual cold installed-consumer source
-    checkpoints for issues176/98.
+  objective: Review Identity dependency repairs, current installed-consumer proof and the pinned source
+    quickstart for adoption.
   success_conditions:
-  - Format and current Rust/Python checks pass with explicit ignored/skipped cases.
-  - Cold-installed exact functional source passes doctor and18 self-test checks after temporary source
-    removal.
-  - Retain safe mismatch observations without relaxing strict browser identity admission.
+  - Current locked advisories reviewed/repaired with retained responses and package metadata.
+  - Exact installed candidate passes self-test and five source-consumer lifecycles without mutating
+    originals.
+  - Quickstart/evolution evidence verified and remaining native/release gates retain their owners.
   active_issue:
     provider: github
     id: egohygiene/identity#176
@@ -54,61 +54,64 @@ work:
   next:
     kind: action
     id: confirm-source-integration-and-reconcile-remaining-acceptance
-    description: Review draft195; use a prepared actual browser lane to capture the observed Docker
-      identity, then reconcile native/release acceptance under176/98.
+    description: Review this candidate after draft195, then use its bounded Mac/browser and release/adoption
+      gates under98; reconcile116 last.
     readiness: ready
     references:
     - https://github.com/egohygiene/identity/pull/195
+    - https://github.com/egohygiene/identity/issues/98
     - https://github.com/egohygiene/identity/issues/176
     depends_on: []
 state:
   base:
-    revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
-    ref: refs/heads/main
-    verified_at: '2026-12-13T02:25:51Z'
+    revision: 80521234d344c39234a673dd766b138d1d7cbc3b
+    ref: refs/heads/codex/sprint10-identity-dec13
+    verified_at: '2026-12-24T21:21:47Z'
   candidate:
-    branch: codex/sprint10-identity-dec13
+    branch: codex/identity-adoption-finish-dec18
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/identity#195
-      url: https://github.com/egohygiene/identity/pull/195
-    handoff_state: review-reference-recorded
+    pull_request: null
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-13T02:25:51Z'
+    observed_at: '2026-12-24T21:21:47Z'
     default_branch_revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
     issue_state: open
-    pull_request_state: open
-    notes: Provider main unchanged at777b8f84; draft195 open on the selected branch. Functional d925f2bf88f036a5f61ef419d04cecb1b0369e15
-      is not merged or published.
+    pull_request_state: not-applicable
+    notes: Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was
+      not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not
+      merged or published.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-13T02:32:02Z'
+  reviewed_at: '2026-12-24T21:21:48Z'
   reviewed_by: Codex
   evidence:
-  - command: Pinned Rust1.97.1 format, all-target/all-feature Clippy and Rust suite
+  - command: Rust1.97.1 format, all-target/all-feature Clippy and full suite
     outcome: passed
-    notes: 139 tests pass; four existing ignored.
-    observed_at: '2026-12-13T02:32:02Z'
-  - command: Complete Python suite and focused browser controls
+    notes: 139 pass; four existing ignored. Fresh locked release build passes.
+    observed_at: '2026-12-24T21:21:48Z'
+  - command: Complete Python suite and repository verifiers
     outcome: passed
-    notes: 452 tests run; two explicit skips. Twelve focused browser controls pass.
-    observed_at: '2026-12-13T02:32:02Z'
-  - command: Actual cold managed source install, installed doctor and self-test
+    notes: 452 run; two skips. Docs, extraction, release/mascot/publication/source checks pass.
+    observed_at: '2026-12-24T21:21:48Z'
+  - command: Node24.21.0/pnpm11.21.0 renderer and public fixture build
     outcome: passed
-    notes: Exact d925f2b commit/tree; fresh private Cargo build; source checkout removed before18
-      installed checks and14 synthetic outputs.
-    observed_at: '2026-12-13T02:32:02Z'
-  - command: Anonymous exact official MCR index/manifest/config recheck
+    notes: Frozen install,51 syntax files,424 tests and both static builds pass; no browser claim.
+    observed_at: '2026-12-24T21:21:48Z'
+  - command: Exact cold installation, current advisory review and real source-consumer proof
     outcome: passed
-    notes: Received bytes match retained digests; no browser runtime result.
-    observed_at: '2026-12-13T02:32:02Z'
+    notes: Final89ea6aa cold install/self-test18, five current consumers/122 outputs and loopback
+      replacement pass. Earlier managed rollback/uninstall pass; unchanged lockfile210 OSV queries
+      have no matches.
+    observed_at: '2026-12-24T21:21:48Z'
   environment_limitations:
-  - Linux x86_64 source result; no physical hardware attestation or platform promotion.
-  - Earlier browser mismatch cause unavailable until a real run retains the new bounded observation.
-  - No hosted Actions dispatch, browser runtime, signed release or native Mac/Windows acceptance.
+  - Linux source evidence only; earlier721b638 suite/managed lifecycle and final89ea6aa fresh-binary
+    receipts retain distinct subjects. Original uploader observation flake stays for reconciliation.
+  - 'Browser admission refused before pull: VFS reserve16GiB exceeds available251MiB; old hosted mismatch
+    remains unattributed.'
+  - Native Mac/selected cohort, successor release/download and actual live/released-consumer acceptance
+    remain open.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -136,31 +139,31 @@ Read the canonical sources and owner issues below. Recheck main, open PRs and af
 
 ## Current objective and success conditions
 
-Review current static, safe browser-diagnostic and actual cold installed-consumer source checkpoints for issues176/98.
+Review Identity dependency repairs, current installed-consumer proof and the pinned source quickstart for adoption.
 
 ## State snapshot
 
-At 2026-12-13T02:25:51Z, verified main was 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a. This existing PR is being reconciled with that main; the containing revision remains intentionally null. Provider main unchanged at777b8f84; draft195 open on the selected branch. Functional d925f2bf88f036a5f61ef419d04cecb1b0369e15 is not merged or published.
+At 2026-12-24T21:21:47Z, verified comparison base was 80521234d344c39234a673dd766b138d1d7cbc3b. This source candidate is prepared against that base; the containing revision remains intentionally null. Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not merged or published.
 
 ## Completed and material changes
 
-Formatted three Rust files; added digest-only browser mismatch observation and privacy/refusal controls. Retained the independent registry byte recheck and exact installed-source qualification guide.
+Functional721b638 repairs compatible Cargo/renderer versions. Qualified source89ea6aa adds extraction-evolution reconciliation and the initial adoption packet. The containing handoff pins the final trial89ea6aa and retains fresh52264a95 binary/self-test/five-consumer/loopback receipts. Earlier721b638 evidence retains its own subject.
 
 ## Validation and review evidence
 
-Rust139 passes/four ignored, Python452 run/two skips, strict Clippy/format pass. Actual cold-installed functional d925 source passes doctor and18 self-tests after build-source removal. Registry digests match historical receipt without rewriting it.
+139 Rust pass/four ignored;452 Python run/two skips;424 renderer tests and both static builds pass. Final89ea6aa cold install and self-test18, five actual source consumers122 outputs and loopback replacement pass. Exact-lock210 OSV queries report zero matches; main still has31 GitHub alerts.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Browser mismatch remains unattributed: old output omitted observed Docker ID. Actual browser/native platform, signed release and remaining human audit acceptance stay open.
+Native Mac and selected other-host qualification, adequately sized exact browser lane, successor release/download and actual live/released-consumer acceptance remain under98. The first unreproduced uploader observation flake is retained under176. Final audit/refactor remains deferred.
 
 ## Next dependency-ready work
 
-Review draft195; use a prepared actual browser lane to capture the observed Docker identity, then reconcile native/release acceptance under176/98.
+Review this candidate after draft195, then use its bounded Mac/browser and release/adoption gates under98; reconcile116 last.
 
 ## Parallel changes and reconciliation
 
-Existing historical receipts and ADR dispositions remain intact. Future concurrent main changes require fresh reconciliation.
+Draft195 is the unmerged stack base and retains its own evidence. No other repository is changed by the disposable consumer rehearsals.
 
 ## Privacy and redaction
 
@@ -172,4 +175,4 @@ After domain checks, refresh the handoff in the same bounded change. Verify the 
 
 ## Compaction and supersession
 
-Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: formatting and bounded diagnostic evidence preserve existing runtime, installation and strict image-admission decisions without changing human dispositions.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: this completes existing validation and adapter boundaries without changing organization policy, architecture or approval authority.

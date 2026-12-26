@@ -8,8 +8,8 @@ versions and integrity hashes are committed in `pnpm-lock.yaml`.
 | --- | ---: | --- | --- | --- | --- | --- |
 | React | 19.2.8 | MIT | Runtime, distributed | Declarative rendering and hydration of the framework-neutral view model | DOM rendering only; no network or credentials | Static fixture, semantic DOM, and screenshot tests can be run against another adapter |
 | React DOM | 19.2.8 | MIT | Runtime, distributed | Server rendering and browser hydration | DOM and HTML serialization | Same renderer contract and browser acceptance suite |
-| Vite | 8.2.0 | MIT | Build-time | Static bundle and route-relative asset build | Build filesystem and local preview server | Any static bundler that preserves the output and test contracts |
-| Vitest | 4.1.10 | MIT | Test-only | Deterministic component and contract tests | Local process and JSDOM test execution | Node test runner using the same fixtures |
+| Vite | 8.3.7 | MIT | Build-time | Static bundle and route-relative asset build | Build filesystem and local preview server | Any static bundler that preserves the output and test contracts |
+| Vitest | 4.1.12 | MIT | Test-only | Deterministic component and contract tests | Local process and JSDOM test execution | Node test runner using the same fixtures |
 | jsdom | 30.0.1 | MIT | Test-only | Static DOM inspection | In-memory DOM only | Browser-only contract tests |
 | Playwright Test | 1.62.1 | Apache-2.0 | Test-only | Browser accessibility, interaction, responsive, download, and visual evidence | Local Chromium process and loopback server; no credentials | Any pinned browser runner that preserves screenshots and interactions |
 | axe-core | 4.11.0 | MPL-2.0 | Test-only, not distributed | Automated accessibility rule evaluation | In-memory page inspection | Pa11y, Accessibility Insights automation, or equivalent reviewed rules |

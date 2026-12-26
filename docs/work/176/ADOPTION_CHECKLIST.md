@@ -4,6 +4,14 @@ Use this after the [audit roadmap](ROADMAP.md)'s current candidate work.
 A checklist completion is evidence for the named consumer/source/tool/host only.
 It does not approve creative source, activate policy or support every platform.
 
+The [December 24 checkpoint](ADOPTION_READINESS_2026-12-24.md) supplies fresh
+managed Linux installation, source replacement/reactivation/uninstall, current
+lockfile advisory/license review and five actual current-main source lifecycles.
+Its per-consumer evidence is reusable when selecting that exact source/tool;
+the boxes below remain an acceptance worksheet for each actual rollout and
+released artifact. Use the [source quickstart](../../consumers/SOURCE_QUICKSTART.md)
+for the current immutable trial pin.
+
 The [five-consumer rehearsal](ADOPTION_REHEARSAL_2026-12-08.md) supplies current
 local evidence for explicit candidate import, generation, verification, controlled
 drift/refusal/restoration and clean no-op recovery. Its copied executable smoke

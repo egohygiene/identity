@@ -41,12 +41,14 @@ explain the separate product-experience route at `egohygiene.io/identity/`.
 
 ## Use Identity in a project
 
-For the current source candidate, use the [pinned Mac trial](docs/consumers/MAC_PILOT.md):
-install into `.cache/identity/pilot` inside the checkout, run `identity doctor`,
-then run the disposable self-test under `.cache/identity/checks`. These commands are new
-candidate work and still need execution checks. The historical `v1.0.0`
-release does not include them. [Installation and rollback](docs/releases/INSTALLING.md)
-separate this source trial from future verified prebuilt downloads.
+Use the [pinned source quickstart](docs/consumers/SOURCE_QUICKSTART.md) to install
+the current candidate, run `identity doctor` and exercise its disposable
+self-test. The [current Linux rehearsal](docs/work/176/ADOPTION_READINESS_2026-12-24.md)
+records a fresh managed installation and five real repository lifecycles.
+The [Mac trial](docs/consumers/MAC_PILOT.md) uses the same source pin and still
+needs native Mac execution. The historical `v1.0.0` release lacks these commands;
+[installation and rollback](docs/releases/INSTALLING.md) explains the separate
+source and prebuilt routes.
 
 Start with the [authoring worksheet](docs/consumers/AUTHORING.md) and
 [minimal and expanded examples](examples/v1/README.md). The

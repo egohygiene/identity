@@ -4,6 +4,12 @@ This is the golden path for adding a repository, product, or publication to the
 Identity system after `v1.0.0`. It turns a one-off branding exercise into a
 reviewable source-and-projection lifecycle.
 
+To acquire a current tool, start with the [pinned source quickstart](SOURCE_QUICKSTART.md).
+The [December 24 Linux rehearsal](../work/176/ADOPTION_READINESS_2026-12-24.md)
+records a fresh installation and five real source-consumer lifecycles. It is
+source-candidate evidence; the historical release and native Mac trial retain
+their separate status.
+
 Start with the [authoring worksheet](AUTHORING.md) and the
 [minimal/expanded examples](../../examples/v1/README.md). They map existing
 fields to their authorities and selected consumers. The

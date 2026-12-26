@@ -8,7 +8,7 @@ guides run from the checkout root; consumer paths remain explicit.
 | Understand the product | [Overview, preview and capabilities](OVERVIEW.md), [architecture](../ARCHITECTURE.md), [system responsibilities](../SYSTEM.md) |
 | Install and try on macOS | [Pinned Mac candidate trial](consumers/MAC_PILOT.md), [installation and rollback](releases/INSTALLING.md), [candidate acceptance](releases/CANDIDATE_ACCEPTANCE.md) |
 | Author a project's identity | [Authoring worksheet](consumers/AUTHORING.md), [v1 examples](../examples/v1/README.md), [explicit v1 initializer](consumers/V1_INITIALIZATION.md), [field review](reviews/identity-fields-2026-10-18.md) |
-| Adopt and generate | [Adoption](consumers/ADOPTION.md), [CLI and optional projections](USAGE.md), [complete Brand Kit](consumers/COMPLETE_BRAND_KIT.md) |
+| Adopt and generate | [Pinned source quickstart](consumers/SOURCE_QUICKSTART.md), [adoption](consumers/ADOPTION.md), [CLI and optional projections](USAGE.md), [complete Brand Kit](consumers/COMPLETE_BRAND_KIT.md) |
 | Select optional outputs | [Presentation profiles](consumers/PRESENTATION_PROFILES.md), [launch documents](consumers/LAUNCH_DOCUMENTS.md), [outreach email and social kits](consumers/OUTREACH_KITS.md), [visuals](consumers/OPTIONAL_VISUALS.md) |
 | Integrate other tools | [Initialization and validation handoffs](consumers/INITIALIZATION_AND_VALIDATION_HANDOFFS.md), [product component scope](consumers/PRODUCT_DESIGN_SYSTEM_SCOPE.md) |
 | Develop and inspect | [Development setup and Task commands](DEVELOPMENT.md), [compiler/packages/evidence](IMPLEMENTATION.md), [renderer](../renderer/README.md), [validator modules](../scripts/identity_validation/README.md) |

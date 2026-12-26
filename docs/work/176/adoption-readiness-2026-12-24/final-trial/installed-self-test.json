@@ -1,0 +1,301 @@
+{
+  "binarySha256": "52264a9580104bed928c09391459936952e541a8b2171768d1d207b047379ff5",
+  "buildRequested": false,
+  "childInterpreterSelection": "absolute executable of this selected self-test interpreter",
+  "compiledBinaryArchitecture": "x86_64",
+  "directoryPrivacy": "POSIX mode 0700",
+  "driftProbe": {
+    "replacementWithoutApprovalRefused": true,
+    "restoration": "exact captured synthetic artifact bytes; no approval bypass",
+    "verifyRefused": true
+  },
+  "environment": {
+    "kernelMachine": "x86_64",
+    "kernelRelease": "6.18.64",
+    "operatingSystem": "Linux",
+    "physicalHardwareAttested": false,
+    "pythonImplementation": "CPython",
+    "pythonPointerBits": 64,
+    "pythonVersion": "3.12.14",
+    "supportedPlatformClaim": false
+  },
+  "fixture": {
+    "files": {
+      "brief.md": {
+        "bytes": 181,
+        "sha256": "797e315b6561c0cc9a54db7d2ad63698dd32e1b4be040e5383ed534e4c491739"
+      },
+      "candidates/README.md": {
+        "bytes": 79,
+        "sha256": "bb4eb0c1819bef9e021d1b49b1d284a6487b120dd597ab7403c698d5a0b65fc3"
+      },
+      "defaults/organization.tokens.json": {
+        "bytes": 2475,
+        "sha256": "c7c9313829c1995afe25e5c08e72b73fbf0db46bdc2de77e451259e0e12a509e"
+      },
+      "governance/approvals.json": {
+        "bytes": 6212,
+        "sha256": "4e7e1b5e394d5784a4b0e2a4f9eacf529f6566391b70d0821ef7a7c28f54406f"
+      },
+      "governance/provenance.json": {
+        "bytes": 2929,
+        "sha256": "cf223a4a13ccb28712cd1fecf75aa55dfd24bc7c87922aef446d56404785376b"
+      },
+      "guidance/design-references.json": {
+        "bytes": 1243,
+        "sha256": "bb023285f7d40b40239a465bee68a09887047f86f458fb530471739384bb2339"
+      },
+      "guidance/design-system.json": {
+        "bytes": 4262,
+        "sha256": "aec24474cce5410d245a55cf86ea55720c17fd786e2f798ec9758d637c203077"
+      },
+      "guidance/mascot.json": {
+        "bytes": 2235,
+        "sha256": "9bbba3b8735a081a42aab8c05bd97a6f2e761a652a176a6823b6d1b42cd42aeb"
+      },
+      "guidance/usage.json": {
+        "bytes": 11630,
+        "sha256": "11c1db6df15d1bfa8ef87791c0e3aa883b32aa02f1d7f3335f159bada89479b0"
+      },
+      "guidance/voice.json": {
+        "bytes": 9877,
+        "sha256": "347865d1faeebd6beea86463419c7a59bf11ec91a3f63821d3f723a9146f77f3"
+      },
+      "identity.json": {
+        "bytes": 1613,
+        "sha256": "67794ddfea2b4f48e6c686cf3da0f47c6e43c9ff830c1f3fe27cd22bc5db7803"
+      },
+      "overrides/product.tokens.json": {
+        "bytes": 1143,
+        "sha256": "f03b0d20a09c9fd7b33a556799c5d23c2bf248fbcd7fba37c47825a4146a3632"
+      },
+      "references/README.md": {
+        "bytes": 80,
+        "sha256": "fe51f057f11efd7cc58c3416112128fa7985a73b54e0a3b2f1742b098646fe26"
+      },
+      "sources/kern.svg": {
+        "bytes": 470,
+        "sha256": "c1d0d2acc3f516d09db95e3f02ff9631ff0f5f476970b1194f0981396c1cc637"
+      },
+      "sources/legacy-wordmark.svg": {
+        "bytes": 320,
+        "sha256": "9313a860eb179176e7c4d7603d7720b270bd51dd7287e14b4d8f55213621dd41"
+      },
+      "sources/mark.svg": {
+        "bytes": 263,
+        "sha256": "b6d5becc4b80588f06199662463f17aaee45d069a135a8b6f6742805eaac20ad"
+      },
+      "targets/profiles.json": {
+        "bytes": 281,
+        "sha256": "6c2ee37649d86750677540c4b85b32151affc4a2b07357407e6b378a86c8120e"
+      }
+    },
+    "inventorySha256": "e22201441d30505df883d557aa7d7234952a9c9e74ff6e04a4b6be55a9735922",
+    "scope": "existing fictional Example Product fixture; its synthetic decisions approve no real brand",
+    "source": "tests/fixtures/v1/valid/minimal/.identity"
+  },
+  "generated": {
+    "files": {
+      ".identity-manifest.json": {
+        "bytes": 11072,
+        "sha256": "8ae2ce997660342630b6d497951311473ad5ee30a05edae4e14c25a53eb19b03"
+      },
+      "brand/mark.svg": {
+        "bytes": 263,
+        "sha256": "b6d5becc4b80588f06199662463f17aaee45d069a135a8b6f6742805eaac20ad"
+      },
+      "packages/guidance/README.md": {
+        "bytes": 20090,
+        "sha256": "72de4e2cc95c2a1f6e2f788ed6bb15cbc69406f0d8eb571dc4ab54439211824d"
+      },
+      "packages/guidance/voice-and-usage.json": {
+        "bytes": 21266,
+        "sha256": "3bf4c7cff181589933894af641d4ff43d2cc05e9b164ce6a043926cf40584e8d"
+      },
+      "packages/metadata/metadata.json": {
+        "bytes": 249,
+        "sha256": "b393cf7e6a79f7d419950c481ec2bee3615cee267a8c3fa475bf522e24c98be0"
+      },
+      "packages/metadata/open-graph.html": {
+        "bytes": 244,
+        "sha256": "30701a683ddf7dbc5fa5236234c27c887cb879ed6486ff936266f0dcb805c0d0"
+      },
+      "packages/metadata/package.json": {
+        "bytes": 342,
+        "sha256": "5d1f5a5db300379fa7fafe7845311b1d5796f0bffb083ed6a44cd3cc51dd528f"
+      },
+      "packages/renderer/brand-kit.view-model.json": {
+        "bytes": 29121,
+        "sha256": "ca1e6f9cce42f1d62f51379f76632cad72fb7e039d677dd5d1a8366ba47fe3b8"
+      },
+      "packages/tokens/package.json": {
+        "bytes": 414,
+        "sha256": "d37c7947f8662c1c970b03d2bdfb05e5e4a629f2c9156edee0bf217d1ec27843"
+      },
+      "packages/tokens/tailwind.theme.json": {
+        "bytes": 363,
+        "sha256": "0ab35788a542e279f92ef3ea93eaff323bbc75814d5931b7a2f3a21e8baa57a0"
+      },
+      "packages/tokens/tokens.css": {
+        "bytes": 376,
+        "sha256": "83423fb81f57a4f2176ae4ec417900a9427b0daf10ddd9ace27663221573ba1b"
+      },
+      "packages/tokens/tokens.d.ts": {
+        "bytes": 344,
+        "sha256": "3e8f23156481845d31e3964c302887c503da69041a2e5af3779ddd08a75290ea"
+      },
+      "packages/tokens/tokens.js": {
+        "bytes": 856,
+        "sha256": "648c947db230166a181db4ca21ffd7ebb981598da806a58c56e3c44ef5205c1a"
+      },
+      "packages/tokens/tokens.json": {
+        "bytes": 3307,
+        "sha256": "6fb60127c6433f7e8ba91999c7c54bd4ed754458013e1acf23e7e2f0036e96b9"
+      }
+    },
+    "inventorySha256": "708acc3ff81a9432680e0401a0ef9827ae3071f77727c69153428ce3383b5cac"
+  },
+  "initialization": {
+    "canonicalSourceAdopted": false,
+    "inventedApprovals": false,
+    "status": "incomplete"
+  },
+  "networkRequested": false,
+  "observedAt": "2026-12-24T21:16:42.107716+00:00",
+  "packageVersion": "1.0.0",
+  "preservation": {
+    "canonicalSourceAndApprovalsUnchanged": true,
+    "unrelatedFilesUnchanged": true
+  },
+  "schema": "identity.installed-self-test/v1",
+  "scope": "new synthetic consumers only; local smoke, not native release or interrupted-transaction qualification",
+  "status": "passed",
+  "steps": [
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "installed-version",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "installed-help",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-init-incomplete-review-candidate",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 1,
+      "expected": "nonzero rejection",
+      "name": "v1-init-existing-candidate-refused",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "legacy-v0-init",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "legacy-v0-validate",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-init-preserves-legacy-source",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 1,
+      "expected": "nonzero rejection",
+      "name": "v1-missing-runtime-rejected-before-writes",
+      "pythonDeliberatelyUnavailable": true,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-init-exact-synthetic-source-import",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-source-preflight-generate",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-verify",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 1,
+      "expected": "nonzero rejection",
+      "name": "v1-drift-rejected",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 1,
+      "expected": "nonzero rejection",
+      "name": "v1-drift-replacement-refused",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-restored-verify",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-inspect-without-python",
+      "pythonDeliberatelyUnavailable": true,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-no-op-recovery-without-python",
+      "pythonDeliberatelyUnavailable": true,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-repeat-generation",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    },
+    {
+      "exitCode": 0,
+      "expected": "success",
+      "name": "v1-final-verify",
+      "pythonDeliberatelyUnavailable": false,
+      "status": "passed"
+    }
+  ]
+}
