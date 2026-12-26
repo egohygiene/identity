@@ -29,17 +29,13 @@ print(json.dumps({
     'pythonPointerBits': 64 if sys.maxsize > 2**32 else 32,
 }))
 ";
-const PYTHON_RECOVERY: &str =
-    "Install Python 3.11 or newer separately, or set IDENTITY_PYTHON to its executable. Then run identity doctor again.";
+const PYTHON_RECOVERY: &str = "Install Python 3.11 or newer separately, or set IDENTITY_PYTHON to its executable. Then run identity doctor again.";
 
 macro_rules! fixture_file {
     ($relative:literal) => {
         (
             $relative,
-            include_str!(concat!(
-                "../tests/fixtures/v1/valid/minimal/",
-                $relative
-            )),
+            include_str!(concat!("../tests/fixtures/v1/valid/minimal/", $relative)),
         )
     };
 }
@@ -76,18 +72,29 @@ fn stop_probe(child: &mut Child) {
 
 fn bounded_probe(command: &mut Command) -> Result<Vec<u8>> {
     const MAXIMUM_OUTPUT: u64 = 65_536;
-    let mut child = command.stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
-    let stdout = child.stdout.take().context("Python probe stdout is unavailable")?;
+    let mut child = command
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()?;
+    let stdout = child
+        .stdout
+        .take()
+        .context("Python probe stdout is unavailable")?;
     let (sender, receiver) = mpsc::channel();
     thread::spawn(move || {
         let mut bytes = Vec::new();
-        let result = stdout.take(MAXIMUM_OUTPUT + 1).read_to_end(&mut bytes).map(|_| bytes);
+        let result = stdout
+            .take(MAXIMUM_OUTPUT + 1)
+            .read_to_end(&mut bytes)
+            .map(|_| bytes);
         let _ = sender.send(result);
     });
     let deadline = Instant::now() + Duration::from_secs(10);
     let mut captured = None;
     loop {
-        if captured.is_none() && let Ok(result) = receiver.try_recv() {
+        if captured.is_none()
+            && let Ok(result) = receiver.try_recv()
+        {
             captured = Some(result?);
         }
         if captured.as_ref().is_some_and(|bytes| bytes.len() > 65_536) {
@@ -109,7 +116,9 @@ fn bounded_probe(command: &mut Command) -> Result<Vec<u8>> {
     let bytes = if let Some(bytes) = captured {
         bytes
     } else {
-        receiver.recv_timeout(Duration::from_secs(1)).context("Python probe output is unavailable")??
+        receiver
+            .recv_timeout(Duration::from_secs(1))
+            .context("Python probe output is unavailable")??
     };
     if bytes.len() > 65_536 {
         bail!("Python probe exceeded its output limit");
@@ -137,7 +146,11 @@ fn python_observation(python: &OsStr) -> Value {
         return json!({"ready": false, "status": "invalid-probe-response", "recovery": PYTHON_RECOVERY});
     }
     result["ready"] = json!(ready);
-    result["status"] = json!(if ready { "available" } else { "unsupported-version" });
+    result["status"] = json!(if ready {
+        "available"
+    } else {
+        "unsupported-version"
+    });
     result["minimumVersion"] = json!("3.11");
     if !ready {
         result["recovery"] = json!(PYTHON_RECOVERY);
@@ -188,11 +201,17 @@ pub(crate) fn doctor(arguments: &DoctorArguments) -> Result<()> {
             if let Some(version) = report["python"]["version"].as_array() {
                 println!(
                     "Selected interpreter version: {}",
-                    version.iter().map(Value::to_string).collect::<Vec<_>>().join(".")
+                    version
+                        .iter()
+                        .map(Value::to_string)
+                        .collect::<Vec<_>>()
+                        .join(".")
                 );
             }
             if ready {
-                println!("Ready for local v1 initialization and source preflight. No platform-support qualification is implied.");
+                println!(
+                    "Ready for local v1 initialization and source preflight. No platform-support qualification is implied."
+                );
             } else {
                 println!("{PYTHON_RECOVERY}");
             }
@@ -246,7 +265,10 @@ fn run_self_test_program(
         .stdin(Stdio::piped())
         .spawn()
         .context("cannot start the isolated installed-binary self-test")?;
-    let mut stdin = child.stdin.take().context("self-test stdin is unavailable")?;
+    let mut stdin = child
+        .stdin
+        .take()
+        .context("self-test stdin is unavailable")?;
     let (sender, receiver) = mpsc::channel();
     thread::spawn(move || {
         let result = stdin.write_all(program.as_bytes());
@@ -255,12 +277,17 @@ fn run_self_test_program(
     });
     let deadline = Instant::now() + Duration::from_mins(3);
     let status = loop {
-        if let Some(status) = child.try_wait().context("cannot observe the installed-binary self-test")? {
+        if let Some(status) = child
+            .try_wait()
+            .context("cannot observe the installed-binary self-test")?
+        {
             break status;
         }
         if Instant::now() >= deadline {
             stop_probe(&mut child);
-            bail!("installed-binary self-test exceeded its 180-second total limit; preserve its private output for inspection");
+            bail!(
+                "installed-binary self-test exceeded its 180-second total limit; preserve its private output for inspection"
+            );
         }
         thread::sleep(Duration::from_millis(10));
     };
