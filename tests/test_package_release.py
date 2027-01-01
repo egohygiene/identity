@@ -349,6 +349,32 @@ class PackageReleaseTests(unittest.TestCase):
             with self.assertRaises(package.PackageError):
                 smoke.host_observation(target("x86_64-pc-windows-msvc"))
 
+    def test_intel_mac_missing_arm_key_requires_positive_native_evidence(self):
+        missing = subprocess.CompletedProcess([], 1, b"", b"sysctl: unknown oid")
+        denied = subprocess.CompletedProcess([], 1, b"", b"operation not permitted")
+
+        def ok(value):
+            return subprocess.CompletedProcess([], 0, value, b"")
+
+        def observe(*probes, cpu="x86_64"):
+            with mock.patch.object(smoke.platform, "system", return_value="Darwin"), \
+                 mock.patch.object(smoke.platform, "machine", return_value=cpu), \
+                 mock.patch.object(smoke, "_probe", side_effect=probes):
+                return smoke.host_observation(target("x86_64-apple-darwin"))
+
+        native = [missing, ok(b"GenuineIntel\n"), ok(b"7\n"), missing]
+        result = observe(*native)
+        self.assertEqual(result["architectureSources"]["host"], "macos-sysctl-intel-vendor-cputype")
+        self.assertEqual(observe(ok(b"0"), missing)["hostArchitecture"], "x86_64")
+        for index, response in [(0, denied), (0, ok(b"invalid")), (1, ok(b"unknown")),
+                                (2, ok(b"12")), (2, denied), (3, ok(b"1")), (3, denied)]:
+            cases = native.copy()
+            cases[index] = response
+            with self.subTest(index=index, response=response), self.assertRaises(package.PackageError):
+                observe(*cases)
+        with self.assertRaises(package.PackageError):
+            observe(*native, cpu="arm64")
+
     def test_linux_process_isa_is_read_independently_of_reported_kernel_arch(self):
         row = target()
         header = executable(row)
