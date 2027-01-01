@@ -54,6 +54,14 @@ def job_blocks() -> dict[str, str]:
 
 
 class ReleaseWorkflowShapeTests(unittest.TestCase):
+    def test_source_gate_reports_each_native_exit_code(self) -> None:
+        gate = job_blocks()["release-gate"]
+        for command in ("cargo fmt", "cargo clippy", "cargo test", "python -m unittest discover",
+                        "python scripts/validate_identity.py", "python scripts/verify_extraction.py"):
+            with self.subTest(command=command):
+                self.assertRegex(gate, r"(?m)^        run: " + re.escape(command) + r"(?: |$)")
+        self.assertNotIn("continue-on-error: true", gate)
+
     def test_fixed_selection_orders_complete_matrix_and_publication(self) -> None:
         jobs = job_blocks()
         self.assertNotIn("package-linux", jobs)

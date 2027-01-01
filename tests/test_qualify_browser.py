@@ -96,11 +96,11 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
         image = {"Id": registry["config_digest"], "Os": "linux", "Architecture": "amd64",
                  "RepoDigests": [registry["image"]], "Config": {"User": config["user"], "Entrypoint": config["entrypoint"], "Cmd": config["cmd"]}}
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             inherited, explicit = root / "inherited.pem", root / "explicit.pem"
             inherited.write_text("synthetic CA input; no TLS is performed\n")
             explicit.write_text("different synthetic CA input\n")
-            unused = root / 'unused,"private-env.pem'
+            unused = root / 'unused,private-env.pem'
             unused.write_text("synthetic unusable inherited selector\n")
             for label, environment_value, cli, selected in (
                 ("unset", None, [], None), ("empty", "", [], None),
@@ -148,7 +148,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_missing_or_non_file_environment_ca_stops_before_output_or_docker(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             private = root / "synthetic-private-author" / "private-ca" / "missing.pem"
             directory = root / "synthetic-private-directory"
             directory.mkdir()
@@ -169,7 +169,10 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
             # missing-file check. NUL is already rejected by pathlib itself.
             for number, character in enumerate([",", '"', *map(chr, range(1, 32)), chr(127)]):
                 unsafe = root / ("synthetic-private-ca" + character + "bundle.pem")
-                unsafe.write_text("synthetic existing CA input\n")
+                # Windows forbids quotes and C0 bytes in local filenames.
+                # Exercise rejection there too, without trying to create an illegal file.
+                if os.name != "nt" or (character != '"' and ord(character) >= 32):
+                    unsafe.write_text("synthetic existing CA input\n")
                 cases.extend(((f"unsafe-{number}-env", unsafe, []),
                               (f"unsafe-{number}-cli", None, ["--proxy-ca", str(unsafe)])))
             alias = root / "safe-ca-alias.pem"
@@ -207,7 +210,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_vfs_disk_preflight_refuses_the_reproduced_small_store(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             info = {"driver": "vfs", "dataRoot": str(root)}
             with patch.object(QUALIFY.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * QUALIFY.GIB)):
                 result = QUALIFY.storage_preflight(info, "unix:///var/run/docker.sock", root, root)
@@ -224,7 +227,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_remote_context_cannot_use_a_coincident_local_data_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             for context in ("remote", ""):
                 destination = root / (context or "explicit-host")
                 calls = []
@@ -258,7 +261,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_failed_receipt_reuses_reserved_storage_without_creating_another_file(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             envelope = {"status": "failed", "failure": "Synthetic preparation storage exhaustion"}
             with QUALIFY.reserve_host_receipt(root) as reserved:
                 self.assertEqual((root / "host-qualification.json").stat().st_size, QUALIFY.HOST_RECEIPT_BYTES)

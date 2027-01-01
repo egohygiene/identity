@@ -163,6 +163,12 @@ class QuotaTests(unittest.TestCase):
         self.assertEqual({child.pid for child in multiprocessing.active_children()}, before)
 
     def test_process_boundary_admits_only_closed_bounded_output(self):
+        if "fork" not in multiprocessing.get_all_start_methods():
+            # The Linux-only quota diagnostic must fail closed on other hosts.
+            with mock.patch.object(quota, "request_core") as request:
+                self.assertIsNone(quota.probe(None))
+                request.assert_not_called()
+            return
         available = quota.core_projection(self.document())
         with mock.patch.object(quota, "request_core", return_value=available):
             self.assertEqual(quota.probe(None), available)

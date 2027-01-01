@@ -619,12 +619,13 @@ class StandaloneTests(unittest.TestCase):
     def test_standalone_zipapp_runs_after_checkout_removed_without_external_tools(self):
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary)
-            source, commit = self.fixture(parent)
             output = parent / "identity-installer.pyz"
-            receipt = builder.build_installer(source, commit, output)
-            self.assertFalse(receipt["published"])
-            self.assertNotIn("Cargo.toml", receipt["members"])
-            shutil.rmtree(source)
+            # TemporaryDirectory handles read-only Git objects on Windows.
+            with tempfile.TemporaryDirectory(dir=parent) as checkout:
+                source, commit = self.fixture(Path(checkout))
+                receipt = builder.build_installer(source, commit, output)
+                self.assertFalse(receipt["published"])
+                self.assertNotIn("Cargo.toml", receipt["members"])
             environment = {key: value for key, value in os.environ.items()
                            if key not in {"PYTHONPATH", "PYTHONHOME"}}
             environment["PATH"] = str(parent / "no-external-tools")

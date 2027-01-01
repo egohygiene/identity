@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2027-01-01T05:48:46Z"
+  updated_at: "2027-01-01T05:53:13Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -58,7 +58,7 @@ state:
   base:
     revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
     ref: "refs/heads/main"
-    verified_at: "2027-01-01T05:40:15Z"
+    verified_at: "2027-01-01T05:53:13Z"
   candidate:
     branch: "codex/identity-self-kit-audit-176"
     revision: null
@@ -69,21 +69,22 @@ state:
     handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2027-01-01T05:48:46Z"
+    observed_at: "2027-01-01T05:53:13Z"
     default_branch_revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
     issue_state: "open"
     pull_request_state: "open"
-    notes: "PR #203 was open at 46091a4 when the next fixes were prepared. See the latest PR checks for the containing revision."
+    notes: "PR #203 was open at 9776b32 when the next fixes were prepared. See the latest PR checks for the containing revision."
   parallel_changes: []
 review:
   status: "partial"
-  reviewed_at: "2027-01-01T05:48:46Z"
+  reviewed_at: "2027-01-01T05:53:13Z"
   reviewed_by: "Codex"
   evidence:
     - {"command":"Compare GitHub recursive trees for 89ea6aa, 0eded37 and 294c27b","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"19 path differences from the installed source trial, all documentation and evidence. No blob differences from the final PR head."}
     - {"command":"Compare manifest to final-trial/identity-lifecycle.json and inspect consumer pins","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"All 21 paths and hashes match. Mantle and EgoLint still use v1.0.0."}
     - {"command":"cargo test --locked --test v1_consumer identity_self_kit_matches_the_checkout_and_refuses_drift","outcome":"not-run","observed_at":"2027-01-01T05:40:15Z","notes":"Local runtime unavailable at the pre-PR checkpoint. Consult the PR checks for later evidence."}
     - {"command":"Inspect PR #203 GitHub jobs for 46091a4","outcome":"limited","observed_at":"2027-01-01T05:48:46Z","notes":"Linux release gate and Docker 28 browser passed. Docker 29 returned the index ID. Mac initialization and Python 3.14 checks exposed further failures."}
+    - {"command":"Inspect PR #203 GitHub jobs through 9776b32","outcome":"limited","observed_at":"2027-01-01T05:53:13Z","notes":"A green Windows step at 46091a4 contained 12 failures and four errors. At 9776b32, the Mac Rust tests advanced and the Linux release gate passed. Validator assembly drift blocked the CLI and development image."}
   environment_limitations:
     - "Local Rust, Python and official continuity conformance unavailable at this snapshot."
     - "Native Mac pilot, current alert access and live release acceptance are separate checks."
@@ -121,7 +122,7 @@ next release. Keep host and binary evidence specific to each result.
 
 ## State snapshot
 
-At 2027-01-01T05:48:46Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
+At 2027-01-01T05:53:13Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
 [PR #203](https://github.com/egohygiene/identity/pull/203) was open. The containing revision is unset.
 The previous source stack is merged. The release index still selects v1.0.0.
 
@@ -134,9 +135,11 @@ generated assets, dependency locks and publication configuration are unchanged.
 
 ## Validation and review evidence
 
-Git tree and manifest comparisons above passed. Local execution was
-unavailable at this observation. The first Linux source gate passed. Mac, Python 3.14 and Docker 29
-needed repairs. Read the current review for superseding evidence. Keep December trial receipts on their own pins.
+Git tree and manifest comparisons above passed. The first Windows run hid
+Python errors behind a later command. The follow-up isolates native steps,
+keeps the validator source and bundle paired and emits consistent LF bytes.
+The Mac initializer and Linux gate advanced at 9776b32.
+Read the latest PR jobs for the containing revision.
 
 ## Blockers, risks, unknowns, and deferred work
 

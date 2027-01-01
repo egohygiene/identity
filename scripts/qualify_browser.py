@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
@@ -109,7 +109,7 @@ def storage_preflight(info: dict[str, object], endpoint: object, repository: Pat
         selected = urlsplit(endpoint) if isinstance(endpoint, str) else None
     except ValueError:
         selected = None
-    local = selected is not None and selected.scheme == "unix" and not selected.netloc and Path(selected.path).is_absolute() and not selected.query and not selected.fragment
+    local = selected is not None and selected.scheme == "unix" and not selected.netloc and PurePosixPath(selected.path).is_absolute() and not selected.query and not selected.fragment
     if not local or not isinstance(data_root, str) or not Path(data_root).is_absolute():
         return {"driver": driver, "minimumFreeBytes": minimum, "observations": [],
                 "endpointKind": "remote-or-unobservable", "status": "failed",

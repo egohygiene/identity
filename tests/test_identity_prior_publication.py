@@ -46,6 +46,12 @@ class PriorPublicationTests(unittest.TestCase):
             for name, data in extra:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore", UserWarning)
+                    if isinstance(name, str) and "\\" in name:
+                        # ZipInfo's constructor normalizes backslashes on Windows.
+                        # Keep the malformed wire name identical on all test hosts.
+                        entry = zipfile.ZipInfo()
+                        entry.filename = name
+                        name = entry
                     archive.writestr(name, data)
         raw = buffer.getvalue()
         return raw, {"size_in_bytes": len(raw), "digest": publication.digest(raw)}

@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -37,10 +38,12 @@ class LocalActionPreparationTests(unittest.TestCase):
         self.git("config", "user.name", "Local qualification fixture")
         self.git("config", "user.email", "fixture@example.invalid")
         self.git("config", "commit.gpgsign", "false")
-        (self.upstream / "action.yml").write_text("name: fixture\nruns:\n  using: node24\n  main: run.sh\n")
-        (self.upstream / "run.sh").write_text("#!/bin/sh\nexit 0\n")
+        self.git("config", "core.autocrlf", "false")
+        (self.upstream / "action.yml").write_bytes(b"name: fixture\nruns:\n  using: node24\n  main: run.sh\n")
+        (self.upstream / "run.sh").write_bytes(b"#!/bin/sh\nexit 0\n")
         (self.upstream / "run.sh").chmod(0o755)
         self.git("add", ".")
+        self.git("update-index", "--chmod=+x", "run.sh")
         self.git("commit", "--quiet", "-m", "Synthetic action fixture")
         self.revision = self.git("rev-parse", "HEAD").strip()
         self.tree = self.git("rev-parse", "HEAD^{tree}").strip()
@@ -90,7 +93,9 @@ class LocalActionPreparationTests(unittest.TestCase):
         mirror = self.base / "prepared" / receipt["mirrors"][0]["directory"]
         for name, (_, body) in self.files.items():
             self.assertEqual((mirror / name).read_bytes(), body)
-        self.assertEqual((mirror / "run.sh").stat().st_mode & 0o777, 0o755)
+        self.assertTrue(self.git("ls-files", "--stage", "run.sh").startswith("100755 "))
+        if os.name == "posix":
+            self.assertEqual((mirror / "run.sh").stat().st_mode & 0o777, 0o755)
         self.assertEqual(receipt["mirrors"][0]["verifiedGitTree"], self.tree)
         self.assertNotIn(str(self.base), json.dumps(receipt))
         self.assertEqual((self.workflow_path.read_bytes(), self.lock_path.read_bytes()), before)

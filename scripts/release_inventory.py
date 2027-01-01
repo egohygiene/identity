@@ -365,7 +365,7 @@ def write_target_inventory(output: Path, result: dict[str, Any]) -> None:
         raise RuntimeError("target inventory output already exists")
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("x", encoding="utf-8") as destination:
+        with output.open("x", encoding="utf-8", newline="\n") as destination:
             destination.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     except OSError as error:
         raise RuntimeError("target inventory could not create its new output") from error
@@ -393,7 +393,7 @@ def main() -> int:
 
     output = arguments.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"license inventory passed: {len(result['packages'])} packages")
     return 0
 
