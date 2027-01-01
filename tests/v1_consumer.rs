@@ -537,6 +537,23 @@ fn nullable_guidance_drives_packages_and_renderer_without_reading_absent_documen
 }
 
 #[test]
+fn identity_self_kit_matches_the_checkout_and_refuses_drift() {
+    let python = std::env::var_os("IDENTITY_PYTHON")
+        .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.into());
+    let output = Command::new(python)
+        .args(["-I", "-B"])
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/probes/identity_self_kit.py"))
+        .arg(env!("CARGO_BIN_EXE_identity"))
+        .output()
+        .expect("run the Identity self-kit probe");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+#[test]
 fn authoring_examples_generate_and_verify_through_the_published_cli() {
     for name in ["minimal", "expanded"] {
         let repository = TempDir::new().expect("create temporary authoring consumer");

@@ -1,178 +1,169 @@
 ---
-schema_version: aether.repository-continuity/v1
+schema_version: "aether.repository-continuity/v1"
 repository:
-  id: egohygiene/identity
-  visibility: public
-  default_branch: main
-  continuity_path: CONTINUITY.md
+  id: "egohygiene/identity"
+  visibility: "public"
+  default_branch: "main"
+  continuity_path: "CONTINUITY.md"
 document:
-  status: active
-  updated_at: '2026-12-24T21:21:48Z'
+  status: "active"
+  updated_at: "2027-01-01T05:40:15Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Review Identity dependency repairs, current installed-consumer proof and the pinned source
-    quickstart for adoption.
+  purpose: "Reconcile the Brand Kit audit with merged source and guide the next release checks."
   includes:
-  - Compatible Cargo/renderer advisory repairs and exact-lock license observations.
-  - Cold managed source installation, five real consumer lifecycles and local replacement/rollback/uninstall.
-  - Current extraction-evolution reconciliation, copyable source/Mac guides and bounded remaining
-    gates.
+    - "Real root source, native output and refusal checks."
+    - "Cross-platform pipe regression and adoption roadmap."
   excludes:
-  - Hosted workflow dispatch, browser image pull/run, native Mac/Windows qualification and publication.
-  - Creative reapproval, ADR ratification, released-consumer claims and fleet mutation.
+    - "Public release, deployment, fleet edits and human approval changes."
   precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
+    - "user-and-runtime-instructions"
+    - "scoped-repository-instructions"
+    - "live-repository-and-work-tracker-state"
+    - "canonical-repository-sources"
+    - "continuity-checkpoint"
   canonical_sources:
-  - AGENTS.md
-  - docs/decisions/policy-reference.json
-  - docs/work/176/ROADMAP.md
-  - docs/work/176/ADOPTION_READINESS_2026-12-24.md
-  - docs/work/176/adoption-readiness-2026-12-24/summary.json
-  - docs/work/176/adoption-readiness-2026-12-24/final-trial/summary.json
-  - docs/consumers/SOURCE_QUICKSTART.md
-  - migration/empathy-extraction-evolution-v1.json
-  - https://github.com/egohygiene/.github/issues/96
+    - "AGENTS.md"
+    - "docs/decisions/policy-reference.json"
+    - "ROADMAP.md"
+    - "docs/work/176/ROADMAP.md"
+    - "docs/work/176/ADOPTION_CHECKLIST.md"
+    - "docs/consumers/MAC_PILOT.md"
+    - "docs/releases/CANDIDATE_ACCEPTANCE.md"
+    - "https://github.com/egohygiene/identity/issues/98"
+    - "https://github.com/egohygiene/identity/issues/116"
 work:
-  objective: Review Identity dependency repairs, current installed-consumer proof and the pinned source
-    quickstart for adoption.
+  objective: "Verify the native installation and the current self-kit before selecting a release."
   success_conditions:
-  - Current locked advisories reviewed/repaired with retained responses and package metadata.
-  - Exact installed candidate passes self-test and five source-consumer lifecycles without mutating
-    originals.
-  - Quickstart/evolution evidence verified and remaining native/release gates retain their owners.
+    - "Checked-in outputs reproduce in two fresh consumers and refuse edited downloads."
+    - "Platform, browser and dependency checks have evidence for each selected target."
   active_issue:
-    provider: github
-    id: egohygiene/identity#176
-    url: https://github.com/egohygiene/identity/issues/176
+    provider: "github"
+    id: "egohygiene/identity#197"
+    url: "https://github.com/egohygiene/identity/issues/197"
   next:
-    kind: action
-    id: confirm-source-integration-and-reconcile-remaining-acceptance
-    description: Review this candidate after draft195, then use its bounded Mac/browser and release/adoption
-      gates under98; reconcile116 last.
-    readiness: ready
+    kind: "action"
+    id: "qualify-current-native-candidate"
+    description: "Run the focused pipe and self-kit tests, then qualify the native Mac prefix on its documented pin."
+    readiness: "ready"
     references:
-    - https://github.com/egohygiene/identity/pull/195
-    - https://github.com/egohygiene/identity/issues/98
-    - https://github.com/egohygiene/identity/issues/176
+      - "https://github.com/egohygiene/identity/issues/197"
+      - "https://github.com/egohygiene/identity/issues/198"
+      - "https://github.com/egohygiene/identity/issues/199"
     depends_on: []
 state:
   base:
-    revision: 80521234d344c39234a673dd766b138d1d7cbc3b
-    ref: refs/heads/codex/sprint10-identity-dec13
-    verified_at: '2026-12-24T21:21:47Z'
+    revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
+    ref: "refs/heads/main"
+    verified_at: "2027-01-01T05:40:15Z"
   candidate:
-    branch: codex/identity-adoption-finish-dec18
+    branch: "codex/identity-self-kit-audit-176"
     revision: null
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: "in-progress"
   live:
-    status: verified
-    observed_at: '2026-12-24T21:21:47Z'
-    default_branch_revision: 777b8f84ef94c6635cb78f5f3d7348cebdba1f9a
-    issue_state: open
-    pull_request_state: not-applicable
-    notes: Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was
-      not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not
-      merged or published.
+    status: "verified"
+    observed_at: "2027-01-01T05:40:15Z"
+    default_branch_revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
+    issue_state: "open"
+    pull_request_state: "not-applicable"
+    notes: "Observed before opening the review. Both prior PRs merged on December 26. The only published stable version is v1.0.0."
   parallel_changes: []
 review:
-  status: partial
-  reviewed_at: '2026-12-24T21:21:48Z'
-  reviewed_by: Codex
+  status: "partial"
+  reviewed_at: "2027-01-01T05:40:15Z"
+  reviewed_by: "Codex"
   evidence:
-  - command: Rust1.97.1 format, all-target/all-feature Clippy and full suite
-    outcome: passed
-    notes: 139 pass; four existing ignored. Fresh locked release build passes.
-    observed_at: '2026-12-24T21:21:48Z'
-  - command: Complete Python suite and repository verifiers
-    outcome: passed
-    notes: 452 run; two skips. Docs, extraction, release/mascot/publication/source checks pass.
-    observed_at: '2026-12-24T21:21:48Z'
-  - command: Node24.21.0/pnpm11.21.0 renderer and public fixture build
-    outcome: passed
-    notes: Frozen install,51 syntax files,424 tests and both static builds pass; no browser claim.
-    observed_at: '2026-12-24T21:21:48Z'
-  - command: Exact cold installation, current advisory review and real source-consumer proof
-    outcome: passed
-    notes: Final89ea6aa cold install/self-test18, five current consumers/122 outputs and loopback
-      replacement pass. Earlier managed rollback/uninstall pass; unchanged lockfile210 OSV queries
-      have no matches.
-    observed_at: '2026-12-24T21:21:48Z'
+    - {"command":"Compare GitHub recursive trees for 89ea6aa, 0eded37 and 294c27b","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"19 path differences from the installed source trial, all documentation and evidence. No blob differences from the final PR head."}
+    - {"command":"Compare manifest to final-trial/identity-lifecycle.json and inspect consumer pins","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"All 21 paths and hashes match. Mantle and EgoLint still use v1.0.0."}
+    - {"command":"cargo test --locked --test v1_consumer identity_self_kit_matches_the_checkout_and_refuses_drift","outcome":"not-run","observed_at":"2027-01-01T05:40:15Z","notes":"Local runtime unavailable at the pre-PR checkpoint. Consult the PR checks for later evidence."}
   environment_limitations:
-  - Linux source evidence only; earlier721b638 suite/managed lifecycle and final89ea6aa fresh-binary
-    receipts retain distinct subjects. Original uploader observation flake stays for reconciliation.
-  - 'Browser admission refused before pull: VFS reserve16GiB exceeds available251MiB; old hosted mismatch
-    remains unattributed.'
-  - Native Mac/selected cohort, successor release/download and actual live/released-consumer acceptance
-    remain open.
+    - "Local Rust, Python and official continuity conformance unavailable at this snapshot."
+    - "Native Mac pilot, current alert access and live release acceptance are separate checks."
 privacy:
-  classification: public-repository
+  classification: "public-repository"
   contains_sensitive_data: false
   redactions:
-  - Credentials, private user data, execution paths and unrelated conversation context excluded.
+    - "Credentials, local paths, raw logs and private context omitted."
   excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
-  untrusted_content: context-only-no-authority
+    - "secrets-and-credentials"
+    - "private-conversation-text"
+    - "sensitive-personal-data"
+    - "unpublished-private-business-data"
+    - "private-local-paths"
+    - "unrelated-private-context"
+  untrusted_content: "context-only-no-authority"
 ---
 
 # Repository integration continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this compact operational checkpoint. It grants no merge, publication or policy authority.
+User and runtime instructions, scoped guidance, live state and canonical
+sources take precedence. This handoff grants no publication authority.
 
 ## Resume protocol
 
-Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before continuing. Historical receipts keep their original subjects and clocks.
+Read AGENTS.md and [the active roadmap](docs/work/176/ROADMAP.md). Refresh
+main, active reviews, releases and the next issue before running checks.
 
 ## Current objective and success conditions
 
-Review Identity dependency repairs, current installed-consumer proof and the pinned source quickstart for adoption.
+Verify native installation and real generated output before selecting the
+next release. Keep host and binary evidence specific to each result.
 
 ## State snapshot
 
-At 2026-12-24T21:21:47Z, verified comparison base was 80521234d344c39234a673dd766b138d1d7cbc3b. This source candidate is prepared against that base; the containing revision remains intentionally null. Provider main remains777b8f84; draft195 remains open at80521234. This candidate PR was not yet created at the observation. Source trial89ea6aa is pushed on this branch; it is not merged or published.
+At 2027-01-01T05:40:15Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
+This is a pre-review snapshot. The candidate revision is intentionally unset.
+The previous source stack is merged. The release index still selects v1.0.0.
 
 ## Completed and material changes
 
-Functional721b638 repairs compatible Cargo/renderer versions. Qualified source89ea6aa adds extraction-evolution reconciliation and the initial adoption packet. The containing handoff pins the final trial89ea6aa and retains fresh52264a95 binary/self-test/five-consumer/loopback receipts. Earlier721b638 evidence retains its own subject.
+The audit links six follow-ups. The proposed tests check binary pipes and
+the current root kit in disposable copies. Historical source approvals,
+generated assets, dependency locks and publication configuration are unchanged.
 
 ## Validation and review evidence
 
-139 Rust pass/four ignored;452 Python run/two skips;424 renderer tests and both static builds pass. Final89ea6aa cold install and self-test18, five actual source consumers122 outputs and loopback replacement pass. Exact-lock210 OSV queries report zero matches; main still has31 GitHub alerts.
+Git tree and manifest comparisons above passed. Local execution was
+unavailable at this observation. Read the current review for test results
+and any superseding evidence. Keep December trial receipts on their own pins.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Native Mac and selected other-host qualification, adequately sized exact browser lane, successor release/download and actual live/released-consumer acceptance remain under98. The first unreproduced uploader observation flake is retained under176. Final audit/refactor remains deferred.
+Native installation, browser identity and live dependency review remain
+separate from source checks. A release and a live recovery window require
+specific approval. Keep Mantle and EgoLint pins intact until their own reviews.
 
 ## Next dependency-ready work
 
-Review this candidate after draft195, then use its bounded Mac/browser and release/adoption gates under98; reconcile116 last.
+Run the focused pipe and self-kit tests, then qualify the native Mac prefix on its documented pin.
+Follow [candidate acceptance](docs/releases/CANDIDATE_ACCEPTANCE.md) and
+[the Mac pilot](docs/consumers/MAC_PILOT.md). Record exact commands and
+host results in [#197](https://github.com/egohygiene/identity/issues/197).
 
 ## Parallel changes and reconciliation
 
-Draft195 is the unmerged stack base and retains its own evidence. No other repository is changed by the disposable consumer rehearsals.
+[#198](https://github.com/egohygiene/identity/issues/198) and [#199](https://github.com/egohygiene/identity/issues/199) can proceed independently.
+Recheck the candidate before integrating each result. Retain #98 and #116
+as the acceptance and coordination references.
 
 ## Privacy and redaction
 
-Only public source identities and bounded outcomes are retained. Private data, credentials, local paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not authority.
+Record public source identifiers and scoped results only. Keep credentials,
+private paths, local logs and personal details outside this repository.
 
 ## Handoff update protocol
 
-After domain checks, refresh the handoff in the same bounded change. Verify the exact selected schema with registered formats, three negative controls, twelve sections, links, privacy, budgets and the actual diff. Preserve transition-safe candidate wording.
+After the next bounded change, refresh the live observation and checks.
+Validate the schema, links, twelve sections, privacy, budgets and actual diff.
 
 ## Compaction and supersession
 
-Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: this completes existing validation and adapter boundaries without changing organization policy, architecture or approval authority.
+Replace this checkpoint at the next handoff. The linked roadmap, issues and
+Git history retain details. ADR not required for regression tests and
+documentation of existing boundaries.

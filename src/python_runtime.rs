@@ -169,15 +169,16 @@ mod tests {
 
     #[test]
     fn both_pipes_and_exit_status_are_preserved() {
-        let result = run(
-            &mut command(
-                "import sys; print(sys.stdin.read()); print('error', file=sys.stderr); sys.exit(3)",
-            ),
-            b"input".to_vec(),
-            SOURCE_LIMITS,
-        )
-        .unwrap();
-        assert_eq!(result.stdout, b"input\n");
+        // Python's text streams translate LF on Windows. Test the pipe bytes directly.
+        let source = concat!(
+            "import sys\n",
+            "sys.stdout.buffer.write(sys.stdin.buffer.read())\n",
+            "sys.stderr.buffer.write(b'error\\n')\n",
+            "sys.exit(3)\n",
+        );
+        let input = b"input\x00\r\n\xff\n";
+        let result = run(&mut command(source), input.to_vec(), SOURCE_LIMITS).unwrap();
+        assert_eq!(result.stdout, input);
         assert_eq!(result.stderr, b"error\n");
         assert_eq!(result.status.code(), Some(3));
     }
