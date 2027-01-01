@@ -259,6 +259,12 @@ class QualificationBoundaryTests(unittest.TestCase):
         identity = {"id": "sha256:" + "b" * 64, "os": "linux", "architecture": "amd64", "user": "", "entrypoint": ["docker-entrypoint.sh"], "cmd": ["node"]}
         registry = {"default_reference": reference, "qualified_platform_candidate": "linux/amd64", "image_config": {**identity, "digest": identity["id"]}}
         QUALIFY.verify_registry_binding(reference, identity, registry)
+        receipt = json.loads((QUALIFY.REPOSITORY / QUALIFY.REGISTRY_RECEIPT).read_bytes())
+        inspected = {**receipt["image_config"], "id": receipt["index_digest"]}
+        with mock.patch.object(QUALIFY.docker_image_identity, "verify_index") as verify:
+            QUALIFY.verify_registry_binding(receipt["default_reference"], inspected, receipt)
+            verify.assert_called_once_with(receipt["default_reference"], receipt["index"],
+                                           receipt["platform_manifest"]["digest"], receipt["image_config"]["digest"])
         with self.assertRaises(RuntimeError):
             QUALIFY.verify_registry_binding(reference + "0", identity, registry)
         with self.assertRaises(RuntimeError):

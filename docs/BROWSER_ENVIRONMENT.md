@@ -67,6 +67,19 @@ For a transport failure acquiring an exact public action, use the reviewed
 [local action mirror procedure](LOCAL_WORKFLOW_REPLAY.md). It preserves the
 original workflow pins and separates source acquisition from actual execution.
 
+### Docker image identity
+
+Some Docker engines return the configuration digest as the image ID.
+The containerd image store can return the OCI index digest instead. Keep
+the inspection receipt intact. When the ID is exactly the pinned index,
+the browser and development checks use `docker image save --platform linux/amd64`
+to verify the local manifest and config bytes against the registry receipt.
+This needs platform-aware Docker and 4 GiB free on the temporary volume.
+The export stays in a temporary file and is closed on success or failure.
+No layer is extracted. A missing, ambiguous or mismatched subject fails
+before the build. Check `config_verification` for the method and verified
+digest. The earlier raw ID observation records only a direct comparison.
+
 ## Fixed settings and font evidence
 
 The profile fixes locale en-US, timezone UTC, scale 1, light color scheme,

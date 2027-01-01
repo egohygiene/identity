@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tarfile
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -373,6 +374,70 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
             with self.subTest(key=key):
                 with self.assertRaises(RuntimeError):
                     QUALIFY.verify_registry_binding(profile, registry, dict(identity, **{key: value}))
+
+    def test_index_id_requires_verified_local_platform_config(self):
+        registry = json.loads((QUALIFY.REPOSITORY / "docs/evidence/identity-browser-registry-2026-10-20.json").read_bytes())
+        profile = {"image": registry["image"]}
+        image = {**registry["image_config"], "id": registry["index_digest"], "repo_digests": [profile["image"]]}
+        with patch.object(QUALIFY.docker_image_identity, "verify_index") as verify:
+            QUALIFY.verify_registry_binding(profile, registry, image)
+            verify.assert_called_once_with(profile["image"], registry["index"],
+                                           registry["manifest_digest"], registry["config_digest"])
+            verify.side_effect = RuntimeError("unverified config")
+            with self.assertRaisesRegex(RuntimeError, "unverified config"):
+                QUALIFY.verify_registry_binding(profile, registry, image)
+            verify.reset_mock()
+            for field, value in (("id", registry["manifest_digest"]), ("architecture", "arm64"),
+                                 ("repo_digests", []), ("cmd", ["changed"])):
+                with self.subTest(field=field), self.assertRaises(RuntimeError):
+                    QUALIFY.verify_registry_binding(profile, registry, dict(image, **{field: value}))
+            verify.assert_not_called()
+
+    def test_index_export_checks_actual_metadata_and_exact_platform(self):
+        docker = QUALIFY.docker_image_identity
+        config = json.dumps({"os": "linux", "architecture": "amd64"}).encode()
+        config_id = "sha256:" + QUALIFY.sha256(config)
+        manifest = json.dumps({"config": {"digest": config_id, "size": len(config)}}).encode()
+        manifest_id = "sha256:" + QUALIFY.sha256(manifest)
+        descriptor = {"digest": manifest_id, "platform": {"os": "linux", "architecture": "amd64"}}
+        index = {"manifests": [descriptor]}
+        reference = "example.invalid/fixture@sha256:" + "a" * 64
+        records = [
+            ("index.json", json.dumps(index).encode()),
+            ("blobs/sha256/" + manifest_id[7:], manifest),
+            ("blobs/sha256/" + config_id[7:], config),
+        ]
+
+        def archive_bytes(items):
+            stream = io.BytesIO()
+            with tarfile.open(fileobj=stream, mode="w") as archive:
+                for name, data in items:
+                    info = tarfile.TarInfo(name)
+                    info.size = len(data)
+                    archive.addfile(info, io.BytesIO(data))
+            stream.seek(0)
+            return stream
+
+        def save(arguments, **options):
+            self.assertEqual(arguments, ["docker", "image", "save", "--platform", "linux/amd64", reference])
+            options["stdout"].write(archive_bytes(records).getvalue())
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(docker.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * QUALIFY.GIB)), \
+                patch.object(docker.subprocess, "run", side_effect=save) as run:
+            docker.verify_index(reference, index, manifest_id, config_id)
+            self.assertTrue(run.call_args.kwargs["stdout"].closed)
+            for rows in ([], [descriptor, descriptor]):
+                with self.assertRaises(RuntimeError):
+                    docker.verify_index(reference, {"manifests": rows}, manifest_id, config_id)
+            run.assert_called_once()
+
+        for altered in (records[:-1], records + [records[2]],
+                        [records[0], records[1], (records[2][0], config + b" ")],
+                        [records[0], (records[1][0], manifest + b" "), records[2]],
+                        [("index.json", b'{"manifests":[]}'), *records[1:]]):
+            with self.assertRaises(RuntimeError):
+                docker.verify_export(archive_bytes(altered), manifest_id, config_id)
 
     def test_failed_or_ambiguous_receipts_cannot_count_as_qualification(self):
         profile, _, _ = inputs()

@@ -242,6 +242,7 @@ class PriorPublicationTests(unittest.TestCase):
     def test_provider_errors_redact_storage_url_and_credential(self):
         location = "https://results.blob.core.windows.net/file?sig=SIGNED_SENTINEL"
         problem = error.HTTPError(location, 403, "PRIVATE_SENTINEL", {}, None)
+        self.addCleanup(problem.close)
         opener = mock.Mock()
         opener.open.side_effect = problem
         with mock.patch.object(publication.request, "build_opener", return_value=opener), \

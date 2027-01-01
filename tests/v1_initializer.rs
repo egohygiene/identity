@@ -32,6 +32,9 @@ fn inventory(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
 }
 
 fn invoke(binary: &Path, root: &Path, output: &str, missing_python: bool) -> Output {
+    // Use the physical temporary root on macOS. The initializer rejects linked ancestors.
+    #[cfg(target_os = "macos")]
+    let root = &root.canonicalize().unwrap();
     let mut command = Command::new(binary);
     command
         .current_dir(root)
@@ -75,7 +78,12 @@ fn copied_binary_preserves_v0_and_imports_v1_without_consumer_python_or_installa
     )
     .unwrap();
     let before = inventory(root);
-    assert!(invoke(&binary, root, "starter", false).status.success());
+    let output = invoke(&binary, root, "starter", false);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     assert!(
         before
             .iter()

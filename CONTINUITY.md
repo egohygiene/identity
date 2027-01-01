@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2027-01-01T05:40:15Z"
+  updated_at: "2027-01-01T05:48:46Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -62,24 +62,28 @@ state:
   candidate:
     branch: "codex/identity-self-kit-audit-176"
     revision: null
-    pull_request: null
-    handoff_state: "in-progress"
+    pull_request:
+      provider: "github"
+      id: "egohygiene/identity#203"
+      url: "https://github.com/egohygiene/identity/pull/203"
+    handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2027-01-01T05:40:15Z"
+    observed_at: "2027-01-01T05:48:46Z"
     default_branch_revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
     issue_state: "open"
-    pull_request_state: "not-applicable"
-    notes: "Observed before opening the review. Both prior PRs merged on December 26. The only published stable version is v1.0.0."
+    pull_request_state: "open"
+    notes: "PR #203 was open at 46091a4 when the next fixes were prepared. See the latest PR checks for the containing revision."
   parallel_changes: []
 review:
   status: "partial"
-  reviewed_at: "2027-01-01T05:40:15Z"
+  reviewed_at: "2027-01-01T05:48:46Z"
   reviewed_by: "Codex"
   evidence:
     - {"command":"Compare GitHub recursive trees for 89ea6aa, 0eded37 and 294c27b","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"19 path differences from the installed source trial, all documentation and evidence. No blob differences from the final PR head."}
     - {"command":"Compare manifest to final-trial/identity-lifecycle.json and inspect consumer pins","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"All 21 paths and hashes match. Mantle and EgoLint still use v1.0.0."}
     - {"command":"cargo test --locked --test v1_consumer identity_self_kit_matches_the_checkout_and_refuses_drift","outcome":"not-run","observed_at":"2027-01-01T05:40:15Z","notes":"Local runtime unavailable at the pre-PR checkpoint. Consult the PR checks for later evidence."}
+    - {"command":"Inspect PR #203 GitHub jobs for 46091a4","outcome":"limited","observed_at":"2027-01-01T05:48:46Z","notes":"Linux release gate and Docker 28 browser passed. Docker 29 returned the index ID. Mac initialization and Python 3.14 checks exposed further failures."}
   environment_limitations:
     - "Local Rust, Python and official continuity conformance unavailable at this snapshot."
     - "Native Mac pilot, current alert access and live release acceptance are separate checks."
@@ -117,21 +121,22 @@ next release. Keep host and binary evidence specific to each result.
 
 ## State snapshot
 
-At 2027-01-01T05:40:15Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
-This is a pre-review snapshot. The candidate revision is intentionally unset.
+At 2027-01-01T05:48:46Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
+[PR #203](https://github.com/egohygiene/identity/pull/203) was open. The containing revision is unset.
 The previous source stack is merged. The release index still selects v1.0.0.
 
 ## Completed and material changes
 
-The audit links six follow-ups. The proposed tests check binary pipes and
-the current root kit in disposable copies. Historical source approvals,
+The audit links six follow-ups. The tests check binary pipes and
+the current root kit in disposable copies. Follow-up changes enforce RFC 3339
+hours on Python 3.14 and verify Docker index and configuration identities. Historical source approvals,
 generated assets, dependency locks and publication configuration are unchanged.
 
 ## Validation and review evidence
 
 Git tree and manifest comparisons above passed. Local execution was
-unavailable at this observation. Read the current review for test results
-and any superseding evidence. Keep December trial receipts on their own pins.
+unavailable at this observation. The first Linux source gate passed. Mac, Python 3.14 and Docker 29
+needed repairs. Read the current review for superseding evidence. Keep December trial receipts on their own pins.
 
 ## Blockers, risks, unknowns, and deferred work
 
