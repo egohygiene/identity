@@ -21,6 +21,14 @@ import uuid
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
+
+# Also load the checkout's verifier from an isolated (-I) Python invocation.
+sys.path.insert(0, str(REPOSITORY / "scripts"))
+try:
+    import docker_image_identity
+finally:
+    sys.path.pop(0)
+
 PLATFORM = "linux/amd64"
 HOST_MARKER = "IDENTITY_DEV_QUALIFICATION_RECEIPT="
 CONTAINER_MARKER = "IDENTITY_DEV_CONTAINER_RECEIPT="
@@ -139,11 +147,17 @@ def verify_registry_binding(reference: str, identity: dict[str, object], registr
     if registry["qualified_platform_candidate"] != PLATFORM:
         raise RuntimeError("The registry observation selects another platform")
     config = registry["image_config"]
-    if identity["id"] != config["digest"]:
+    index_id = identity["id"] != config["digest"]
+    if index_id and (identity["id"] != registry.get("index_digest")
+                     or identity["id"] != reference.rsplit("@", 1)[-1]):
         raise RuntimeError("The pulled image config differs from the recorded platform config digest")
     for field in ("os", "architecture", "user", "entrypoint", "cmd"):
         if identity[field] != config[field]:
             raise RuntimeError(f"The pulled image {field} differs from the registry observation")
+    if index_id:
+        docker_image_identity.verify_index(
+            reference, registry["index"], registry["platform_manifest"]["digest"], config["digest"],
+        )
 
 
 def container_receipt(output: str) -> dict[str, object]:
@@ -281,6 +295,10 @@ def main() -> int:
         if not any(value.rsplit("@", 1)[-1] == base.rsplit("@", 1)[-1] for value in pinned_identity["repo_digests"]):
             raise RuntimeError("The pulled base does not retain its expected immutable repository digest")
         receipt["pinned_base_identity"] = pinned_identity
+        receipt["config_verification"] = {
+            "method": "inspect" if pinned_identity["id"] == registry["image_config"]["digest"] else "platform-export",
+            "verified_config_digest": registry["image_config"]["digest"],
+        }
         nonce = uuid.uuid4().hex[:12]
         default_tag = f"identity-qualification-default:{nonce}"
         custom_base_tag = f"identity-qualification-custom-base:{nonce}"

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
@@ -21,6 +21,14 @@ import uuid
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
+
+# Also load the checkout's verifier from an isolated (-I) Python invocation.
+sys.path.insert(0, str(REPOSITORY / "scripts"))
+try:
+    import docker_image_identity
+finally:
+    sys.path.pop(0)
+
 PROFILE_PATH = "dev/browser/profile.json"
 BASELINE_PATH = "renderer/tests/e2e/__snapshots__/brand-kit-page.png"
 APPROVED_BASELINE_SHA256 = "53d7d144734ac63ceb730e95c7a39acc47d3fa64c5429f752233978289088543"
@@ -101,7 +109,7 @@ def storage_preflight(info: dict[str, object], endpoint: object, repository: Pat
         selected = urlsplit(endpoint) if isinstance(endpoint, str) else None
     except ValueError:
         selected = None
-    local = selected is not None and selected.scheme == "unix" and not selected.netloc and Path(selected.path).is_absolute() and not selected.query and not selected.fragment
+    local = selected is not None and selected.scheme == "unix" and not selected.netloc and PurePosixPath(selected.path).is_absolute() and not selected.query and not selected.fragment
     if not local or not isinstance(data_root, str) or not Path(data_root).is_absolute():
         return {"driver": driver, "minimumFreeBytes": minimum, "observations": [],
                 "endpointKind": "remote-or-unobservable", "status": "failed",
@@ -214,7 +222,9 @@ def image_identity(image: dict[str, object]) -> dict[str, object]:
 
 
 def verify_registry_binding(profile: dict[str, object], registry: dict[str, object], image: dict[str, object]) -> None:
-    if image["id"] != registry["config_digest"]:
+    index_id = image["id"] != registry["config_digest"]
+    if index_id and (image["id"] != registry.get("index_digest")
+                     or image["id"] != profile["image"].rsplit("@", 1)[-1]):
         raise RuntimeError("The pulled browser image config does not match the registry receipt")
     if (image["os"], image["architecture"]) != ("linux", "amd64"):
         raise RuntimeError("The pulled image does not match linux/amd64")
@@ -224,6 +234,10 @@ def verify_registry_binding(profile: dict[str, object], registry: dict[str, obje
             raise RuntimeError(f"The pulled image's {field} differs from the registry observation")
     if not any(value.rsplit("@", 1)[-1] == profile["image"].rsplit("@", 1)[-1] for value in image["repo_digests"]):
         raise RuntimeError("Docker did not retain the profile's immutable browser repository digest")
+    if index_id:
+        docker_image_identity.verify_index(
+            profile["image"], registry["index"], registry["manifest_digest"], registry["config_digest"],
+        )
 
 
 def registry_identity_observation(registry: dict[str, object], image: dict[str, object]) -> dict[str, object]:
@@ -442,6 +456,10 @@ def main() -> int:
         envelope["base_image_identity_observation"] = registry_identity_observation(registry, base_image)
         verify_registry_binding(profile, registry, base_image)
         envelope["base_image"] = base_image
+        envelope["config_verification"] = {
+            "method": "inspect" if base_image["id"] == registry["config_digest"] else "platform-export",
+            "verified_config_digest": registry["config_digest"],
+        }
         tag = "identity-browser-qualification:" + uuid.uuid4().hex[:12]
         build = ["docker", "build", "--pull", "--platform", PLATFORM, "--file", "dev/browser/Dockerfile", "--build-arg", "BROWSER_IMAGE=" + profile["image"], "--tag", tag]
         # Docker's predefined proxy arguments keep values out of image layers.

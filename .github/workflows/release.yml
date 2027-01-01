@@ -80,23 +80,34 @@ jobs:
       - name: Install pinned Rust toolchain
         run: rustup toolchain install "1.97.1" --profile "minimal" --component "clippy,rustfmt"
 
-      - name: Verify release metadata and locked resolution
-        run: |
-          python scripts/verify_release.py --repository-root "."
-          python scripts/verify_docs.py --repository-root "."
-          cargo metadata --locked --format-version "1" --no-deps
+      # Keep one native command per step. On Windows, a later exit code
+      # can otherwise hide an earlier failure in a PowerShell run block.
+      - name: Verify release metadata
+        run: python scripts/verify_release.py --repository-root "."
+
+      - name: Verify documentation
+        run: python scripts/verify_docs.py --repository-root "."
+
+      - name: Check locked Cargo resolution
+        run: cargo metadata --locked --format-version "1" --no-deps
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Check all lint targets
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
 
       - name: Test the supported source-install path
-        run: |
-          cargo fmt --all --check
-          cargo clippy --locked --all-targets --all-features -- -D warnings
-          cargo test --locked --all-features
+        run: cargo test --locked --all-features
 
       - name: Test source contracts and release tools
-        run: |
-          python -m unittest discover --start-directory tests --pattern "test_*.py" --verbose
-          python scripts/validate_identity.py --repository-root "tests/fixtures/v1/valid/minimal" --format "human"
-          python scripts/verify_extraction.py
+        run: python -m unittest discover --start-directory tests --pattern "test_*.py" --verbose
+
+      - name: Validate the minimal v1 fixture
+        run: python scripts/validate_identity.py --repository-root "tests/fixtures/v1/valid/minimal" --format "human"
+
+      - name: Verify extraction
+        run: python scripts/verify_extraction.py
 
       - name: Prove clean-room generation is reproducible
         run: python scripts/release_smoke.py --repository-root "."
@@ -430,7 +441,21 @@ jobs:
             --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
             --bundle "${RUNNER_TEMP}/identity-release-assets" \
             --asset-list "${asset_list}"
-          mapfile -d '' assets < "${asset_list}"
+          # The macOS system Bash predates mapfile. Preserve NUL framing and
+          # the exact verified paths, including spaces and backslashes.
+          assets=()
+          asset=""
+          while IFS= read -r -d '' asset; do
+            if [[ -z "${asset}" ]]; then
+              printf '%s\n' 'verified publication asset path is empty' >&2
+              exit 1
+            fi
+            assets+=("${asset}")
+          done < "${asset_list}"
+          if [[ -n "${asset}" ]]; then
+            printf '%s\n' 'verified publication asset list is truncated' >&2
+            exit 1
+          fi
           if (( ${#assets[@]} == 0 )); then
             printf '%s\n' 'verified publication asset list is empty' >&2
             exit 1

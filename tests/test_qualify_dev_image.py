@@ -43,7 +43,7 @@ class QualificationBoundaryTests(unittest.TestCase):
 
     def test_proxy_trust_is_scoped_explicit_and_cli_takes_precedence(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             configured = root / "configured.pem"
             explicit = root / "explicit.pem"
             configured.write_text("configured public CA fixture\n")
@@ -66,10 +66,11 @@ class QualificationBoundaryTests(unittest.TestCase):
                 QUALIFY.selected_proxy_ca(root, environment)
             for filename in ('comma,bundle.pem', 'quote"bundle.pem', 'line\nbundle.pem', 'tab\tbundle.pem'):
                 ambiguous = root / filename
-                ambiguous.write_text("CA fixture\n")
+                if os.name != "nt" or "," in filename:
+                    ambiguous.write_text("CA fixture\n")
                 with self.subTest(filename=filename), self.assertRaises(ValueError):
                     QUALIFY.selected_proxy_ca(ambiguous, environment)
-            ambiguous_link = root / 'quote"link.pem'
+            ambiguous_link = root / 'comma,link.pem'
             ambiguous_link.symlink_to(explicit.name)
             with self.assertRaises(ValueError):
                 QUALIFY.selected_proxy_ca(ambiguous_link, environment)
@@ -122,7 +123,7 @@ class QualificationBoundaryTests(unittest.TestCase):
         }
 
     def test_storage_estimate_handles_vfs_boundaries_remote_and_explicit_bypass(self):
-        storage = {"Driver": "vfs", "DockerRootDir": "/daemon-data"}
+        storage = {"Driver": "vfs", "DockerRootDir": str(Path("/daemon-data").absolute())}
         usage = mock.Mock(free=24 * QUALIFY.GIB)
         with mock.patch.object(QUALIFY.shutil, "disk_usage", return_value=usage) as inspect:
             self.assertEqual(QUALIFY.storage_budget(storage, "unix:///socket", None)["status"], "sufficient-reserve")
@@ -150,7 +151,7 @@ class QualificationBoundaryTests(unittest.TestCase):
             if arguments[1] == "version":
                 output = {"Os": "linux", "Arch": "amd64"}
             elif arguments[1] == "info":
-                output = {"Driver": "vfs", "DockerRootDir": "/daemon-data"}
+                output = {"Driver": "vfs", "DockerRootDir": str(Path("/daemon-data").absolute())}
             else:
                 self.fail("No pull, build or other mutation is permitted before storage preflight")
             return QUALIFY.subprocess.CompletedProcess(arguments, 0, json.dumps(output))
@@ -259,6 +260,12 @@ class QualificationBoundaryTests(unittest.TestCase):
         identity = {"id": "sha256:" + "b" * 64, "os": "linux", "architecture": "amd64", "user": "", "entrypoint": ["docker-entrypoint.sh"], "cmd": ["node"]}
         registry = {"default_reference": reference, "qualified_platform_candidate": "linux/amd64", "image_config": {**identity, "digest": identity["id"]}}
         QUALIFY.verify_registry_binding(reference, identity, registry)
+        receipt = json.loads((QUALIFY.REPOSITORY / QUALIFY.REGISTRY_RECEIPT).read_bytes())
+        inspected = {**receipt["image_config"], "id": receipt["index_digest"]}
+        with mock.patch.object(QUALIFY.docker_image_identity, "verify_index") as verify:
+            QUALIFY.verify_registry_binding(receipt["default_reference"], inspected, receipt)
+            verify.assert_called_once_with(receipt["default_reference"], receipt["index"],
+                                           receipt["platform_manifest"]["digest"], receipt["image_config"]["digest"])
         with self.assertRaises(RuntimeError):
             QUALIFY.verify_registry_binding(reference + "0", identity, registry)
         with self.assertRaises(RuntimeError):

@@ -94,7 +94,7 @@ class PrefixTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="identity installer café ")
         self.addCleanup(self.temporary.cleanup)
-        self.prefix = Path(self.temporary.name) / "owned pilot"
+        self.prefix = Path(self.temporary.name).resolve() / "owned pilot"
         self.row = get_target(ROOT, "x86_64-unknown-linux-gnu")
         self.host = mock.patch.object(install, "selected_host", return_value=(self.row, {"fixture": True}))
         self.host.start(); self.addCleanup(self.host.stop)
@@ -260,7 +260,7 @@ class ConfigurationTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="identity-config-")
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.cwd = self.root / "project"; self.cwd.mkdir()
         self.home = self.root / "home"; self.home.mkdir()
 
@@ -307,8 +307,9 @@ class ConfigurationTests(unittest.TestCase):
                     mock.patch.object(install, "read_install_config",
                                       side_effect=AssertionError("unused config read")), \
                     mock.patch.object(install, "run_binary", return_value=result) as run, \
-                    mock.patch.object(install.sys, "stdout", mock.Mock(buffer=io.BytesIO())), \
-                    mock.patch.object(install.sys, "stderr", mock.Mock(buffer=io.BytesIO())):
+                    io.TextIOWrapper(io.BytesIO()) as stdout, io.TextIOWrapper(io.BytesIO()) as stderr, \
+                    mock.patch.object(install.sys, "stdout", stdout), \
+                    mock.patch.object(install.sys, "stderr", stderr):
                 self.assertEqual(install.main(arguments), 0)
                 run.assert_called_once_with(selected, ["doctor", "--format", "json"])
 
@@ -618,12 +619,13 @@ class StandaloneTests(unittest.TestCase):
     def test_standalone_zipapp_runs_after_checkout_removed_without_external_tools(self):
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary)
-            source, commit = self.fixture(parent)
             output = parent / "identity-installer.pyz"
-            receipt = builder.build_installer(source, commit, output)
-            self.assertFalse(receipt["published"])
-            self.assertNotIn("Cargo.toml", receipt["members"])
-            shutil.rmtree(source)
+            # TemporaryDirectory handles read-only Git objects on Windows.
+            with tempfile.TemporaryDirectory(dir=parent) as checkout:
+                source, commit = self.fixture(Path(checkout))
+                receipt = builder.build_installer(source, commit, output)
+                self.assertFalse(receipt["published"])
+                self.assertNotIn("Cargo.toml", receipt["members"])
             environment = {key: value for key, value in os.environ.items()
                            if key not in {"PYTHONPATH", "PYTHONHOME"}}
             environment["PATH"] = str(parent / "no-external-tools")

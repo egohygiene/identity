@@ -204,7 +204,9 @@ class PublicationTests(unittest.TestCase):
     def test_unavailable_pages_control_files_are_explicitly_optional(self):
         def served(path, size, timeout):
             if path in (".nojekyll", "CNAME"):
-                raise error.HTTPError(publication.CANONICAL_URL + path, 404, "not served", {}, None)
+                problem = error.HTTPError(publication.CANONICAL_URL + path, 404, "not served", {}, None)
+                self.addCleanup(problem.close)
+                raise problem
             return self.served(path, size, timeout)
         passed, _ = self.run_live(served)
         self.assertTrue(passed)
@@ -293,6 +295,7 @@ class PublicationTests(unittest.TestCase):
         record = self.rollback_record(paths=("index.html",))
         for status, expected_attempts in ((429, 3), (503, 3), (404, 1)):
             problem = error.HTTPError(publication.CANONICAL_URL, status, "unavailable", {}, None)
+            self.addCleanup(problem.close)
             with self.subTest(status=status), mock.patch.object(publication, "fetch", side_effect=problem) as fetch:
                 with self.assertRaises(error.HTTPError):
                     publication.capture_rollback(record, self.evidence, self.site)

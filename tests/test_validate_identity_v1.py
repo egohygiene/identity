@@ -129,7 +129,8 @@ class IdentityV1ValidatorTests(unittest.TestCase):
             "2026-11-22T18:00:00+0000", "2026-11-22T18:00:00+00:60",
             "2026-11-22T18:00:00+24:00", "2026-11-22T18:00:00+00:00:01",
             "2026-11-22T18:00:00,5Z", "2026-02-29T18:00:00Z",
-            "2026-11-22T24:00:00Z", "2026-11-22T18:00:00Z\n",
+            "2026-11-22T24:00:00Z", "2026-11-22t24:00:00.000+05:30",
+            "2026-11-22T23:60:00Z", "2026-11-22T18:00:00Z\n",
         ]
         for timestamp in invalid:
             with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as temporary:
@@ -150,7 +151,7 @@ class IdentityV1ValidatorTests(unittest.TestCase):
             "2026-11-22T18:00:00Z", "2026-11-22t18:00:00z",
             "2026-11-22T18:00:00.123456789Z", "2026-11-22T18:00:00+05:30",
             "2026-11-22T18:00:00-00:00", "2026-11-22T18:00:00+23:59",
-            "2024-02-29T00:00:00Z",
+            "2024-02-29T00:00:00Z", "2026-11-22T23:59:59.999Z",
         ]
         for timestamp in valid:
             with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as temporary:

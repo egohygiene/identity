@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tarfile
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -95,11 +96,11 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
         image = {"Id": registry["config_digest"], "Os": "linux", "Architecture": "amd64",
                  "RepoDigests": [registry["image"]], "Config": {"User": config["user"], "Entrypoint": config["entrypoint"], "Cmd": config["cmd"]}}
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             inherited, explicit = root / "inherited.pem", root / "explicit.pem"
             inherited.write_text("synthetic CA input; no TLS is performed\n")
             explicit.write_text("different synthetic CA input\n")
-            unused = root / 'unused,"private-env.pem'
+            unused = root / 'unused,private-env.pem'
             unused.write_text("synthetic unusable inherited selector\n")
             for label, environment_value, cli, selected in (
                 ("unset", None, [], None), ("empty", "", [], None),
@@ -147,7 +148,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_missing_or_non_file_environment_ca_stops_before_output_or_docker(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             private = root / "synthetic-private-author" / "private-ca" / "missing.pem"
             directory = root / "synthetic-private-directory"
             directory.mkdir()
@@ -168,7 +169,10 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
             # missing-file check. NUL is already rejected by pathlib itself.
             for number, character in enumerate([",", '"', *map(chr, range(1, 32)), chr(127)]):
                 unsafe = root / ("synthetic-private-ca" + character + "bundle.pem")
-                unsafe.write_text("synthetic existing CA input\n")
+                # Windows forbids quotes and C0 bytes in local filenames.
+                # Exercise rejection there too, without trying to create an illegal file.
+                if os.name != "nt" or (character != '"' and ord(character) >= 32):
+                    unsafe.write_text("synthetic existing CA input\n")
                 cases.extend(((f"unsafe-{number}-env", unsafe, []),
                               (f"unsafe-{number}-cli", None, ["--proxy-ca", str(unsafe)])))
             alias = root / "safe-ca-alias.pem"
@@ -206,7 +210,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_vfs_disk_preflight_refuses_the_reproduced_small_store(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             info = {"driver": "vfs", "dataRoot": str(root)}
             with patch.object(QUALIFY.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * QUALIFY.GIB)):
                 result = QUALIFY.storage_preflight(info, "unix:///var/run/docker.sock", root, root)
@@ -223,7 +227,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_remote_context_cannot_use_a_coincident_local_data_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             for context in ("remote", ""):
                 destination = root / (context or "explicit-host")
                 calls = []
@@ -257,7 +261,7 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
 
     def test_failed_receipt_reuses_reserved_storage_without_creating_another_file(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             envelope = {"status": "failed", "failure": "Synthetic preparation storage exhaustion"}
             with QUALIFY.reserve_host_receipt(root) as reserved:
                 self.assertEqual((root / "host-qualification.json").stat().st_size, QUALIFY.HOST_RECEIPT_BYTES)
@@ -373,6 +377,70 @@ class BrowserQualificationBoundaryTests(unittest.TestCase):
             with self.subTest(key=key):
                 with self.assertRaises(RuntimeError):
                     QUALIFY.verify_registry_binding(profile, registry, dict(identity, **{key: value}))
+
+    def test_index_id_requires_verified_local_platform_config(self):
+        registry = json.loads((QUALIFY.REPOSITORY / "docs/evidence/identity-browser-registry-2026-10-20.json").read_bytes())
+        profile = {"image": registry["image"]}
+        image = {**registry["image_config"], "id": registry["index_digest"], "repo_digests": [profile["image"]]}
+        with patch.object(QUALIFY.docker_image_identity, "verify_index") as verify:
+            QUALIFY.verify_registry_binding(profile, registry, image)
+            verify.assert_called_once_with(profile["image"], registry["index"],
+                                           registry["manifest_digest"], registry["config_digest"])
+            verify.side_effect = RuntimeError("unverified config")
+            with self.assertRaisesRegex(RuntimeError, "unverified config"):
+                QUALIFY.verify_registry_binding(profile, registry, image)
+            verify.reset_mock()
+            for field, value in (("id", registry["manifest_digest"]), ("architecture", "arm64"),
+                                 ("repo_digests", []), ("cmd", ["changed"])):
+                with self.subTest(field=field), self.assertRaises(RuntimeError):
+                    QUALIFY.verify_registry_binding(profile, registry, dict(image, **{field: value}))
+            verify.assert_not_called()
+
+    def test_index_export_checks_actual_metadata_and_exact_platform(self):
+        docker = QUALIFY.docker_image_identity
+        config = json.dumps({"os": "linux", "architecture": "amd64"}).encode()
+        config_id = "sha256:" + QUALIFY.sha256(config)
+        manifest = json.dumps({"config": {"digest": config_id, "size": len(config)}}).encode()
+        manifest_id = "sha256:" + QUALIFY.sha256(manifest)
+        descriptor = {"digest": manifest_id, "platform": {"os": "linux", "architecture": "amd64"}}
+        index = {"manifests": [descriptor]}
+        reference = "example.invalid/fixture@sha256:" + "a" * 64
+        records = [
+            ("index.json", json.dumps(index).encode()),
+            ("blobs/sha256/" + manifest_id[7:], manifest),
+            ("blobs/sha256/" + config_id[7:], config),
+        ]
+
+        def archive_bytes(items):
+            stream = io.BytesIO()
+            with tarfile.open(fileobj=stream, mode="w") as archive:
+                for name, data in items:
+                    info = tarfile.TarInfo(name)
+                    info.size = len(data)
+                    archive.addfile(info, io.BytesIO(data))
+            stream.seek(0)
+            return stream
+
+        def save(arguments, **options):
+            self.assertEqual(arguments, ["docker", "image", "save", "--platform", "linux/amd64", reference])
+            options["stdout"].write(archive_bytes(records).getvalue())
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(docker.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * QUALIFY.GIB)), \
+                patch.object(docker.subprocess, "run", side_effect=save) as run:
+            docker.verify_index(reference, index, manifest_id, config_id)
+            self.assertTrue(run.call_args.kwargs["stdout"].closed)
+            for rows in ([], [descriptor, descriptor]):
+                with self.assertRaises(RuntimeError):
+                    docker.verify_index(reference, {"manifests": rows}, manifest_id, config_id)
+            run.assert_called_once()
+
+        for altered in (records[:-1], records + [records[2]],
+                        [records[0], records[1], (records[2][0], config + b" ")],
+                        [records[0], (records[1][0], manifest + b" "), records[2]],
+                        [("index.json", b'{"manifests":[]}'), *records[1:]]):
+            with self.assertRaises(RuntimeError):
+                docker.verify_export(archive_bytes(altered), manifest_id, config_id)
 
     def test_failed_or_ambiguous_receipts_cannot_count_as_qualification(self):
         profile, _, _ = inputs()

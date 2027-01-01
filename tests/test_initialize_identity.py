@@ -33,7 +33,8 @@ class InitializationTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        # macOS can expose its temporary directory through the /var symlink.
+        self.root = Path(self.temporary.name).resolve()
         (self.root / 'notes.txt').write_text('unrelated consumer input')
 
     def request(self, value):

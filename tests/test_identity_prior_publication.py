@@ -46,6 +46,12 @@ class PriorPublicationTests(unittest.TestCase):
             for name, data in extra:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore", UserWarning)
+                    if isinstance(name, str) and "\\" in name:
+                        # ZipInfo's constructor normalizes backslashes on Windows.
+                        # Keep the malformed wire name identical on all test hosts.
+                        entry = zipfile.ZipInfo()
+                        entry.filename = name
+                        name = entry
                     archive.writestr(name, data)
         raw = buffer.getvalue()
         return raw, {"size_in_bytes": len(raw), "digest": publication.digest(raw)}
@@ -242,6 +248,7 @@ class PriorPublicationTests(unittest.TestCase):
     def test_provider_errors_redact_storage_url_and_credential(self):
         location = "https://results.blob.core.windows.net/file?sig=SIGNED_SENTINEL"
         problem = error.HTTPError(location, 403, "PRIVATE_SENTINEL", {}, None)
+        self.addCleanup(problem.close)
         opener = mock.Mock()
         opener.open.side_effect = problem
         with mock.patch.object(publication.request, "build_opener", return_value=opener), \

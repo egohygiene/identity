@@ -69,7 +69,7 @@ def temporary_file(path: Path) -> Path:
 
 def atomic_write_text(path: Path, content: str) -> None:
     temporary = temporary_file(path)
-    temporary.write_text(content, encoding="utf-8")
+    temporary.write_text(content, encoding="utf-8", newline="\n")
     os.replace(temporary, path)
 
 

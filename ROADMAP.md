@@ -8,7 +8,7 @@ status: active
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-12-06
+updated: 2027-01-01
 governed_by:
   - architecture-roadmap
 depends_on:
@@ -26,7 +26,27 @@ supersedes: []
 
 # Identity Roadmap
 
-## Current engineering closeout — 2026-12-06
+## Release and adoption checks — 2027-01-01
+
+Start with the [current audit and ordered work](docs/work/176/ROADMAP.md).
+[#195](https://github.com/egohygiene/identity/pull/195) and [#196](https://github.com/egohygiene/identity/pull/196)
+merged on December 26. The [source trial](docs/consumers/SOURCE_QUICKSTART.md)
+and the stable v1.0.0 download represent different capabilities.
+
+1. Qualify the native install, browser downloads and dependency evidence
+   ([#197](https://github.com/egohygiene/identity/issues/197), [#198](https://github.com/egohygiene/identity/issues/198),
+   [#199](https://github.com/egohygiene/identity/issues/199)). These can proceed independently.
+2. Select the supported targets and verify a successor on actual released
+   bytes ([#200](https://github.com/egohygiene/identity/issues/200)).
+3. Rehearse restoration of the real site including Decisions
+   ([#201](https://github.com/egohygiene/identity/issues/201)) and a released Mantle upgrade and reversal
+   ([#202](https://github.com/egohygiene/identity/issues/202)). Check EgoLint before wider adoption.
+
+[#98](https://github.com/egohygiene/identity/issues/98) retains the Brand Kit evidence.
+[#116](https://github.com/egohygiene/identity/issues/116) reconciles the program last.
+Earlier checkpoints below describe their dates.
+
+## Engineering closeout — 2026-12-06
 
 Release PRs #170 → #171 → #172 → #173 → #174 are merged in dependency order.
 The [engineering closeout](docs/work/116/ENGINEERING_CLOSEOUT_2026-12-06.md)

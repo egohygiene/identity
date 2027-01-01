@@ -593,7 +593,8 @@ def valid_rfc3339_timestamp(value: Any) -> bool:
     """Check declared date-time strings without coercing or rewriting source."""
 
     if not isinstance(value, str) or re.fullmatch(
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}"
+        # Python 3.14 accepts 24:00:00 as next-day midnight. RFC 3339 ends at hour 23.
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]"
         r"(?:\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
         value,
     ) is None:

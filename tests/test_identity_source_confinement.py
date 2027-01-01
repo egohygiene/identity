@@ -75,7 +75,7 @@ class ConfinedSourceJsonTests(unittest.TestCase):
 
     def test_snapshot_budgets_count_distinct_reads_and_preserve_the_snapshot(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             first, second = root / "first", root / "second"
             first.write_bytes(b"12345678")
             second.write_bytes(b"12345")

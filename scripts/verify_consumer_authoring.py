@@ -470,7 +470,9 @@ def _prove(arguments: argparse.Namespace, root: Path, binary: Path) -> dict[str,
         for name in script_names
     ]
     with tempfile.TemporaryDirectory(prefix="identity-authoring-proof-") as temporary:
-        work = Path(temporary)
+        # macOS may return /var via a system symlink. The initializer correctly
+        # rejects linked ancestors, so resolve only this proof-owned workspace.
+        work = Path(temporary).resolve()
         generations: list[dict[str, Any]] = []
         first: Path | None = None
         for index in (1, 2):
