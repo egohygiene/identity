@@ -7,16 +7,16 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2027-01-01T05:56:14Z"
+  updated_at: "2027-01-01T06:47:44Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: "Reconcile the Brand Kit audit with merged source and guide the next release checks."
+  purpose: "Rehearse native installation, release archives, rendered downloads and frozen consumer inputs before selecting a successor."
   includes:
-    - "Real root source, native output and refusal checks."
-    - "Cross-platform pipe regression and adoption roadmap."
+    - "Mac source installation and the four primary archive targets."
+    - "Pinned browser, registry dependency queries and consumer control pairs."
   excludes:
     - "Public release, deployment, fleet edits and human approval changes."
   precedence:
@@ -36,59 +36,56 @@ scope:
     - "https://github.com/egohygiene/identity/issues/98"
     - "https://github.com/egohygiene/identity/issues/116"
 work:
-  objective: "Verify the native installation and the current self-kit before selecting a release."
+  objective: "Run adoption rehearsals without changing publication state or consumer pins."
   success_conditions:
-    - "Checked-in outputs reproduce in two fresh consumers and refuse edited downloads."
-    - "Platform, browser and dependency checks have evidence for each selected target."
+    - "Check both Mac source revisions, the four native packages and actual downloads at two widths."
+    - "Separate candidate evidence, alert review and owner decisions from released acceptance."
   active_issue:
     provider: "github"
     id: "egohygiene/identity#197"
     url: "https://github.com/egohygiene/identity/issues/197"
   next:
     kind: "action"
-    id: "qualify-current-native-candidate"
-    description: "Run the focused pipe and self-kit tests, then qualify the native Mac prefix on its documented pin."
+    id: "review-rehearsals"
+    description: "Compare the exact candidate checks with the six audit issues. Keep every unsupported release claim deferred."
     readiness: "ready"
     references:
       - "https://github.com/egohygiene/identity/issues/197"
       - "https://github.com/egohygiene/identity/issues/198"
       - "https://github.com/egohygiene/identity/issues/199"
+      - "https://github.com/egohygiene/identity/issues/200"
+      - "https://github.com/egohygiene/identity/issues/201"
+      - "https://github.com/egohygiene/identity/issues/202"
     depends_on: []
 state:
   base:
-    revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
+    revision: "30699216aa29c14d5b5867f57535b3f8af6a7975"
     ref: "refs/heads/main"
-    verified_at: "2027-01-01T05:56:14Z"
+    verified_at: "2027-01-01T06:47:44Z"
   candidate:
-    branch: "codex/identity-self-kit-audit-176"
+    branch: "codex/identity-adoption-rehearsals"
     revision: null
-    pull_request:
-      provider: "github"
-      id: "egohygiene/identity#203"
-      url: "https://github.com/egohygiene/identity/pull/203"
-    handoff_state: "review-reference-recorded"
+    pull_request: null
+    handoff_state: "in-progress"
   live:
     status: "verified"
-    observed_at: "2027-01-01T05:56:14Z"
-    default_branch_revision: "294c27bc398c0eb169d841de9406a7dd895b8588"
+    observed_at: "2027-01-01T06:47:44Z"
+    default_branch_revision: "30699216aa29c14d5b5867f57535b3f8af6a7975"
     issue_state: "open"
-    pull_request_state: "open"
-    notes: "PR #203 was open at 94907f4 when the next fixes were prepared. See the latest PR checks for the containing revision."
+    pull_request_state: "not-applicable"
+    notes: "PR #203 merged. Issues #197 through #202 were open when this follow-up began. Recheck their individual evidence before resuming."
   parallel_changes: []
 review:
   status: "partial"
-  reviewed_at: "2027-01-01T05:56:14Z"
+  reviewed_at: "2027-01-01T06:47:44Z"
   reviewed_by: "Codex"
   evidence:
-    - {"command":"Compare GitHub recursive trees for 89ea6aa, 0eded37 and 294c27b","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"19 path differences from the installed source trial, all documentation and evidence. No blob differences from the final PR head."}
-    - {"command":"Compare manifest to final-trial/identity-lifecycle.json and inspect consumer pins","outcome":"passed","observed_at":"2027-01-01T05:40:15Z","notes":"All 21 paths and hashes match. Mantle and EgoLint still use v1.0.0."}
-    - {"command":"cargo test --locked --test v1_consumer identity_self_kit_matches_the_checkout_and_refuses_drift","outcome":"not-run","observed_at":"2027-01-01T05:40:15Z","notes":"Local runtime unavailable at the pre-PR checkpoint. Consult the PR checks for later evidence."}
-    - {"command":"Inspect PR #203 GitHub jobs for 46091a4","outcome":"limited","observed_at":"2027-01-01T05:48:46Z","notes":"Linux release gate and Docker 28 browser passed. Docker 29 returned the index ID. Mac initialization and Python 3.14 checks exposed further failures."}
-    - {"command":"Inspect PR #203 GitHub jobs through 9776b32","outcome":"limited","observed_at":"2027-01-01T05:53:13Z","notes":"A green Windows step at 46091a4 contained 12 failures and four errors. At 9776b32, the Mac Rust tests advanced and the Linux release gate passed. Validator assembly drift blocked the CLI and development image."}
-    - {"command":"Inspect PR #203 GitHub jobs through 94907f4","outcome":"limited","observed_at":"2027-01-01T05:56:14Z","notes":"At 94907f4, CLI validation passed with 140 Rust passes and four ignored, 455 Python tests and two skipped. Mac at 9776b32 still needed physical rehearsal paths and a Bash 3 compatible asset reader."}
+    - {"command":"Compare the #203 head and main Git tree objects","outcome":"passed","observed_at":"2027-01-01T06:47:44Z","notes":"Both match e1f7567c03a979780a90951565a68aa503b65391."}
+    - {"command":"Inspect the GitHub push runs for 3069921","outcome":"passed","observed_at":"2027-01-01T06:47:44Z","notes":"Seven jobs passed across four workflows. Four tag-only jobs skipped."}
+    - {"command":"Run native adoption and public download probes","outcome":"not-run","observed_at":"2027-01-01T06:47:44Z","notes":"Pre-review snapshot. Consult the candidate job logs and issue records for later results."}
   environment_limitations:
-    - "Local Rust, Python and official continuity conformance unavailable at this snapshot."
-    - "Native Mac pilot, current alert access and live release acceptance are separate checks."
+    - "The local executor was unavailable. GitHub-hosted checks provide host-specific observations."
+    - "Public package queries cannot confirm the private repository alert state."
 privacy:
   classification: "public-repository"
   contains_sensitive_data: false
@@ -118,49 +115,48 @@ main, active reviews, releases and the next issue before running checks.
 
 ## Current objective and success conditions
 
-Verify native installation and real generated output before selecting the
-next release. Keep host and binary evidence specific to each result.
+Run adoption rehearsals without changing publication state or consumer pins.
+Keep exact source, executable, archive and response hashes separate.
 
 ## State snapshot
 
-At 2027-01-01T05:56:14Z, main was `294c27bc398c0eb169d841de9406a7dd895b8588`.
-[PR #203](https://github.com/egohygiene/identity/pull/203) was open. The containing revision is unset.
-The previous source stack is merged. The release index still selects v1.0.0.
+At 2027-01-01T06:47:44Z main was `30699216aa29c14d5b5867f57535b3f8af6a7975`.
+[PR #203](https://github.com/egohygiene/identity/pull/203) merged with the same tree as its tested head.
+The six follow-up issues were open. This checkpoint precedes the follow-up PR.
 
 ## Completed and material changes
 
-The audit links six follow-ups. The tests check binary pipes and
-the current root kit in disposable copies. Follow-up changes enforce RFC 3339
-hours on Python 3.14 and verify Docker index and configuration identities. Historical source approvals,
-generated assets, dependency locks and publication configuration are unchanged.
+The [rehearsal workflow](.github/workflows/adoption-rehearsal.yml) exercises
+the Mac source pilot, local packages, public locks and disposable copies of
+two consumer pairs. The [browser probe](dev/browser/public-kit.mjs) runs
+against the checked-in native kit and complete-kit fixtures. Neither path
+selects a new release, changes consumer pins or deploys a public site.
 
 ## Validation and review evidence
 
-Git tree and manifest comparisons above passed. The Linux CLI and validator
-passed at 94907f4. The follow-up resolves only the rehearsal's own temporary
-root and reads NUL-delimited publication paths using portable Bash. Tests
-use local command doubles, including a truncated-list rejection. No release
-or deployment is part of this check.
-Read the latest PR jobs for the containing revision.
+The [main release gates](https://github.com/egohygiene/identity/actions/runs/53101941904)
+and three other workflows passed on the merged source.
+Follow [the rehearsal instructions](docs/work/176/REHEARSALS.md)
+for exact commands, evidence locations and stop conditions. Record the
+tested candidate in each issue before closing it.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Native installation, browser identity and live dependency review remain
-separate from source checks. A release and a live recovery window require
-specific approval. Keep Mantle and EgoLint pins intact until their own reviews.
+Check the current GitHub alerts privately. Local packaging uses no release
+selection. Require a separately approved tag, public artifact, deployment
+and recovery window before claiming any of those outcomes.
 
 ## Next dependency-ready work
 
-Run the focused pipe and self-kit tests, then qualify the native Mac prefix on its documented pin.
-Follow [candidate acceptance](docs/releases/CANDIDATE_ACCEPTANCE.md) and
-[the Mac pilot](docs/consumers/MAC_PILOT.md). Record exact commands and
-host results in [#197](https://github.com/egohygiene/identity/issues/197).
+Compare the exact candidate checks with the six audit issues. Keep every unsupported release claim deferred.
+Start at [#197](https://github.com/egohygiene/identity/issues/197) and the
+[roadmap](docs/work/176/ROADMAP.md).
 
 ## Parallel changes and reconciliation
 
-[#198](https://github.com/egohygiene/identity/issues/198) and [#199](https://github.com/egohygiene/identity/issues/199) can proceed independently.
-Recheck the candidate before integrating each result. Retain #98 and #116
-as the acceptance and coordination references.
+Reconfirm the current default branch and pull request head. Reconcile the
+individual host results before changing [#200](https://github.com/egohygiene/identity/issues/200).
+Keep the verified old pin and output pair available in both consumers.
 
 ## Privacy and redaction
 

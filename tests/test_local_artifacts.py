@@ -16,6 +16,7 @@ from unittest import mock
 import urllib.error
 import http.client
 import queue
+import selectors
 import subprocess
 import shutil
 import zipfile
@@ -293,16 +294,39 @@ class ArtifactTransportTests(unittest.TestCase):
             stop = threading.Event()
 
             def launch():
-                process = subprocess.Popen([shutil.which("node"), "-e", "setInterval(()=>{},1000)", observer_module.UPLOADER], cwd=root, env={"PATH": os.environ["PATH"], "INPUT_PATH": "input/"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                ready.put(process)
-                stop.wait()
-                process.terminate()
-                process.wait(timeout=5)
+                try:
+                    with subprocess.Popen(
+                        [shutil.which("node"), "-e", r"process.stdout.write('ready\n'); setInterval(()=>{},1000)",
+                         observer_module.UPLOADER],
+                        cwd=root, env={"PATH": os.environ["PATH"], "INPUT_PATH": "input/"},
+                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    ) as process:
+                        try:
+                            # Popen returning only proves exec succeeded. Observe the
+                            # owned child after its runtime has actually started.
+                            with selectors.DefaultSelector() as watcher:
+                                watcher.register(process.stdout, selectors.EVENT_READ)
+                                if not watcher.select(timeout=5):
+                                    raise RuntimeError("owned Node fixture timed out")
+                            if os.read(process.stdout.fileno(), 6) != b"ready\n":
+                                raise RuntimeError("owned Node fixture exited before startup")
+                            ready.put(process)
+                            stop.wait(timeout=20)
+                        finally:
+                            process.terminate()
+                            try:
+                                process.wait(timeout=5)
+                            except subprocess.TimeoutExpired:
+                                process.kill()
+                except Exception as error:
+                    ready.put(error)
 
             thread = threading.Thread(target=launch)
             thread.start()
-            process = ready.get(timeout=5)
             try:
+                process = ready.get(timeout=10)
+                if isinstance(process, Exception):
+                    raise process
                 self.assertIn(process.pid, observer_module.descendants(os.getpid()))
                 self.assertEqual(observer_module.uploader_inputs(os.getpid(), [root]), self.expected)
                 with self.assertRaises(ValueError):
@@ -312,7 +336,10 @@ class ArtifactTransportTests(unittest.TestCase):
                     observer_module.uploader_inputs(os.getpid(), [root])
             finally:
                 stop.set()
-                thread.join(timeout=10)
+                thread.join(timeout=15)
+                self.assertFalse(thread.is_alive())
+                if not ready.empty():
+                    raise ready.get_nowait()
 
 
 if __name__ == "__main__":

@@ -475,17 +475,19 @@ def main() -> int:
         if (built_image["os"], built_image["architecture"]) != ("linux", "amd64"):
             raise RuntimeError("The built browser image does not match the selected platform")
         envelope["built_image"] = built_image
-        stdout = run([
+        container = [
             "docker", "run", "--rm", "--init", "--platform", PLATFORM,
             "--network", "none", "--shm-size", "1gb",
             "--env", "CI=1", "--env", "TZ=UTC", "--env", "LANG=C.UTF-8", "--env", "LC_ALL=C.UTF-8",
             "--mount", f"type=bind,source={destination},target=/evidence", tag,
-            "node", "scripts/qualify-browser.mjs", "--output-directory", "/evidence",
-        ])
+        ]
+        stdout = run([*container, "node", "scripts/qualify-browser.mjs", "--output-directory", "/evidence"])
         qualification = container_receipt(stdout, profile, destination)
         if qualification.get("profileSha256") != envelope["source"]["critical_files_sha256"][PROFILE_PATH]:
             raise RuntimeError("The container profile bytes differ from the source-bound host profile")
         envelope["qualification"] = qualification
+        run([*container, "node", "../dev/browser/public-kit.mjs", "/evidence"])
+        envelope["public_kit"] = json.loads((destination / "public-kit.json").read_bytes())
         envelope["status"] = "passed"
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
         envelope["failure"] = public_text(f"{type(error).__name__}: {error}")

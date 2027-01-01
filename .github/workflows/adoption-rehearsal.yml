@@ -1,0 +1,114 @@
+---
+# Copyright 2027 Ego Hygiene
+# SPDX-License-Identifier: MIT
+name: Rehearse Identity adoption
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/adoption-rehearsal.yml"
+      - "tests/probes/archive_rehearsal.py"
+      - "tests/probes/check_public_locks.py"
+      - "tests/probes/consumer_pins.py"
+      - "tests/probes/native_install.py"
+      - "scripts/install_identity.py"
+      - "scripts/qualify_release_archive.py"
+      - "scripts/package_release.py"
+      - "scripts/release_inventory.py"
+      - "release/targets.json"
+      - "Cargo.lock"
+      - "renderer/pnpm-lock.yaml"
+      - "experience/pnpm-lock.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: identity-rehearse-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: Rehearse ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: aarch64-apple-darwin
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - runner: windows-2025
+            target: x86_64-pc-windows-msvc
+    env:
+      TRIPLE: ${{ matrix.target }}
+    defaults:
+      run:
+        working-directory: candidate
+    steps:
+      - name: Check out the exact source under review
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Select the locked Rust toolchain
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Build native binary
+        run: cargo build --release --locked --target "${{ matrix.target }}"
+      - name: Scan the source and build workspace without publishing
+        uses: anchore/sbom-action@65f438523a6c695224053b36fa18a54cb7026ea3
+        with:
+          path: ./candidate
+          format: spdx-json
+          output-file: "${{ runner.temp }}/source.spdx.json"
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Check identical-input packages, corruption and extracted commands
+        run: python -I tests/probes/archive_rehearsal.py "${{ matrix.target }}" "${{ runner.temp }}/source.spdx.json"
+      - name: Check out the documented pilot separately
+        if: ${{ runner.os == 'macOS' && !cancelled() }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 89ea6aa8554723c229b1eb6017ffa9da3a2e6247
+          persist-credentials: false
+          path: pilot
+      - name: Exercise source installation, rollback and uninstall
+        if: ${{ runner.os == 'macOS' && !cancelled() }}
+        run: python -I tests/probes/native_install.py ../pilot
+      - name: Replay frozen consumer pairs without running their workflows
+        if: ${{ runner.os == 'Linux' && !cancelled() }}
+        run: python -I tests/probes/consumer_pins.py "target/$TRIPLE/release/identity"
+      - name: Recheck owned uploader observation ten times
+        if: ${{ runner.os == 'Linux' && !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v node
+          for iteration in {1..10}; do
+            python -m unittest discover -s tests -p test_local_artifacts.py -k test_owned_thread_child_input -v
+          done
+      - name: Verify tracked files are unchanged
+        if: ${{ !cancelled() }}
+        run: git diff --exit-code HEAD --
+
+  public-advisories:
+    name: Check public lockfile versions on OSV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: python -I tests/probes/check_public_locks.py
