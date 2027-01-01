@@ -14,8 +14,16 @@ hashes to distinguish it from the historical release.
 
 The [current Linux rehearsal](../work/176/ADOPTION_READINESS_2026-12-24.md)
 passes source installation, installed self-test and five real consumer
-lifecycles at this pin. **Native Mac execution remains NOT RUN.** This is a
-disposable source trial, not an official macOS binary or platform qualification.
+lifecycles at this pin. [Native Apple Silicon rehearsal](https://github.com/egohygiene/identity/actions/runs/53102847847/job/164439471022)
+passed the installation step on macOS 15.8.3 with Python 3.12.10, Rust
+1.97.1, doctor and 18 installed checks. Archive inventory failed in a
+separate step on that first run. See [#197](https://github.com/egohygiene/identity/issues/197)
+for current results. This is a disposable source trial only.
+
+On Intel Macs, the historical installer can reject an absent ARM capability
+key. Use [the two-checkout rehearsal](../work/176/REHEARSALS.md) from the
+current source to build the pinned tree with the updated host check. It
+requires positive Intel CPU evidence and still rejects translated processes.
 
 ## Prerequisites
 

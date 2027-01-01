@@ -82,9 +82,22 @@ def host_observation(target: dict) -> dict:
         # the native-architecture and translation sysctl observations below.
         process_arch = architecture(platform.machine())
         hardware = _probe(["sysctl", "-n", "hw.optional.arm64"])
-        if hardware.returncode or hardware.stdout.strip() not in {b"0", b"1"}:
+        source = "macos-sysctl-hw-optional-arm64"
+        if hardware.returncode == 0 and hardware.stdout.strip() in {b"0", b"1"}:
+            host_arch = "aarch64" if hardware.stdout.strip() == b"1" else "x86_64"
+        elif (hardware.returncode != 0 and b"unknown oid" in hardware.stderr.lower()
+              and process_arch == "x86_64"):
+            # Intel Darwin can omit the ARM capability key altogether. Require
+            # positive, independent CPU evidence before checking translation.
+            vendor = _probe(["sysctl", "-n", "machdep.cpu.vendor"])
+            cpu = _probe(["sysctl", "-n", "hw.cputype"])
+            if (vendor.returncode or vendor.stdout.strip() != b"GenuineIntel"
+                    or cpu.returncode or cpu.stdout.strip() not in {b"7", b"16777223"}):
+                raise package.PackageError("Intel Mac vendor and CPU type could not be confirmed")
+            host_arch = "x86_64"
+            source = "macos-sysctl-intel-vendor-cputype"
+        else:
             raise package.PackageError("macOS host architecture could not be observed")
-        host_arch = "aarch64" if hardware.stdout.strip() == b"1" else "x86_64"
         translated = _probe(["sysctl", "-n", "sysctl.proc_translated"])
         if translated.returncode == 0:
             if translated.stdout.strip() not in {b"0", b"1"}:
@@ -95,7 +108,7 @@ def host_observation(target: dict) -> dict:
             raise package.PackageError("macOS translation probe failed")
         # An absent proc_translated key is accepted only when the independent
         # host architecture and process-reported architecture also match.
-        sources = {"process": "macos-platform-machine", "host": "macos-sysctl-hw-optional-arm64"}
+        sources = {"process": "macos-platform-machine", "host": source}
         mechanism = "macos-sysctl"
     else:
         try:

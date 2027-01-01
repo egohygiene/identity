@@ -416,6 +416,23 @@ class BundleIntegrationTests(unittest.TestCase):
             self.assemble("source-drift")
         self.assertFalse((self.work / "source-drift").exists())
 
+    def test_intel_vendor_probe_is_accepted_only_for_an_intel_mac(self):
+        for target in self.targets:
+            if target["os"] != "macos":
+                continue
+            path = self.inputs / target["id"] / "local-archive-smoke.json"
+            smoke = self.smoke(target)
+            smoke["host"]["architectureSources"]["host"] = "macos-sysctl-intel-vendor-cputype"
+            path.write_bytes(bundle.json_bytes(smoke))
+            try:
+                if target["architecture"] == "x86_64":
+                    self.assemble("intel-host")
+                else:
+                    with self.assertRaises(bundle.BundleError):
+                        self.assemble("wrong-intel-host")
+            finally:
+                path.unlink()
+
     def test_local_smoke_is_bound_and_does_not_claim_remote_or_complete_platform_support(self):
         target = self.targets[0]
         path = self.inputs / target["id"] / "local-archive-smoke.json"

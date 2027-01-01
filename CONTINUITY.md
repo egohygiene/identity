@@ -7,7 +7,7 @@ repository:
   continuity_path: "CONTINUITY.md"
 document:
   status: "active"
-  updated_at: "2027-01-01T06:47:44Z"
+  updated_at: "2027-01-01T06:53:32Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -65,24 +65,27 @@ state:
   candidate:
     branch: "codex/identity-adoption-rehearsals"
     revision: null
-    pull_request: null
-    handoff_state: "in-progress"
+    pull_request:
+      provider: "github"
+      id: "egohygiene/identity#204"
+      url: "https://github.com/egohygiene/identity/pull/204"
+    handoff_state: "review-reference-recorded"
   live:
     status: "verified"
-    observed_at: "2027-01-01T06:47:44Z"
+    observed_at: "2027-01-01T06:53:32Z"
     default_branch_revision: "30699216aa29c14d5b5867f57535b3f8af6a7975"
     issue_state: "open"
-    pull_request_state: "not-applicable"
-    notes: "PR #203 merged. Issues #197 through #202 were open when this follow-up began. Recheck their individual evidence before resuming."
+    pull_request_state: "open"
+    notes: "PR #204 at 838cc33 exposed offline and host checks. Recheck the containing revision before trusting any result."
   parallel_changes: []
 review:
   status: "partial"
-  reviewed_at: "2027-01-01T06:47:44Z"
+  reviewed_at: "2027-01-01T06:53:32Z"
   reviewed_by: "Codex"
   evidence:
     - {"command":"Compare the #203 head and main Git tree objects","outcome":"passed","observed_at":"2027-01-01T06:47:44Z","notes":"Both match e1f7567c03a979780a90951565a68aa503b65391."}
     - {"command":"Inspect the GitHub push runs for 3069921","outcome":"passed","observed_at":"2027-01-01T06:47:44Z","notes":"Seven jobs passed across four workflows. Four tag-only jobs skipped."}
-    - {"command":"Run native adoption and public download probes","outcome":"not-run","observed_at":"2027-01-01T06:47:44Z","notes":"Pre-review snapshot. Consult the candidate job logs and issue records for later results."}
+    - {"command":"Inspect the first PR #204 adoption run at 838cc33","outcome":"limited","observed_at":"2027-01-01T06:53:32Z","notes":"The Apple Silicon lifecycle, browser, 210 package queries and both consumer pairs passed. Offline package metadata needed cargo fetch. Intel Darwin omitted a host observation."}
   environment_limitations:
     - "The local executor was unavailable. GitHub-hosted checks provide host-specific observations."
     - "Public package queries cannot confirm the private repository alert state."
@@ -122,7 +125,7 @@ Keep exact source, executable, archive and response hashes separate.
 
 At 2027-01-01T06:47:44Z main was `30699216aa29c14d5b5867f57535b3f8af6a7975`.
 [PR #203](https://github.com/egohygiene/identity/pull/203) merged with the same tree as its tested head.
-The six follow-up issues were open. This checkpoint precedes the follow-up PR.
+The six follow-up issues were open. [PR #204](https://github.com/egohygiene/identity/pull/204) opened for these checks.
 
 ## Completed and material changes
 
@@ -136,6 +139,12 @@ selects a new release, changes consumer pins or deploys a public site.
 
 The [main release gates](https://github.com/egohygiene/identity/actions/runs/53101941904)
 and three other workflows passed on the merged source.
+The [first adoption run](https://github.com/egohygiene/identity/actions/runs/53102847847)
+demonstrated the Apple Silicon prefix lifecycle, public lock queries and both
+consumer controls. It also exposed incomplete offline metadata and a missing
+Intel host observation. The follow-up fetches the complete locked graph and
+checks Intel vendor and CPU type if Darwin lacks the ARM key. Recheck those
+jobs on the containing revision.
 Follow [the rehearsal instructions](docs/work/176/REHEARSALS.md)
 for exact commands, evidence locations and stop conditions. Record the
 tested candidate in each issue before closing it.
@@ -171,5 +180,4 @@ Validate the schema, links, twelve sections, privacy, budgets and actual diff.
 ## Compaction and supersession
 
 Replace this checkpoint at the next handoff. The linked roadmap, issues and
-Git history retain details. ADR not required for regression tests and
-documentation of existing boundaries.
+Git history retain details. Reference ADR-0011 and ADR-0019 for existing host and packaging boundaries.

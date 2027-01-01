@@ -61,6 +61,8 @@ jobs:
           python-version: "3.12"
       - name: Select the locked Rust toolchain
         run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Fetch the complete locked graph before offline inventory
+        run: cargo fetch --locked
       - name: Build native binary
         run: cargo build --release --locked --target "${{ matrix.target }}"
       - name: Scan the source and build workspace without publishing

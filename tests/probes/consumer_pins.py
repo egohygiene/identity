@@ -61,6 +61,23 @@ def checkout(work, name, rev):
     return destination, proof.sha256(workflow)
 
 
+def compare_old_generation(work, old, current, manifest):
+    """Differentiate a compiler refusal from missing or changed selected outputs."""
+    proof.copy_consumer(current, work, OUTPUT)
+    result = proof.run_binary(old, "v1-generate", work, OUTPUT)
+    if result.returncode:
+        require(result.returncode == 1, "unexpected compiler execution failure")
+        return {"freshGeneration": "refused"}
+    proof.verify_read_only(old, work, OUTPUT, expect_success=True)
+    generated = json.loads((work / OUTPUT / proof.MANIFEST).read_bytes())
+    earlier = {row["path"]: row["sha256"] for row in generated["outputs"]}
+    later = {row["path"]: row["sha256"] for row in manifest["outputs"]}
+    return {"freshGeneration": "passed", "sourceMatches": generated["sourceDigest"] == manifest["sourceDigest"],
+            "oldCount": len(earlier), "missing": sorted(later.keys() - earlier.keys()),
+            "extra": sorted(earlier.keys() - later.keys()),
+            "changed": sorted(key for key in later.keys() & earlier.keys() if later[key] != earlier[key])}
+
+
 def exercise(work, name, old, candidate, revision):
     control, expanded = PINS[name]
     prior, workflow = checkout(work, name, control)
@@ -69,6 +86,8 @@ def exercise(work, name, old, candidate, revision):
     print(name, "release, original input", proof.verify_read_only(old, prior, OUTPUT, expect_success=True), flush=True)
     print(name, "release, expanded input", proof.verify_read_only(old, current, OUTPUT, expect_success=False), flush=True)
     actual = json.loads((current / OUTPUT / proof.MANIFEST).read_bytes())
+    print(name, "v1.0.0 comparison", json.dumps(compare_old_generation(
+        work / (name + "-old"), old, current, actual)), flush=True)
     for row in actual["outputs"]:
         relative = Path(row["path"])
         require(not relative.is_absolute() and ".." not in relative.parts and
@@ -80,6 +99,7 @@ def exercise(work, name, old, candidate, revision):
     result = proof.prove(argparse.Namespace(repository_root=current, identity_binary=candidate,
                          consumer_repository="egohygiene/" + name, consumer_revision=expanded,
                          identity_revision=revision, output_root=OUTPUT, exercise_lifecycle=True))
+    require(len(actual["outputs"]) == 25, "unexpected consumer manifest size")
     expected = {row["path"]: row["sha256"] for row in actual["outputs"]}
     observed = {row["path"]: row["sha256"] for row in result["baseline"]["outputs"]}
     require(result["consumer"]["sourceDigest"] == actual["sourceDigest"] and

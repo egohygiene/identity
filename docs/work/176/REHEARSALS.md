@@ -16,7 +16,10 @@ Rust toolchain. Both Mac checkouts must be trusted. Use the exact
 python3 -I tests/probes/native_install.py ../pilot
 ```
 
-The command builds both revisions in temporary storage. It checks the
+The command builds both revisions in temporary storage. On Intel the current
+installer builds both exact sources because the historical probe can reject
+an absent ARM capability key. The log records each installer revision.
+The probe checks the
 installer receipt, doctor, installed self-test, rollback, reactivation and
 uninstall. On failure, stop at the reported operation. Recheck host,
 translation, free space, Python and Rust, then repeat with fresh directories.
@@ -28,6 +31,7 @@ Set `SPDX_FILE` to a fresh SPDX JSON scan of this checkout and build workspace
 from the same source. The workflow uses the existing pinned Anchore action.
 
 ```sh
+cargo fetch --locked
 cargo build --locked --release --target "$TRIPLE"
 python3 -I tests/probes/archive_rehearsal.py "$TRIPLE" "$SPDX_FILE"
 ```
@@ -44,7 +48,10 @@ shipping claims. See [candidate acceptance](../../releases/CANDIDATE_ACCEPTANCE.
 Run `python3 scripts/qualify_browser.py --output-directory /absolute/new/path`
 on the documented Docker host. The isolated public check serves a local
 `/brand-kit/` path. Read `public-kit.json`, the two viewport captures and
-`host-qualification.json` alongside the original fixture comparison. A
+`host-qualification.json` alongside the original fixture comparison. The
+`identity-review-only.zip` file contains the verified kit after restoration.
+It excludes the live Decisions and Intelligence routes. This archive alone
+cannot serve as a complete production rollback. A
 missing link, changed file, focus failure or accessibility violation fails
 the run. Keep the original visual baseline intact. Check copy and actual
 deployment routes separately before approving publication.

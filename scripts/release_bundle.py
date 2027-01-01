@@ -403,7 +403,10 @@ def validate_smoke(
         "macos": {"process": "macos-platform-machine", "host": "macos-sysctl-hw-optional-arm64"},
         "windows": {"process": "windows-iswow64process2-process", "host": "windows-iswow64process2-native"},
     }[target["os"]]
-    if host["architectureSources"] != sources:
+    allowed_sources = [sources]
+    if system == "macos" and target["architecture"] == "x86_64":
+        allowed_sources.append({**sources, "host": "macos-sysctl-intel-vendor-cputype"})
+    if host["architectureSources"] not in allowed_sources:
         raise BundleError("local archive smoke architecture observation sources do not match")
     translation = require_keys(host["translation"], {"status", "mechanism"}, "host translation observation")
     mechanism = {"linux": "linux-kernel-process", "macos": "macos-sysctl", "windows": "windows-iswow64process2"}[target["os"]]

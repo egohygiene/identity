@@ -67,8 +67,11 @@ def rehearse(pilot, work):
         return active.name, digest
 
     def install(root, commit, source_tree):
+        # The historical installer's hardware check cannot recognize an Intel
+        # Mac without hw.optional.arm64. Keep the source and tree pin unchanged.
+        installer = ROOT if host["hostArchitecture"] == "x86_64" else root
         manage("source", "--repository-root", root, "--source-commit", commit,
-               "--source-tree", source_tree, root=root)
+               "--source-tree", source_tree, root=installer)
         slot, digest = inspect(commit, source_tree)
         output = work / commit
         invoke(binary, "self-test", "--output-directory", output)
@@ -80,7 +83,7 @@ def rehearse(pilot, work):
                 len(steps) == len(report["steps"]) >= 18 and required <= steps, "incomplete installed self-test")
         require(report["environment"]["pythonRosettaTranslated"] is not True, "translated self-test")
         receipt = json.loads((prefix / "current/install-receipt.json").read_bytes())
-        print(json.dumps({"commit": commit, "tree": source_tree, "sha256": digest,
+        print(json.dumps({"commit": commit, "installer": git(installer, "HEAD"), "tree": source_tree, "sha256": digest,
                           "macOS": platform.mac_ver()[0], "cpu": platform.machine(),
                           "translation": host["translation"], "python": platform.python_version(),
                           "rust": receipt["provenance"]["rustToolchain"], "doctor": "passed",

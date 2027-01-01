@@ -55,6 +55,7 @@ async function auditDownloads(page, base) {
     const target = targets.get("assets/identity/" + item.path);
     const source = fs.readFileSync(path.join(root, ".identity/sources", masters.get(item.sourceAssetId)));
     assert.equal(sha(source), item.sourceSha256);
+    if (item.mediaType === "image/svg+xml") assert.equal(target.sha256, item.sourceSha256);
     assert.equal(target.targetId, item.id);
     assert.equal(target.mediaType, item.mediaType);
     const asset = model.assets.find((a) => a.downloadPath === item.path);
@@ -183,6 +184,9 @@ async function audit(browser, work, directory) {
       await assert.rejects(verifyKit(site), /inventory/u);
       fs.writeFileSync(victim, original);
       await verifyKit(site);
+      const archive = path.join(directory, "identity-review-only.zip");
+      execFileSync("python3", ["-I", path.join(root, "dev/browser/archive_preview.py"), site, archive]);
+      results.reviewArchiveSha256 = sha(fs.readFileSync(archive));
     }
   }
   fs.writeFileSync(path.join(directory, "public-kit.json"), JSON.stringify(results, null, 2) + "\n", { flag: "wx" });
