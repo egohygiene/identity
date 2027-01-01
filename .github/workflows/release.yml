@@ -441,7 +441,21 @@ jobs:
             --selection "${RUNNER_TEMP}/identity-release-selection/identity-release-selection.json" \
             --bundle "${RUNNER_TEMP}/identity-release-assets" \
             --asset-list "${asset_list}"
-          mapfile -d '' assets < "${asset_list}"
+          # The macOS system Bash predates mapfile. Preserve NUL framing and
+          # the exact verified paths, including spaces and backslashes.
+          assets=()
+          asset=""
+          while IFS= read -r -d '' asset; do
+            if [[ -z "${asset}" ]]; then
+              printf '%s\n' 'verified publication asset path is empty' >&2
+              exit 1
+            fi
+            assets+=("${asset}")
+          done < "${asset_list}"
+          if [[ -n "${asset}" ]]; then
+            printf '%s\n' 'verified publication asset list is truncated' >&2
+            exit 1
+          fi
           if (( ${#assets[@]} == 0 )); then
             printf '%s\n' 'verified publication asset list is empty' >&2
             exit 1

@@ -195,7 +195,9 @@ case "$script" in
     for argument in "$@"; do
       if [[ "$previous" == --asset-list ]]; then
         : > "$argument"
-        if [[ "$EMPTY_ASSET_LIST" != 1 ]]; then
+        if [[ "${TRUNCATED_ASSET_LIST:-0}" == 1 ]]; then
+          printf "%s\0%s" "$ASSET_ONE" "$ASSET_TWO" > "$argument"
+        elif [[ "$EMPTY_ASSET_LIST" != 1 ]]; then
           printf "%s\0" "$ASSET_ONE" "$ASSET_TWO" > "$argument"
         fi
       fi
@@ -304,6 +306,16 @@ esac
                 self.assertEqual(completed.returncode, int(value), completed.stderr)
                 self.assertEqual((root / "call-order").read_text(), order)
                 self.assertFalse((root / "gh-arguments").exists())
+
+    def test_incomplete_verified_asset_list_never_publishes_a_partial_set(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            env = self.prepare(root, TRUNCATED_ASSET_LIST="1")
+            completed = self.run_step(root, "Create GitHub release from the annotated tag", env)
+            self.assertEqual(completed.returncode, 1, completed.stderr)
+            self.assertIn("asset list is truncated", completed.stderr)
+            self.assertEqual((root / "call-order").read_text(), "bundle\n")
+            self.assertFalse((root / "gh-arguments").exists())
 
     def test_empty_verified_asset_list_never_calls_admission_or_publication(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
